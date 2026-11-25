@@ -918,7 +918,7 @@
 
     const DEFAULT_CONFIG = {
       adminPin: '1234',
-      appsScriptUrl: '',
+      appsScriptUrl: 'https://script.google.com/macros/s/AKfycbzj6s02mdQcOS97QF78_mV2eLn6npTk0NETjgxvCHRHQPkBcI1DL7eH21CTz3IxbBMnFA/exec',
       paymentMethods: {
         bkash: { label: 'bKash (বিকাশ)', number: '01729346857', type: 'Personal (Send Money)', color: '#E2136E' },
         nagad: { label: 'Nagad (নগদ)', number: '01729346857', type: 'Personal (Send Money)', color: '#F7941D' },
@@ -1767,6 +1767,9 @@
 
     let universities = loadJson(STORAGE_KEYS.UNIVERSITIES, DEFAULT_UNIVERSITIES);
     let siteConfig = loadJson(STORAGE_KEYS.CONFIG, DEFAULT_CONFIG);
+    if (!siteConfig.appsScriptUrl && DEFAULT_CONFIG.appsScriptUrl) {
+      siteConfig.appsScriptUrl = DEFAULT_CONFIG.appsScriptUrl;
+    }
     siteConfig.paymentMethods = { ...DEFAULT_CONFIG.paymentMethods, ...(siteConfig.paymentMethods || {}) };
 
     let studentProfile = {
