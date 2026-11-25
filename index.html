@@ -113,10 +113,10 @@
     #view-my-info:not([data-auth="locked"]) > #student-auth-gate {
       display: none !important;
     }
-    #view-my-info[data-subtab="calendar"] > :not(#profile-topbar):not(#profile-calendar-panel):not(#printable-summary-card) {
+    #view-my-info:not([data-auth="locked"])[data-subtab="calendar"] > :not(#profile-topbar):not(#profile-calendar-panel):not(#printable-summary-card) {
       display: none !important;
     }
-    #view-my-info:not([data-subtab="calendar"]) > #profile-calendar-panel {
+    #view-my-info:not([data-auth="locked"]):not([data-subtab="calendar"]) > #profile-calendar-panel {
       display: none !important;
     }
 
@@ -2103,6 +2103,7 @@
       buildStudentFormFields();
       updateProfileHeaderCounters();
       renderCirculars();
+      uiState.authGateMode = 'login';
       renderStudentAuthGate();
       showToast(isEn() ? 'Logged out of My Profile ✓' : 'My Profile থেকে লগআউট সম্পন্ন ✓', 'info');
     }
