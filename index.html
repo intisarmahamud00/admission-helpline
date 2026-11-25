@@ -105,6 +105,14 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+    /* Sub-tabs inside My Profile */
+    #view-my-info[data-subtab="calendar"] > :not(#profile-topbar):not(#profile-calendar-panel):not(#printable-summary-card) {
+      display: none !important;
+    }
+    #view-my-info:not([data-subtab="calendar"]) > #profile-calendar-panel {
+      display: none !important;
+    }
+
     /* Print Styling for Printable Admission Summary Card */
     @media print {
       @page { size: A4 portrait; margin: 12mm; }
@@ -154,9 +162,9 @@
           </button>
 
           <!-- Desktop Nav -->
-          <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1 bg-white border border-line rounded-xl p-1 shadow-sm">
+          <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-1 bg-white border border-line rounded-xl p-1 shadow-sm">
             <button type="button" data-nav="circulars" data-i18n="navCirculars" onclick="navigatePublic('circulars')" class="nav-btn whitespace-nowrap px-3 lg:px-3.5 py-1.5 rounded-lg text-xs lg:text-sm font-semibold transition">ভর্তি বিজ্ঞপ্তি</button>
-            <button type="button" data-nav="my-info" data-i18n="navMyInfo" onclick="navigatePublic('my-info')" class="nav-btn whitespace-nowrap px-3 lg:px-3.5 py-1.5 rounded-lg text-xs lg:text-sm font-semibold transition">আমার তথ্য (My Info)</button>
+            <button type="button" data-nav="my-info" data-i18n="navMyInfo" onclick="navigatePublic('my-profile')" class="nav-btn whitespace-nowrap px-3 lg:px-3.5 py-1.5 rounded-lg text-xs lg:text-sm font-semibold transition">আমার প্রোফাইল (My Profile)</button>
             <button type="button" data-nav="transparency" data-i18n="navTransparency" onclick="navigatePublic('transparency')" class="nav-btn whitespace-nowrap px-3 lg:px-3.5 py-1.5 rounded-lg text-xs lg:text-sm font-semibold transition">আমরা কী করি, কী করি না</button>
             <button type="button" data-nav="donate" data-i18n="navDonate" onclick="navigatePublic('donate')" class="nav-btn whitespace-nowrap px-3 lg:px-3.5 py-1.5 rounded-lg text-xs lg:text-sm font-semibold transition">সহায়তা করুন</button>
           </nav>
@@ -167,16 +175,16 @@
               <button type="button" data-lang-btn="bn" onclick="setLanguage('bn')" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-bold transition">বাংলা</button>
               <button type="button" data-lang-btn="en" onclick="setLanguage('en')" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-bold transition">EN</button>
             </div>
-            <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden inline-flex items-center justify-center p-2 rounded-lg border border-line bg-white text-ink hover:bg-stone-100" aria-label="Menu">
+            <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden inline-flex items-center justify-center p-2 rounded-lg border border-line bg-white text-ink hover:bg-stone-100" aria-label="Menu">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
             </button>
           </div>
         </div>
 
         <!-- Mobile Drawer -->
-        <div id="mobile-menu" class="hidden md:hidden pb-3 pt-1 border-t border-line/70 space-y-1">
+        <div id="mobile-menu" class="hidden lg:hidden pb-3 pt-1 border-t border-line/70 space-y-1">
           <button type="button" data-nav="circulars" data-i18n="navCirculars" onclick="navigatePublic('circulars'); toggleMobileMenu(false)" class="nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-semibold">ভর্তি বিজ্ঞপ্তি</button>
-          <button type="button" data-nav="my-info" data-i18n="navMyInfo" onclick="navigatePublic('my-info'); toggleMobileMenu(false)" class="nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-semibold">আমার তথ্য (My Info)</button>
+          <button type="button" data-nav="my-info" data-i18n="navMyInfo" onclick="navigatePublic('my-profile'); toggleMobileMenu(false)" class="nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-semibold">আমার প্রোফাইল (My Profile)</button>
           <button type="button" data-nav="transparency" data-i18n="navTransparency" onclick="navigatePublic('transparency'); toggleMobileMenu(false)" class="nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-semibold">আমরা কী করি, কী করি না</button>
           <button type="button" data-nav="donate" data-i18n="navDonate" onclick="navigatePublic('donate'); toggleMobileMenu(false)" class="nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-semibold">সহায়তা করুন</button>
         </div>
@@ -204,13 +212,13 @@
               </p>
             </div>
             <!-- Live Stats Grid -->
-            <div id="circular-stats" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 shrink-0 lg:w-80"></div>
+            <div id="circular-stats" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 shrink-0 lg:w-96"></div>
           </div>
         </div>
 
         <!-- Search + Filters Card -->
         <div class="bg-white border border-line rounded-2xl p-4 sm:p-5 space-y-4 shadow-sm">
-          <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+          <div class="flex flex-col xl:flex-row gap-3 items-stretch xl:items-center justify-between">
             <!-- Search -->
             <div class="relative flex-1">
               <svg class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
@@ -237,13 +245,39 @@
         <div id="circulars-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
       </section>
 
-      <!-- ============ VIEW 2: STUDENT DATA SAVER (আমার তথ্য / MY INFO) ============ -->
-      <section id="view-my-info" class="hidden space-y-6">
-        <!-- Header & Quick Action Bar -->
-        <div class="bg-white border border-line rounded-2xl p-5 sm:p-6 shadow-sm no-print">
+      <!-- ============ VIEW 2: STUDENT PROFILE (আমার প্রোফাইল / MY PROFILE & MY CALENDAR) ============ -->
+      <section id="view-my-info" data-subtab="docs" class="hidden space-y-6">
+        <!-- My Profile Top Banner & Sub-tab Switcher (Profile Docs | My Calendar) -->
+        <div id="profile-topbar" class="bg-white border border-line rounded-2xl p-4 sm:p-5 shadow-sm no-print">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span data-i18n="profileBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-700 border border-brand-100 text-[11px] font-bold uppercase tracking-wide">Student Workspace</span>
+                <span id="profile-applied-pill" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">০টি আবেদন সম্পন্ন</span>
+              </div>
+              <h1 data-i18n="myProfileTitle" class="text-2xl font-bold text-ink">আমার প্রোফাইল (My Profile)</h1>
+              <p data-i18n="myProfileSubtitle" class="text-xs sm:text-sm text-muted">আপনার ব্যক্তিগত তথ্য, ছবি ও স্বাক্ষরের পাশাপাশি কোন কোন বিশ্ববিদ্যালয়ে আবেদন করেছেন ও ভর্তি ক্যালেন্ডার এক জায়গায় সাজিয়ে রাখুন।</p>
+            </div>
+            <div class="inline-flex p-1 rounded-xl bg-paper border border-line shrink-0 self-start md:self-center">
+              <button type="button" id="subtab-btn-docs" onclick="switchProfileSubTab('docs')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-brand-600 text-white shadow-sm">
+                <span data-i18n="subTabDocs">প্রোফাইল ও ডকুমেন্টস</span>
+              </button>
+              <button type="button" id="subtab-btn-calendar" onclick="switchProfileSubTab('calendar')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-muted hover:text-ink inline-flex items-center gap-1.5">
+                <span data-i18n="subTabCalendar">আমার ক্যালেন্ডার (My Calendar)</span>
+                <span id="profile-calendar-count" class="px-1.5 py-0.5 rounded-full text-[11px] font-bold bg-stone-200 text-ink tabular-nums">০</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-Tab 2: My Calendar & Application Planner -->
+        <div id="profile-calendar-panel" class="space-y-6"></div>
+
+        <!-- Sub-Tab 1 Header & Quick Action Bar -->
+        <div id="my-info-action-bar" class="bg-white border border-line rounded-2xl p-5 sm:p-6 shadow-sm no-print">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div class="space-y-1">
-              <h1 data-i18n="myInfoTitle" class="text-2xl font-bold text-ink">আমার তথ্য (Student Data Saver)</h1>
+              <h2 data-i18n="myInfoTitle" class="text-lg sm:text-xl font-bold text-ink">শিক্ষার্থীর তথ্য ও ছবি-স্বাক্ষর সেভার</h2>
               <p data-i18n="myInfoSubtitle" class="text-sm text-muted">আপনার এসএসসি, এইচএসসি, পিতা-মাতার তথ্য, ঠিকানা এবং ৩০০×৩০০ ছবি ও ৩০০×৮০ স্বাক্ষর সেভ রাখুন ও ১-ক্লিকে কপি করে ফরম পূরণ করুন।</p>
             </div>
             <div class="flex flex-wrap gap-2">
@@ -422,7 +456,8 @@
           </div>
           <div class="flex flex-wrap items-center gap-4">
             <button type="button" data-i18n="navCirculars" onclick="navigatePublic('circulars')" class="hover:text-brand-600 font-medium">ভর্তি বিজ্ঞপ্তি</button>
-            <button type="button" data-i18n="footerMyInfo" onclick="navigatePublic('my-info')" class="hover:text-brand-600 font-medium">আমার তথ্য</button>
+            <button type="button" data-i18n="footerMyInfo" onclick="navigatePublic('my-profile')" class="hover:text-brand-600 font-medium">আমার প্রোফাইল</button>
+            <button type="button" data-i18n="footerMyCalendar" onclick="navigatePublic('my-calendar')" class="hover:text-brand-600 font-medium">আমার ক্যালেন্ডার</button>
             <button type="button" data-i18n="footerTransparency" onclick="navigatePublic('transparency')" class="hover:text-brand-600 font-medium">নীতিমালা ও সংশোধন</button>
             <button type="button" data-i18n="navDonate" onclick="navigatePublic('donate')" class="hover:text-brand-600 font-medium">সহায়তা করুন</button>
           </div>
@@ -529,7 +564,10 @@
       DONATIONS: 'ah_donations_v1',
       CORRECTIONS: 'ah_correction_reports_v1',
       ADMIN_AUTH: 'ah_admin_unlocked',
-      LANG: 'ah_lang_v1'
+      LANG: 'ah_lang_v1',
+      MY_TRACKER: 'ah_my_tracker_v1',
+      CUSTOM_EVENTS: 'ah_custom_events_v1',
+      STUDY_LOGS: 'ah_study_logs_v1'
     };
 
     const CATEGORIES = [
@@ -556,7 +594,9 @@
       { id: 'all', bn: 'সব সার্কুলার', en: 'All Circulars' },
       { id: 'ongoing', bn: 'এখন আবেদন চলছে', en: 'Ongoing' },
       { id: 'upcoming', bn: 'আসন্ন বিজ্ঞপ্তি', en: 'Upcoming' },
-      { id: 'ended', bn: 'আবেদনের সময় শেষ', en: 'Ended' }
+      { id: 'ended', bn: 'আবেদনের সময় শেষ', en: 'Ended' },
+      { id: 'applied', bn: 'আবেদন করেছি ✓', en: 'Applied ✓' },
+      { id: 'calendar', bn: 'আমার ক্যালেন্ডার ★', en: 'My Calendar ★' }
     ];
 
     const I18N = {
@@ -1375,7 +1415,7 @@
         return `<span class="${sizeClass} rounded-xl ${fallbackBg} font-bold text-xs flex items-center justify-center shrink-0 tracking-tight">${escapeHtml(u.short)}</span>`;
       }
       return `
-        <span class="${sizeClass} rounded-xl bg-white border border-line p-1 flex items-center justify-center shrink-0 overflow-hidden shadow-xs">
+        <span class="${sizeClass} rounded-xl bg-white border border-line p-1 flex items-center justify-center shrink-0 overflow-hidden shadow-sm">
           <img src="${escapeHtml(src)}" alt="${escapeHtml(u.short)} logo" loading="lazy" class="w-full h-full object-contain ${isEnded ? 'grayscale opacity-80' : ''}" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
           <span class="hidden font-bold text-xs text-brand-700 tracking-tight">${escapeHtml(u.short)}</span>
         </span>
@@ -1541,8 +1581,128 @@
     }
 
     /* ============================================================================
-       APPLICATION STATE
+       APPLICATION STATE & PROFILE / CALENDAR I18N EXTENSIONS
        ============================================================================ */
+
+    Object.assign(I18N.bn, {
+      navMyInfo: 'আমার প্রোফাইল (My Profile)',
+      footerMyInfo: 'আমার প্রোফাইল',
+      footerMyCalendar: 'আমার ক্যালেন্ডার',
+      profileBadge: 'শিক্ষার্থী ওয়ার্কস্পেস',
+      myProfileTitle: 'আমার প্রোফাইল (My Profile)',
+      myProfileSubtitle: 'আপনার ব্যক্তিগত তথ্য, ছবি ও স্বাক্ষরের পাশাপাশি কোন কোন বিশ্ববিদ্যালয়ে আবেদন করেছেন ও ভর্তি ক্যালেন্ডার এক জায়গায় সাজিয়ে রাখুন।',
+      subTabDocs: 'প্রোফাইল ও ডকুমেন্টস',
+      subTabCalendar: 'আমার ক্যালেন্ডার (My Calendar)',
+      myInfoTitle: 'শিক্ষার্থীর তথ্য ও ছবি-স্বাক্ষর সেভার',
+      statApplied: 'আমার আবেদন',
+      openMyCalendarShort: 'ক্যালেন্ডার ↗',
+      markAppliedBtn: 'আবেদন করেছি?',
+      appliedBtnActive: '✓ আবেদন করেছি',
+      addCalendarBtn: '★ ক্যালেন্ডার',
+      inCalendarBtnActive: '★ ক্যালেন্ডারে আছে',
+      appliedBadge: 'আবেদন সম্পন্ন',
+      inCalendarBadge: 'টার্গেট / ক্যালেন্ডার',
+      modalTrackerHeading: 'আমার আবেদন ও ক্যালেন্ডার ট্র্যাকার',
+      modalTrackerDesc: 'আবেদন করার পর এখানে আপনার আবেদনের অবস্থা, ইউনিট ও রোল/Applicant ID সেভ করে রাখুন।',
+      modalChkApplied: 'আমি এখানে আবেদন করেছি (Applied ✓)',
+      modalChkTarget: 'My Calendar-এ রাখুন (★ Target)',
+      modalChkAdmit: 'অ্যাডমিট কার্ড ডাউনলোড সম্পন্ন',
+      modalUnitInputLabel: 'আবেদনের ইউনিট (যেমন: KA, KHA)',
+      modalRollInputLabel: 'রোল / Applicant ID / PIN',
+      modalExamOverrideLabel: 'পরীক্ষার তারিখ (ঐচ্ছিক রিমাইন্ডার)',
+      modalNoteInputLabel: 'ব্যক্তিগত নোট (সিট প্ল্যান / ফি / পাসওয়ার্ড রিমাইন্ডার)',
+      modalSaveTrackerBtn: 'ট্র্যাকার সেভ করুন',
+      modalViewInCalBtn: 'My Calendar-এ দেখুন →',
+      calKpiApplied: 'আবেদন সম্পন্ন',
+      calKpiPending: 'আবেদন বাকি (টার্গেট)',
+      calKpiNext: 'পরবর্তী ডেডলাইন / পরীক্ষা',
+      calKpiStudy: 'শেষ ৭ দিনের পড়াশোনা',
+      calHrsSuffix: ' ঘণ্টা',
+      calMonthTitle: 'মাসিক ভর্তি ক্যালেন্ডার',
+      calTodayBtn: 'আজকে',
+      calLegendStart: 'আবেদন শুরু',
+      calLegendDeadline: 'শেষ তারিখ',
+      calLegendApplied: 'আবেদন সম্পন্ন',
+      calLegendExam: 'পরীক্ষা / কাস্টম',
+      calQuickAddTitle: 'দ্রুত বিশ্ববিদ্যালয় যুক্ত করুন',
+      calQuickAddBtn: '+ ক্যালেন্ডারে রাখুন',
+      calTimelineTitle: 'আমার বিশ্ববিদ্যালয় ও সময়সূচি',
+      calFilterAll: 'সব',
+      calFilterApplied: 'আবেদন করেছি ✓',
+      calFilterPending: 'টার্গেট / বাকি',
+      calFilterCustom: 'কাস্টম ইভেন্ট',
+      calEmptyTimeline: 'এখনো কোনো বিশ্ববিদ্যালয় বা কাস্টম ইভেন্ট যোগ করা হয়নি। ভর্তি বিজ্ঞপ্তি থেকে "আবেদন করেছি?" বা "★ ক্যালেন্ডার" বাটনে ক্লিক করুন অথবা ডানপাশ থেকে দ্রুত যোগ করুন।',
+      calAddEventTitle: '+ কাস্টম ডেডলাইন / পরীক্ষা যোগ করুন',
+      calEventTitlePh: 'যেমন: DU KA ইউনিট ভর্তি পরীক্ষা',
+      calEventNotePh: 'নোট (সিট, সময় বা করণীয়)',
+      calEventAddBtn: 'ইভেন্ট যোগ করুন',
+      calStudyTitle: 'দৈনিক পড়াশোনার হিসাব (Study Tracker)',
+      calStudyDesc: 'প্রতিদিন কত ঘণ্টা পড়লেন তা লগ করুন এবং ৭ দিনের অগ্রগতি দেখুন।',
+      calStudyToday: 'আজ:',
+      calStudyAvg: 'দৈনিক গড়:',
+      calStudyTopicPh: 'বিষয় / টপিক (যেমন: Physics + Question Bank)',
+      calStudySaveBtn: 'লগ সংরক্ষণ করুন'
+    });
+
+    Object.assign(I18N.en, {
+      navMyInfo: 'My Profile',
+      footerMyInfo: 'My Profile',
+      footerMyCalendar: 'My Calendar',
+      profileBadge: 'Student Workspace',
+      myProfileTitle: 'My Profile',
+      myProfileSubtitle: 'Manage your admission profile, 300×300 photo & signature, applied university checklist, and personal My Calendar in one place.',
+      subTabDocs: 'Profile & Docs',
+      subTabCalendar: 'My Calendar',
+      myInfoTitle: 'Academic Profile & Photo-Signature Saver',
+      statApplied: 'My Applications',
+      openMyCalendarShort: 'Calendar ↗',
+      markAppliedBtn: 'Mark Applied',
+      appliedBtnActive: '✓ Applied',
+      addCalendarBtn: '★ My Calendar',
+      inCalendarBtnActive: '★ In Calendar',
+      appliedBadge: 'Applied',
+      inCalendarBadge: 'Target / Saved',
+      modalTrackerHeading: 'My Application & Calendar Tracker',
+      modalTrackerDesc: 'Track whether you applied, units selected, Applicant ID/Roll, exam date reminder, and personal notes.',
+      modalChkApplied: 'I have applied here (Applied ✓)',
+      modalChkTarget: 'Pin to My Calendar (★ Target)',
+      modalChkAdmit: 'Admit card downloaded',
+      modalUnitInputLabel: 'Unit Applied (e.g. KA, KHA)',
+      modalRollInputLabel: 'Roll / Applicant ID / PIN',
+      modalExamOverrideLabel: 'Exam Date (Optional Calendar Reminder)',
+      modalNoteInputLabel: 'Personal Note (Centre / Fee / Memo)',
+      modalSaveTrackerBtn: 'Save Tracker',
+      modalViewInCalBtn: 'Open in My Calendar →',
+      calKpiApplied: 'Applied Universities',
+      calKpiPending: 'Pending Targets',
+      calKpiNext: 'Next Deadline / Exam',
+      calKpiStudy: '7-Day Study Hours',
+      calHrsSuffix: ' hrs',
+      calMonthTitle: 'Monthly Admission Calendar',
+      calTodayBtn: 'Today',
+      calLegendStart: 'Opens',
+      calLegendDeadline: 'Deadline',
+      calLegendApplied: 'Applied',
+      calLegendExam: 'Exam / Custom',
+      calQuickAddTitle: 'Quick Add University',
+      calQuickAddBtn: '+ Add to Calendar',
+      calTimelineTitle: 'My Tracked Universities & Timeline',
+      calFilterAll: 'All',
+      calFilterApplied: 'Applied ✓',
+      calFilterPending: 'Pending Targets',
+      calFilterCustom: 'Custom Events',
+      calEmptyTimeline: 'No universities or custom deadlines tracked yet. Click "Mark Applied" or "★ My Calendar" on any circular card or quick-add from above.',
+      calAddEventTitle: '+ Add Custom Deadline / Exam Date',
+      calEventTitlePh: 'e.g. DU A Unit Admission Test',
+      calEventNotePh: 'Note (Centre, time or checklist)',
+      calEventAddBtn: 'Add Event',
+      calStudyTitle: 'Daily Study Hour Tracker',
+      calStudyDesc: 'Log daily study hours and review your 7-day preparation consistency.',
+      calStudyToday: 'Today:',
+      calStudyAvg: 'Daily Avg:',
+      calStudyTopicPh: 'Subject / Topic (e.g. Physics + Question Bank)',
+      calStudySaveBtn: 'Save Study Log'
+    });
 
     let universities = loadJson(STORAGE_KEYS.UNIVERSITIES, DEFAULT_UNIVERSITIES);
     let siteConfig = loadJson(STORAGE_KEYS.CONFIG, DEFAULT_CONFIG);
@@ -1553,14 +1713,24 @@
       signature300x80: ''
     });
 
+    let myTracker = loadJson(STORAGE_KEYS.MY_TRACKER, {});
+    let customEvents = loadJson(STORAGE_KEYS.CUSTOM_EVENTS, []);
+    let studyLogs = loadJson(STORAGE_KEYS.STUDY_LOGS, []);
+
+    const initDhakaParts = getTodayDhaka().split('-').map(Number);
     const uiState = {
       lang: 'bn',
       activeView: 'circulars',
+      profileSubTab: 'docs',
       selectedCategory: 'সবগুলো',
       selectedStatus: 'all',
       adminTab: 'circulars',
       editingUniversityId: null,
-      openModalUniId: null
+      openModalUniId: null,
+      calendarYear: initDhakaParts[0] || 2026,
+      calendarMonth: initDhakaParts[1] || 11,
+      calendarSelectedDate: '',
+      calendarFilter: 'all'
     };
 
     function applyI18nAttributes() {
@@ -1600,6 +1770,10 @@
       }
       renderCirculars();
       buildStudentFormFields();
+      updateProfileHeaderCounters();
+      if (uiState.activeView === 'my-info' && uiState.profileSubTab === 'calendar') {
+        renderMyCalendar();
+      }
       renderTransparencyView();
       renderDonationMethods();
       if (uiState.openModalUniId && !document.getElementById('circular-modal').classList.contains('hidden')) {
@@ -1658,14 +1832,191 @@
       menu.classList.toggle('hidden', !shouldShow);
     }
 
+    function getUniTrack(id) {
+      const raw = (myTracker && typeof myTracker === 'object' && myTracker[id]) ? myTracker[id] : {};
+      return {
+        applied: Boolean(raw.applied),
+        targeted: Boolean(raw.targeted || raw.applied),
+        appliedAt: String(raw.appliedAt || ''),
+        unitApplied: String(raw.unitApplied || ''),
+        applicantId: String(raw.applicantId || ''),
+        examDateOverride: String(raw.examDateOverride || ''),
+        admitDownloaded: Boolean(raw.admitDownloaded),
+        note: String(raw.note || ''),
+        updatedAt: String(raw.updatedAt || '')
+      };
+    }
+
+    function saveUniTrack(id, patch) {
+      const next = { ...getUniTrack(id), ...patch, updatedAt: new Date().toISOString() };
+      if (next.applied) next.targeted = true;
+      if (!next.applied && !next.targeted && !next.unitApplied && !next.applicantId && !next.examDateOverride && !next.note && !next.admitDownloaded) {
+        delete myTracker[id];
+      } else {
+        myTracker[id] = next;
+      }
+      saveJson(STORAGE_KEYS.MY_TRACKER, myTracker);
+      updateProfileHeaderCounters();
+      return next;
+    }
+
+    function updateProfileHeaderCounters() {
+      const entries = Object.values(myTracker || {});
+      const appliedCount = entries.filter(x => x && x.applied).length;
+      const calCount = entries.filter(x => x && (x.applied || x.targeted)).length + (Array.isArray(customEvents) ? customEvents.length : 0);
+      const pill = document.getElementById('profile-applied-pill');
+      if (pill) {
+        pill.textContent = isEn()
+          ? `${appliedCount} Applied`
+          : `${toBnDigits(appliedCount)}টি আবেদন সম্পন্ন`;
+      }
+      const badge = document.getElementById('profile-calendar-count');
+      if (badge) badge.textContent = formatNum(calCount);
+    }
+
+    function toggleAppliedUni(id) {
+      const u = universities.find(item => item.id === id);
+      if (!u) return;
+      const cur = getUniTrack(id);
+      const nextApplied = !cur.applied;
+      saveUniTrack(id, {
+        applied: nextApplied,
+        targeted: nextApplied ? true : cur.targeted,
+        appliedAt: nextApplied ? (cur.appliedAt || getTodayDhaka()) : ''
+      });
+      showToast(
+        nextApplied
+          ? (isEn() ? `${u.short} marked as Applied & added to My Calendar ✓` : `${u.short} আবেদন সম্পন্ন হিসেবে চিহ্নিত ও ক্যালেন্ডারে যুক্ত ✓`)
+          : (isEn() ? `${u.short} unmarked from Applied` : `${u.short} আবেদন স্ট্যাটাস বাতিল হয়েছে`),
+        nextApplied ? 'success' : 'info'
+      );
+      renderCirculars();
+      if (uiState.openModalUniId === id && !document.getElementById('circular-modal').classList.contains('hidden')) {
+        openCircularModal(id);
+      }
+      if (uiState.activeView === 'my-info') {
+        if (uiState.profileSubTab === 'calendar') renderMyCalendar();
+        else renderPrintableSummaryCard();
+      }
+    }
+
+    function toggleTargetedUni(id) {
+      const u = universities.find(item => item.id === id);
+      if (!u) return;
+      const cur = getUniTrack(id);
+      if (cur.applied) {
+        showToast(
+          isEn()
+            ? `${u.short} is marked Applied so it stays in My Calendar. Uncheck Applied first or remove inside My Calendar.`
+            : `${u.short}-তে আবেদন সম্পন্ন থাকায় এটি My Calendar-এ যুক্ত থাকবে।`,
+          'info'
+        );
+        return;
+      }
+      const nextTarget = !cur.targeted;
+      saveUniTrack(id, { targeted: nextTarget });
+      showToast(
+        nextTarget
+          ? (isEn() ? `${u.short} pinned to My Calendar ★` : `${u.short} আপনার ক্যালেন্ডারে যুক্ত হয়েছে ★`)
+          : (isEn() ? `${u.short} removed from My Calendar` : `${u.short} ক্যালেন্ডার থেকে সরানো হয়েছে`),
+        nextTarget ? 'success' : 'info'
+      );
+      renderCirculars();
+      if (uiState.activeView === 'my-info' && uiState.profileSubTab === 'calendar') {
+        renderMyCalendar();
+      }
+    }
+
+    function removeUniFromCalendar(id) {
+      const u = universities.find(item => item.id === id);
+      delete myTracker[id];
+      saveJson(STORAGE_KEYS.MY_TRACKER, myTracker);
+      updateProfileHeaderCounters();
+      renderCirculars();
+      if (uiState.activeView === 'my-info' && uiState.profileSubTab === 'calendar') renderMyCalendar();
+      else renderPrintableSummaryCard();
+      showToast(isEn() ? `${u ? u.short : 'Item'} removed from My Calendar` : `${u ? u.short : 'বিশ্ববিদ্যালয়'} ক্যালেন্ডার থেকে সরানো হয়েছে`, 'info');
+    }
+
+    function saveModalUniTracker(id) {
+      const appliedEl = document.getElementById('mod-trk-applied');
+      const targetEl = document.getElementById('mod-trk-targeted');
+      const admitEl = document.getElementById('mod-trk-admit');
+      const unitEl = document.getElementById('mod-trk-unit');
+      const rollEl = document.getElementById('mod-trk-id');
+      const examEl = document.getElementById('mod-trk-exam');
+      const noteEl = document.getElementById('mod-trk-note');
+      if (!appliedEl) return;
+
+      const isApplied = Boolean(appliedEl.checked);
+      const cur = getUniTrack(id);
+      saveUniTrack(id, {
+        applied: isApplied,
+        targeted: isApplied || Boolean(targetEl && targetEl.checked),
+        admitDownloaded: Boolean(admitEl && admitEl.checked),
+        appliedAt: isApplied ? (cur.appliedAt || getTodayDhaka()) : '',
+        unitApplied: unitEl ? unitEl.value.trim() : '',
+        applicantId: rollEl ? rollEl.value.trim() : '',
+        examDateOverride: examEl ? examEl.value.trim() : '',
+        note: noteEl ? noteEl.value.trim() : ''
+      });
+      renderCirculars();
+      if (uiState.activeView === 'my-info') {
+        if (uiState.profileSubTab === 'calendar') renderMyCalendar();
+        else renderPrintableSummaryCard();
+      }
+      openCircularModal(id);
+      showToast(isEn() ? 'Application & calendar details saved ✓' : 'আবেদন ও ক্যালেন্ডারের তথ্য সংরক্ষিত হয়েছে ✓');
+    }
+
+    function syncProfileSubTabUi() {
+      const section = document.getElementById('view-my-info');
+      if (section) section.dataset.subtab = uiState.profileSubTab;
+      const isCal = uiState.profileSubTab === 'calendar';
+      const docsBtn = document.getElementById('subtab-btn-docs');
+      const calBtn = document.getElementById('subtab-btn-calendar');
+      if (docsBtn && calBtn) {
+        docsBtn.className = `px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition ${
+          !isCal ? 'bg-brand-600 text-white shadow-sm' : 'text-muted hover:text-ink'
+        }`;
+        calBtn.className = `px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition inline-flex items-center gap-1.5 ${
+          isCal ? 'bg-brand-600 text-white shadow-sm' : 'text-muted hover:text-ink'
+        }`;
+      }
+      updateProfileHeaderCounters();
+    }
+
+    function switchProfileSubTab(subTab, updateUrl = true) {
+      uiState.profileSubTab = subTab === 'calendar' ? 'calendar' : 'docs';
+      syncProfileSubTabUi();
+      if (updateUrl && uiState.activeView === 'my-info') {
+        const url = new URL(window.location.href);
+        url.searchParams.set('tab', uiState.profileSubTab === 'calendar' ? 'my-calendar' : 'my-profile');
+        history.replaceState({}, '', url);
+      }
+      if (uiState.profileSubTab === 'calendar') {
+        renderMyCalendar();
+      } else {
+        renderPrintableSummaryCard();
+      }
+    }
+
     function navigatePublic(viewName, updateUrl = true) {
-      uiState.activeView = viewName;
+      let canonicalView = viewName;
+      if (viewName === 'my-calendar') {
+        canonicalView = 'my-info';
+        uiState.profileSubTab = 'calendar';
+      } else if (viewName === 'my-profile') {
+        canonicalView = 'my-info';
+        uiState.profileSubTab = 'docs';
+      }
+      uiState.activeView = canonicalView;
       ['circulars', 'my-info', 'transparency', 'donate'].forEach(v => {
         const sec = document.getElementById(`view-${v}`);
-        if (sec) sec.classList.toggle('hidden', v !== viewName);
+        if (sec) sec.classList.toggle('hidden', v !== canonicalView);
       });
       document.querySelectorAll('.nav-btn').forEach(btn => {
-        const active = btn.dataset.nav === viewName;
+        const active = btn.dataset.nav === canonicalView;
         const isDesktop = Boolean(btn.closest('nav'));
         btn.className = `nav-btn ${isDesktop ? 'whitespace-nowrap px-3 lg:px-3.5 py-1.5 text-xs lg:text-sm' : 'w-full text-left px-3 py-2 text-sm'} rounded-lg font-semibold transition ${
           active
@@ -1675,15 +2026,547 @@
       });
       if (updateUrl) {
         const url = new URL(window.location.href);
-        if (viewName === 'circulars') url.searchParams.delete('tab');
-        else url.searchParams.set('tab', viewName);
+        if (canonicalView === 'circulars') url.searchParams.delete('tab');
+        else if (canonicalView === 'my-info') url.searchParams.set('tab', uiState.profileSubTab === 'calendar' ? 'my-calendar' : 'my-profile');
+        else url.searchParams.set('tab', canonicalView);
         history.replaceState({}, '', url);
       }
-      if (viewName === 'circulars') renderCirculars();
-      if (viewName === 'my-info') renderPrintableSummaryCard();
-      if (viewName === 'transparency') renderTransparencyView();
-      if (viewName === 'donate') renderDonationMethods();
+      syncProfileSubTabUi();
+      if (canonicalView === 'circulars') renderCirculars();
+      if (canonicalView === 'my-info') {
+        if (uiState.profileSubTab === 'calendar') renderMyCalendar();
+        else renderPrintableSummaryCard();
+      }
+      if (canonicalView === 'transparency') renderTransparencyView();
+      if (canonicalView === 'donate') renderDonationMethods();
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ============================================================================
+       MY CALENDAR & DAILY STUDY TRACKER (Under My Profile)
+       ============================================================================ */
+
+    function shiftCalendarMonth(delta) {
+      let m = uiState.calendarMonth + delta;
+      let y = uiState.calendarYear;
+      while (m < 1) { m += 12; y -= 1; }
+      while (m > 12) { m -= 12; y += 1; }
+      uiState.calendarMonth = m;
+      uiState.calendarYear = y;
+      uiState.calendarSelectedDate = '';
+      renderMyCalendar();
+    }
+
+    function goCalendarToday() {
+      const parts = getTodayDhaka().split('-').map(Number);
+      uiState.calendarYear = parts[0] || 2026;
+      uiState.calendarMonth = parts[1] || 11;
+      uiState.calendarSelectedDate = getTodayDhaka();
+      renderMyCalendar();
+    }
+
+    function selectCalendarDate(iso) {
+      uiState.calendarSelectedDate = uiState.calendarSelectedDate === iso ? '' : iso;
+      renderMyCalendar();
+    }
+
+    function setCalendarFilter(filter) {
+      uiState.calendarFilter = filter;
+      renderMyCalendar();
+    }
+
+    function addUniToMyCalendarFromSelect() {
+      const sel = document.getElementById('cal-quick-add-uni');
+      if (!sel || !sel.value) return;
+      const id = sel.value;
+      const u = universities.find(item => item.id === id);
+      if (!u) return;
+      saveUniTrack(id, { targeted: true });
+      showToast(isEn() ? `${u.short} added to My Calendar ★` : `${u.short} My Calendar-এ যুক্ত হয়েছে ★`);
+      renderCirculars();
+      renderMyCalendar();
+    }
+
+    function saveCustomCalendarEvent(event) {
+      event.preventDefault();
+      const title = document.getElementById('cal-ev-title').value.trim();
+      const date = document.getElementById('cal-ev-date').value.trim();
+      const type = document.getElementById('cal-ev-type').value;
+      const note = document.getElementById('cal-ev-note').value.trim();
+      if (!title || !date) return;
+      customEvents.push({
+        id: 'ev_' + Date.now(),
+        title,
+        date,
+        type,
+        note,
+        createdAt: new Date().toISOString()
+      });
+      saveJson(STORAGE_KEYS.CUSTOM_EVENTS, customEvents);
+      updateProfileHeaderCounters();
+      const [y, m] = date.split('-').map(Number);
+      if (y && m) {
+        uiState.calendarYear = y;
+        uiState.calendarMonth = m;
+        uiState.calendarSelectedDate = date;
+      }
+      renderMyCalendar();
+      showToast(isEn() ? 'Custom event added to calendar ✓' : 'কাস্টম ইভেন্ট ক্যালেন্ডারে যুক্ত হয়েছে ✓');
+    }
+
+    function deleteCustomCalendarEvent(evId) {
+      customEvents = customEvents.filter(ev => ev.id !== evId);
+      saveJson(STORAGE_KEYS.CUSTOM_EVENTS, customEvents);
+      updateProfileHeaderCounters();
+      renderMyCalendar();
+      showToast(isEn() ? 'Custom event removed' : 'কাস্টম ইভেন্ট মুছে ফেলা হয়েছে', 'info');
+    }
+
+    function saveStudyLog(event) {
+      event.preventDefault();
+      const date = document.getElementById('study-log-date').value.trim() || getTodayDhaka();
+      const hoursRaw = parseFloat(document.getElementById('study-log-hours').value);
+      const topic = document.getElementById('study-log-topic').value.trim();
+      if (!Number.isFinite(hoursRaw) || hoursRaw <= 0 || hoursRaw > 24) {
+        showToast(isEn() ? 'Please enter valid study hours (0.5 - 24)' : 'সঠিক পড়ার সময় দিন (০.৫ - ২৪ ঘণ্টা)', 'error');
+        return;
+      }
+      studyLogs.unshift({
+        id: 'st_' + Date.now(),
+        date,
+        hours: Math.round(hoursRaw * 10) / 10,
+        topic: topic || (isEn() ? 'General Admission Prep' : 'ভর্তি প্রস্তুতি'),
+        createdAt: new Date().toISOString()
+      });
+      saveJson(STORAGE_KEYS.STUDY_LOGS, studyLogs);
+      renderMyCalendar();
+      showToast(isEn() ? 'Study session logged ✓' : 'আজকের পড়াশোনার হিসাব সংরক্ষিত হয়েছে ✓');
+    }
+
+    function deleteStudyLog(logId) {
+      studyLogs = studyLogs.filter(s => s.id !== logId);
+      saveJson(STORAGE_KEYS.STUDY_LOGS, studyLogs);
+      renderMyCalendar();
+      showToast(isEn() ? 'Study log deleted' : 'স্টাডি লগ মুছে ফেলা হয়েছে', 'info');
+    }
+
+    function renderMyCalendar() {
+      const container = document.getElementById('profile-calendar-panel');
+      if (!container) return;
+
+      const todayStr = getTodayDhaka();
+      const trackedList = universities
+        .map(u => ({ u, trk: getUniTrack(u.id), timing: computeCircularTiming(u, todayStr) }))
+        .filter(item => item.trk.applied || item.trk.targeted);
+
+      const appliedList = trackedList.filter(item => item.trk.applied);
+      const pendingTargets = trackedList.filter(item => !item.trk.applied && item.trk.targeted);
+
+      // Build date map for monthly calendar grid
+      const dateMap = {};
+      const pushDateEv = (iso, ev) => {
+        if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return;
+        if (!dateMap[iso]) dateMap[iso] = [];
+        dateMap[iso].push(ev);
+      };
+
+      const futureMilestones = [];
+      trackedList.forEach(({ u, trk }) => {
+        if (u.startDate) {
+          pushDateEv(u.startDate, {
+            kind: 'start',
+            short: `${u.short}`,
+            title: `${u.short} — ${isEn() ? 'Application Opens' : 'আবেদন শুরু'}`,
+            uniId: u.id,
+            applied: trk.applied
+          });
+        }
+        if (u.lastDate) {
+          pushDateEv(u.lastDate, {
+            kind: trk.applied ? 'applied' : 'deadline',
+            short: trk.applied ? `✓${u.short}` : `${u.short}!`,
+            title: `${u.short} — ${isEn() ? 'Last Date' : 'আবেদনের শেষ দিন'}${trk.applied ? (isEn() ? ' (Applied)' : ' (আবেদন সম্পন্ন)') : ''}`,
+            uniId: u.id,
+            applied: trk.applied
+          });
+          if (!trk.applied && u.lastDate >= todayStr) {
+            futureMilestones.push({ date: u.lastDate, label: `${u.short} (${isEn() ? 'Deadline' : 'শেষ দিন'})` });
+          }
+        }
+        const examIso = /^\d{4}-\d{2}-\d{2}$/.test(trk.examDateOverride)
+          ? trk.examDateOverride
+          : (/^\d{4}-\d{2}-\d{2}$/.test(u.examDate || '') ? u.examDate : '');
+        if (examIso) {
+          pushDateEv(examIso, {
+            kind: 'exam',
+            short: `${u.short} 📝`,
+            title: `${u.short} — ${isEn() ? 'Admission Exam' : 'ভর্তি পরীক্ষা'}`,
+            uniId: u.id,
+            applied: trk.applied
+          });
+          if (examIso >= todayStr) {
+            futureMilestones.push({ date: examIso, label: `${u.short} (${isEn() ? 'Exam' : 'পরীক্ষা'})` });
+          }
+        }
+      });
+
+      customEvents.forEach(ev => {
+        pushDateEv(ev.date, {
+          kind: 'custom',
+          short: ev.title.slice(0, 10),
+          title: `${ev.title}${ev.note ? ' — ' + ev.note : ''}`,
+          customId: ev.id
+        });
+        if (ev.date >= todayStr) {
+          futureMilestones.push({ date: ev.date, label: ev.title });
+        }
+      });
+
+      futureMilestones.sort((a, b) => a.date.localeCompare(b.date));
+      const nextMilestone = futureMilestones[0];
+      const nextMilestoneText = nextMilestone
+        ? (() => {
+            const d = diffDaysIso(todayStr, nextMilestone.date);
+            const leftTxt = d === 0 ? t('endsToday') : (isEn() ? `${d}d left` : `${toBnDigits(d)} দিন বাকি`);
+            return `${nextMilestone.label} • ${leftTxt}`;
+          })()
+        : t('statNone');
+
+      // 7-day study hours calculation
+      const todayMs = parseIsoUtcMs(todayStr);
+      const sevenDayBuckets = [];
+      let weeklyHours = 0;
+      let todayHours = 0;
+      for (let i = 6; i >= 0; i -= 1) {
+        const dIso = new Date(todayMs - i * 86400000).toISOString().slice(0, 10);
+        const dayTotal = studyLogs
+          .filter(l => l.date === dIso)
+          .reduce((acc, l) => acc + Number(l.hours || 0), 0);
+        weeklyHours += dayTotal;
+        if (i === 0) todayHours = dayTotal;
+        const [, mm, dd] = dIso.split('-').map(Number);
+        sevenDayBuckets.push({
+          date: dIso,
+          label: isEn() ? `${dd}` : toBnDigits(dd),
+          monthShort: isEn() ? EN_MONTHS[mm - 1] : BN_MONTHS[mm - 1],
+          hours: Math.round(dayTotal * 10) / 10
+        });
+      }
+      const maxBucketHrs = Math.max(1, ...sevenDayBuckets.map(b => b.hours));
+      const avgDaily = (weeklyHours / 7).toFixed(1);
+
+      // Monthly calendar grid generation
+      const cy = uiState.calendarYear;
+      const cm = uiState.calendarMonth; // 1..12
+      const firstDayDow = new Date(Date.UTC(cy, cm - 1, 1)).getUTCDay(); // 0=Sun..6=Sat
+      const daysInMonth = new Date(Date.UTC(cy, cm, 0)).getUTCDate();
+      const monthName = isEn()
+        ? `${['January','February','March','April','May','June','July','August','September','October','November','December'][cm - 1]} ${cy}`
+        : `${['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'][cm - 1]} ${toBnDigits(cy)}`;
+
+      const weekdays = isEn()
+        ? ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+        : ['রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহঃ', 'শুক্র', 'শনি'];
+
+      const pad2 = n => String(n).padStart(2, '0');
+      let gridCellsHtml = '';
+      for (let i = 0; i < firstDayDow; i += 1) {
+        gridCellsHtml += `<div class="min-h-[64px] rounded-xl bg-paper/40 border border-line/40"></div>`;
+      }
+      for (let day = 1; day <= daysInMonth; day += 1) {
+        const iso = `${cy}-${pad2(cm)}-${pad2(day)}`;
+        const evs = dateMap[iso] || [];
+        const isToday = iso === todayStr;
+        const isSel = iso === uiState.calendarSelectedDate;
+        const evBadges = evs.slice(0, 2).map(ev => {
+          const cls = ev.kind === 'applied'
+            ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
+            : ev.kind === 'deadline'
+              ? 'bg-rose-100 text-rose-800 border-rose-200'
+              : ev.kind === 'exam' || ev.kind === 'custom'
+                ? 'bg-indigo-100 text-indigo-800 border-indigo-200'
+                : 'bg-sky-100 text-sky-800 border-sky-200';
+          return `<span title="${escapeHtml(ev.title)}" class="block truncate px-1 py-0.5 rounded text-[10px] font-bold border ${cls}">${escapeHtml(ev.short)}</span>`;
+        }).join('');
+        const extraHtml = evs.length > 2 ? `<span class="text-[10px] font-semibold text-muted">+${formatNum(evs.length - 2)}</span>` : '';
+
+        gridCellsHtml += `
+          <button type="button" onclick="selectCalendarDate('${iso}')" class="min-h-[64px] p-1.5 rounded-xl border text-left flex flex-col justify-between transition ${
+            isSel
+              ? 'border-brand-600 bg-brand-50/70 ring-2 ring-brand-600/30'
+              : isToday
+                ? 'border-brand-500 bg-white ring-1 ring-brand-300'
+                : 'border-line bg-white hover:bg-stone-50'
+          }">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-xs font-bold tabular-nums ${isToday ? 'px-1.5 py-0.5 rounded-md bg-brand-600 text-white' : 'text-ink'}">${formatNum(day)}</span>
+              ${evs.length ? `<span class="w-1.5 h-1.5 rounded-full ${evs.some(e => e.kind === 'deadline') ? 'bg-rose-500' : evs.some(e => e.kind === 'applied') ? 'bg-emerald-500' : 'bg-indigo-500'}"></span>` : ''}
+            </div>
+            <div class="space-y-0.5 mt-1">${evBadges}${extraHtml}</div>
+          </button>
+        `;
+      }
+
+      const selectedEventsHtml = uiState.calendarSelectedDate
+        ? (() => {
+            const list = dateMap[uiState.calendarSelectedDate] || [];
+            return `
+              <div class="mt-4 rounded-xl bg-paper border border-brand-200 p-3.5 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-brand-800">${formatBnDate(uiState.calendarSelectedDate)} — ${formatNum(list.length)} ${isEn() ? 'events' : 'টি ইভেন্ট'}</span>
+                  <button type="button" onclick="selectCalendarDate('${uiState.calendarSelectedDate}')" class="text-xs font-semibold text-muted hover:text-ink underline">${isEn() ? 'Clear' : 'বন্ধ করুন'}</button>
+                </div>
+                ${list.length ? list.map(ev => `
+                  <div class="flex items-center justify-between gap-2 text-xs bg-white border border-line rounded-lg px-3 py-2">
+                    <span class="font-semibold text-ink">${escapeHtml(ev.title)}</span>
+                    ${ev.uniId ? `<button type="button" onclick="openCircularModal('${escapeHtml(ev.uniId)}')" class="text-brand-700 font-bold hover:underline shrink-0">${isEn() ? 'Details' : 'বিস্তারিত'}</button>` : ''}
+                  </div>
+                `).join('') : `<p class="text-xs text-muted">${isEn() ? 'No deadlines or custom events scheduled for this date.' : 'এই তারিখে কোনো ডেডলাইন বা কাস্টম ইভেন্ট নেই।'}</p>`}
+              </div>
+            `;
+          })()
+        : '';
+
+      // Timeline items (combining tracked universities + custom events based on filter)
+      const rank = { ongoing: 0, upcoming: 1, ended: 2 };
+      const sortedTracked = [...trackedList].sort((a, b) => {
+        const ra = rank[a.timing.status];
+        const rb = rank[b.timing.status];
+        if (ra !== rb) return ra - rb;
+        if (a.timing.status === 'ongoing') return (a.timing.daysLeft ?? 999) - (b.timing.daysLeft ?? 999);
+        return (a.u.lastDate || '9999').localeCompare(b.u.lastDate || '9999');
+      });
+
+      const showUnis = uiState.calendarFilter !== 'custom';
+      const filteredUnis = showUnis ? sortedTracked.filter(item => {
+        if (uiState.calendarFilter === 'applied') return item.trk.applied;
+        if (uiState.calendarFilter === 'pending') return !item.trk.applied;
+        return true;
+      }) : [];
+
+      const showCustom = uiState.calendarFilter === 'all' || uiState.calendarFilter === 'custom';
+      const sortedCustom = showCustom ? [...customEvents].sort((a, b) => (a.date || '').localeCompare(b.date || '')) : [];
+
+      const timelineCardsHtml = [
+        ...filteredUnis.map(({ u, trk, timing }) => `
+          <div class="bg-paper border ${trk.applied ? 'border-emerald-200' : 'border-line'} rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start gap-3 min-w-0">
+              ${renderUniLogo(u, 'w-11 h-11', timing.status === 'ended')}
+              <div class="min-w-0 space-y-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <h4 class="font-bold text-sm text-ink truncate">${escapeHtml(isEn() ? u.nameEn : u.nameBn)}</h4>
+                  ${trk.applied
+                    ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">✓ ${escapeHtml(t('appliedBadge'))}</span>`
+                    : `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">★ ${escapeHtml(t('inCalendarBadge'))}</span>`}
+                  ${trk.admitDownloaded ? `<span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[11px] font-bold">Admit ✓</span>` : ''}
+                </div>
+                <div class="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted">
+                  <span>${escapeHtml(t('cardEnds'))} <strong class="text-ink">${formatBnDate(u.lastDate)}</strong> (${escapeHtml(timing.badgeText)})</span>
+                  ${trk.unitApplied ? `<span>${isEn() ? 'Unit:' : 'ইউনিট:'} <strong class="text-ink">${escapeHtml(trk.unitApplied)}</strong></span>` : ''}
+                  ${trk.applicantId ? `<span class="font-mono">ID: <strong class="text-ink">${escapeHtml(trk.applicantId)}</strong></span>` : ''}
+                  ${trk.examDateOverride ? `<span>${isEn() ? 'Exam:' : 'পরীক্ষা:'} <strong class="text-indigo-700">${formatBnDate(trk.examDateOverride)}</strong></span>` : ''}
+                </div>
+                ${trk.note ? `<p class="text-xs text-ink/80 bg-white border border-line/70 rounded-lg px-2.5 py-1.5">${escapeHtml(trk.note)}</p>` : ''}
+              </div>
+            </div>
+            <div class="flex flex-wrap sm:flex-col items-end gap-1.5 shrink-0">
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="toggleAppliedUni('${escapeHtml(u.id)}')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border transition ${
+                  trk.applied
+                    ? 'bg-emerald-600 text-white border-emerald-600'
+                    : 'bg-white text-ink border-line hover:bg-emerald-50'
+                }">${trk.applied ? (isEn() ? 'Applied ✓' : 'আবেদন ✓') : (isEn() ? 'Mark Applied' : 'আবেদন করেছি')}</button>
+                <button type="button" onclick="openCircularModal('${escapeHtml(u.id)}')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-line bg-white hover:bg-stone-100 text-ink">${isEn() ? 'Edit / ID' : 'তথ্য / রোল'}</button>
+                <button type="button" onclick="removeUniFromCalendar('${escapeHtml(u.id)}')" class="px-2 py-1.5 rounded-lg text-xs font-semibold border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700" title="Remove">✕</button>
+              </div>
+            </div>
+          </div>
+        `),
+        ...sortedCustom.map(ev => {
+          const days = diffDaysIso(todayStr, ev.date);
+          const countLabel = days === 0 ? t('endsToday') : (days > 0 ? (isEn() ? `In ${days}d` : `${toBnDigits(days)} দিন বাকি`) : (isEn() ? `${Math.abs(days)}d ago` : `${toBnDigits(Math.abs(days))} দিন আগে`));
+          return `
+            <div class="bg-indigo-50/60 border border-indigo-200 rounded-xl p-3.5 flex items-center justify-between gap-3">
+              <div class="min-w-0 space-y-0.5">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[11px] font-bold">${escapeHtml(ev.type)}</span>
+                  <span class="text-sm font-bold text-ink">${escapeHtml(ev.title)}</span>
+                </div>
+                <div class="text-xs text-muted">${formatBnDate(ev.date)} • <strong class="text-indigo-800">${escapeHtml(countLabel)}</strong>${ev.note ? ' • ' + escapeHtml(ev.note) : ''}</div>
+              </div>
+              <button type="button" onclick="deleteCustomCalendarEvent('${escapeHtml(ev.id)}')" class="px-2.5 py-1.5 rounded-lg border border-rose-200 bg-white text-rose-700 text-xs font-semibold hover:bg-rose-50 shrink-0">${isEn() ? 'Delete' : 'মুছুন'}</button>
+            </div>
+          `;
+        })
+      ].join('');
+
+      container.innerHTML = `
+        <!-- 4 KPI Cards (admission-calendar.com style) -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="bg-white border border-emerald-200 rounded-2xl p-4 shadow-sm">
+            <div class="text-xs font-semibold text-emerald-700">${escapeHtml(t('calKpiApplied'))}</div>
+            <div class="text-2xl font-extrabold text-emerald-800 tabular-nums mt-1">${formatNum(appliedList.length)}${escapeHtml(t('countSuffix'))}</div>
+          </div>
+          <div class="bg-white border border-amber-200 rounded-2xl p-4 shadow-sm">
+            <div class="text-xs font-semibold text-amber-800">${escapeHtml(t('calKpiPending'))}</div>
+            <div class="text-2xl font-extrabold text-amber-900 tabular-nums mt-1">${formatNum(pendingTargets.length)}${escapeHtml(t('countSuffix'))}</div>
+          </div>
+          <div class="bg-white border border-rose-200 rounded-2xl p-4 shadow-sm">
+            <div class="text-xs font-semibold text-rose-700">${escapeHtml(t('calKpiNext'))}</div>
+            <div class="text-sm font-bold text-ink truncate mt-2">${escapeHtml(nextMilestoneText)}</div>
+          </div>
+          <div class="bg-white border border-sky-200 rounded-2xl p-4 shadow-sm">
+            <div class="text-xs font-semibold text-sky-800">${escapeHtml(t('calKpiStudy'))}</div>
+            <div class="text-2xl font-extrabold text-sky-900 tabular-nums mt-1">${formatNum(Math.round(weeklyHours * 10) / 10)}${escapeHtml(t('calHrsSuffix'))}</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left Main Column (Monthly Grid + Tracked Universities Timeline) -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Monthly Calendar Widget -->
+            <div class="bg-white border border-line rounded-2xl p-5 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div>
+                  <h2 class="text-base sm:text-lg font-bold text-ink">${escapeHtml(t('calMonthTitle'))}</h2>
+                  <p class="text-xs text-muted font-semibold">${escapeHtml(monthName)}</p>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="shiftCalendarMonth(-1)" class="px-2.5 py-1.5 rounded-lg border border-line bg-paper hover:bg-stone-100 text-xs font-bold">←</button>
+                  <button type="button" onclick="goCalendarToday()" class="px-3 py-1.5 rounded-lg border border-brand-600 text-brand-700 bg-brand-50 hover:bg-brand-100 text-xs font-bold">${escapeHtml(t('calTodayBtn'))}</button>
+                  <button type="button" onclick="shiftCalendarMonth(1)" class="px-2.5 py-1.5 rounded-lg border border-line bg-paper hover:bg-stone-100 text-xs font-bold">→</button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-bold text-muted mb-1.5">
+                ${weekdays.map(w => `<div class="py-1">${escapeHtml(w)}</div>`).join('')}
+              </div>
+              <div class="grid grid-cols-7 gap-1.5">${gridCellsHtml}</div>
+
+              <div class="flex flex-wrap items-center gap-3 mt-4 pt-3 border-t border-line/70 text-[11px] text-muted">
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>${escapeHtml(t('calLegendStart'))}</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>${escapeHtml(t('calLegendDeadline'))}</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>${escapeHtml(t('calLegendApplied'))}</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>${escapeHtml(t('calLegendExam'))}</span>
+              </div>
+              ${selectedEventsHtml}
+            </div>
+
+            <!-- Quick Add + Tracked Universities Timeline -->
+            <div class="bg-white border border-line rounded-2xl p-5 shadow-sm space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <h2 class="text-base sm:text-lg font-bold text-ink">${escapeHtml(t('calTimelineTitle'))}</h2>
+                <div class="flex gap-2">
+                  <select id="cal-quick-add-uni" class="px-3 py-1.5 text-xs bg-paper border border-line rounded-xl max-w-[210px]">
+                    ${universities.map(u => `<option value="${escapeHtml(u.id)}">${escapeHtml(u.short)} — ${escapeHtml(isEn() ? u.nameEn : u.nameBn)}</option>`).join('')}
+                  </select>
+                  <button type="button" onclick="addUniToMyCalendarFromSelect()" class="px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shrink-0">${escapeHtml(t('calQuickAddBtn'))}</button>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5">
+                ${[
+                  { id: 'all', label: t('calFilterAll') },
+                  { id: 'applied', label: t('calFilterApplied') },
+                  { id: 'pending', label: t('calFilterPending') },
+                  { id: 'custom', label: t('calFilterCustom') }
+                ].map(f => `
+                  <button type="button" onclick="setCalendarFilter('${f.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
+                    uiState.calendarFilter === f.id
+                      ? 'bg-ink text-white border-ink shadow-sm'
+                      : 'bg-paper text-muted border-line hover:text-ink'
+                  }">${escapeHtml(f.label)}</button>
+                `).join('')}
+              </div>
+
+              <div class="space-y-2.5">
+                ${timelineCardsHtml || `<div class="rounded-xl bg-paper border border-line p-6 text-center text-xs sm:text-sm text-muted">${escapeHtml(t('calEmptyTimeline'))}</div>`}
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Sidebar (Custom Deadline + Study Hour Tracker) -->
+          <div class="lg:col-span-5 space-y-6">
+            <!-- Custom Event / Exam Date Form -->
+            <div class="bg-white border border-line rounded-2xl p-5 shadow-sm space-y-3">
+              <h3 class="text-base font-bold text-ink">${escapeHtml(t('calAddEventTitle'))}</h3>
+              <form onsubmit="saveCustomCalendarEvent(event)" class="space-y-3">
+                <input id="cal-ev-title" required type="text" placeholder="${escapeHtml(t('calEventTitlePh'))}" class="w-full px-3.5 py-2 text-sm bg-paper border border-line rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30" />
+                <div class="grid grid-cols-2 gap-2.5">
+                  <input id="cal-ev-date" required type="date" value="${escapeHtml(uiState.calendarSelectedDate || todayStr)}" class="w-full px-3 py-2 text-xs bg-paper border border-line rounded-xl" />
+                  <select id="cal-ev-type" class="w-full px-3 py-2 text-xs bg-paper border border-line rounded-xl">
+                    <option value="Exam">${isEn() ? 'Admission Exam' : 'ভর্তি পরীক্ষা (Exam)'}</option>
+                    <option value="Admit Card">${isEn() ? 'Admit Card' : 'অ্যাডমিট কার্ড'}</option>
+                    <option value="Deadline">${isEn() ? 'Fee / Deadline' : 'ফি / ডেডলাইন'}</option>
+                    <option value="Study Goal">${isEn() ? 'Mock / Goal' : 'মডেল টেস্ট / লক্ষ্য'}</option>
+                  </select>
+                </div>
+                <input id="cal-ev-note" type="text" placeholder="${escapeHtml(t('calEventNotePh'))}" class="w-full px-3.5 py-2 text-xs bg-paper border border-line rounded-xl" />
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-ink hover:bg-stone-800 text-white text-xs font-bold transition">${escapeHtml(t('calEventAddBtn'))}</button>
+              </form>
+            </div>
+
+            <!-- Daily Study Hour Tracker (inspired by admission-calendar.com) -->
+            <div class="bg-white border border-line rounded-2xl p-5 shadow-sm space-y-4">
+              <div class="space-y-1">
+                <h3 class="text-base font-bold text-ink">${escapeHtml(t('calStudyTitle'))}</h3>
+                <p class="text-xs text-muted">${escapeHtml(t('calStudyDesc'))}</p>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5 text-xs">
+                <div class="rounded-xl bg-brand-50 border border-brand-100 p-3">
+                  <span class="text-brand-700 font-semibold">${escapeHtml(t('calStudyToday'))}</span>
+                  <div class="text-lg font-extrabold text-brand-900 tabular-nums">${formatNum(Math.round(todayHours * 10) / 10)}${escapeHtml(t('calHrsSuffix'))}</div>
+                </div>
+                <div class="rounded-xl bg-paper border border-line p-3">
+                  <span class="text-muted font-semibold">${escapeHtml(t('calStudyAvg'))}</span>
+                  <div class="text-lg font-extrabold text-ink tabular-nums">${formatNum(avgDaily)}${escapeHtml(t('calHrsSuffix'))}</div>
+                </div>
+              </div>
+
+              <!-- 7-Day Mini Bar Chart -->
+              <div class="rounded-xl bg-paper border border-line p-3">
+                <div class="grid grid-cols-7 gap-1.5 items-end h-20">
+                  ${sevenDayBuckets.map(b => {
+                    const pct = b.hours > 0 ? Math.max(12, Math.round((b.hours / maxBucketHrs) * 100)) : 4;
+                    return `
+                      <div class="flex flex-col items-center justify-end h-full gap-1" title="${escapeHtml(b.date)}: ${b.hours}h">
+                        <span class="text-[10px] font-bold text-muted tabular-nums">${b.hours > 0 ? formatNum(b.hours) : ''}</span>
+                        <div class="w-full rounded-t-md ${b.hours > 0 ? 'bg-brand-600' : 'bg-stone-200'}" style="height: ${pct}%"></div>
+                        <span class="text-[10px] font-semibold text-ink tabular-nums">${escapeHtml(b.label)}</span>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              <form onsubmit="saveStudyLog(event)" class="space-y-2.5">
+                <div class="grid grid-cols-2 gap-2">
+                  <input id="study-log-date" type="date" value="${escapeHtml(todayStr)}" class="px-3 py-2 text-xs bg-paper border border-line rounded-xl" />
+                  <input id="study-log-hours" required type="number" step="0.5" min="0.5" max="24" placeholder="${isEn() ? 'Hours (e.g. 5.5)' : 'ঘণ্টা (যেমন: ৫.৫)'}" class="px-3 py-2 text-xs bg-paper border border-line rounded-xl" />
+                </div>
+                <input id="study-log-topic" type="text" placeholder="${escapeHtml(t('calStudyTopicPh'))}" class="w-full px-3.5 py-2 text-xs bg-paper border border-line rounded-xl" />
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition">${escapeHtml(t('calStudySaveBtn'))}</button>
+              </form>
+
+              ${studyLogs.length ? `
+                <div class="space-y-1.5 max-h-44 overflow-y-auto pr-1">
+                  ${studyLogs.slice(0, 8).map(l => `
+                    <div class="flex items-center justify-between gap-2 text-xs bg-paper border border-line rounded-lg px-3 py-2">
+                      <div class="min-w-0">
+                        <span class="font-bold text-brand-700 tabular-nums">${formatNum(l.hours)}${escapeHtml(t('calHrsSuffix'))}</span>
+                        <span class="text-muted"> • ${formatBnDate(l.date)}</span>
+                        <div class="truncate text-ink font-medium">${escapeHtml(l.topic)}</div>
+                      </div>
+                      <button type="button" onclick="deleteStudyLog('${escapeHtml(l.id)}')" class="text-rose-600 hover:underline font-semibold shrink-0">✕</button>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      `;
     }
 
     /* ============================================================================
@@ -1741,6 +2624,7 @@
         .sort((a, b) => a.timing.daysLeft - b.timing.daysLeft);
       const upcomingCount = enriched.filter(u => u.timing.status === 'upcoming').length;
       const endedCount = enriched.filter(u => u.timing.status === 'ended').length;
+      const appliedCount = enriched.filter(u => getUniTrack(u.id).applied).length;
       const nearest = ongoingList[0];
 
       document.getElementById('circular-stats').innerHTML = `
@@ -1752,18 +2636,32 @@
           <div class="text-xs text-sky-800 font-semibold">${escapeHtml(t('statUpcoming'))}</div>
           <div class="text-xl font-bold text-sky-900 tabular-nums">${formatNum(upcomingCount)}${escapeHtml(t('countSuffix'))}</div>
         </div>
-        <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 col-span-2">
+        <button type="button" onclick="setStatusFilter('applied')" class="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-left hover:bg-emerald-100/70 transition">
+          <div class="flex items-center justify-between gap-1.5">
+            <span class="text-xs text-emerald-800 font-semibold truncate">${escapeHtml(t('statApplied'))}</span>
+            <span class="text-[11px] font-bold text-emerald-700 underline whitespace-nowrap shrink-0" onclick="event.stopPropagation(); navigatePublic('my-calendar')">${escapeHtml(t('openMyCalendarShort'))}</span>
+          </div>
+          <div class="text-xl font-bold text-emerald-900 tabular-nums">${formatNum(appliedCount)}${escapeHtml(t('countSuffix'))}</div>
+        </button>
+        <div class="rounded-xl bg-amber-50 border border-amber-200 p-3">
           <div class="text-xs text-amber-800 font-semibold">${escapeHtml(t('statNearest'))}</div>
-          <div class="text-sm font-bold text-amber-950 truncate">${
+          <div class="text-sm font-bold text-amber-950 truncate mt-1">${
             nearest ? `${escapeHtml(nearest.short)} — ${escapeHtml(nearest.timing.badgeText)}` : escapeHtml(t('statNone'))
           }</div>
         </div>
       `;
 
-      // Filter by category, status, and search
+      // Filter by category, status (including applied / my-calendar), and search
       let filtered = enriched.filter(u => {
         if (uiState.selectedCategory !== 'সবগুলো' && u.category !== uiState.selectedCategory) return false;
-        if (uiState.selectedStatus !== 'all' && u.timing.status !== uiState.selectedStatus) return false;
+        if (uiState.selectedStatus === 'applied') {
+          if (!getUniTrack(u.id).applied) return false;
+        } else if (uiState.selectedStatus === 'calendar') {
+          const trk = getUniTrack(u.id);
+          if (!trk.applied && !trk.targeted) return false;
+        } else if (uiState.selectedStatus !== 'all' && u.timing.status !== uiState.selectedStatus) {
+          return false;
+        }
         if (query) {
           const hay = [
             u.short, u.nameBn, u.nameEn, u.category, getCategoryLabel(u.category), u.units, getUniField(u, 'units'), u.eligibility, getUniField(u, 'eligibility'),
@@ -1820,8 +2718,12 @@
         const isTopUrgent = u.timing.status === 'ongoing' && u.timing.daysLeft <= 3;
         const primaryTitle = isEn() ? u.nameEn : u.nameBn;
         const secondaryTitle = isEn() ? u.nameBn : u.nameEn;
+        const trk = getUniTrack(u.id);
+        const cardBorder = trk.applied
+          ? 'border-emerald-400 ring-1 ring-emerald-200'
+          : (isTopUrgent ? 'border-rose-300 ring-1 ring-rose-100' : 'border-line');
         return `
-          <article class="bg-white border ${isTopUrgent ? 'border-rose-300 ring-1 ring-rose-100' : 'border-line'} rounded-2xl p-5 flex flex-col justify-between gap-4 shadow-sm hover:shadow-md transition ${isEnded ? 'opacity-75' : ''}">
+          <article class="bg-white border ${cardBorder} rounded-2xl p-5 flex flex-col justify-between gap-4 shadow-sm hover:shadow-md transition ${isEnded && !trk.applied ? 'opacity-75' : ''}">
             <div class="space-y-3">
               <!-- Top Row: Official Logo + Title + Badge -->
               <div class="flex items-start justify-between gap-2">
@@ -1838,7 +2740,10 @@
                 </span>
               </div>
 
-              <p class="text-xs text-muted font-medium">${escapeHtml(secondaryTitle)}</p>
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <p class="text-xs text-muted font-medium truncate">${escapeHtml(secondaryTitle)}</p>
+                ${trk.applied ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold shrink-0">✓ ${escapeHtml(t('appliedBadge'))}${trk.unitApplied ? ` • ${escapeHtml(trk.unitApplied)}` : ''}</span>` : (trk.targeted ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold shrink-0">★ ${escapeHtml(t('inCalendarBadge'))}</span>` : '')}
+              </div>
 
               <!-- Units & Dates -->
               <div class="rounded-xl bg-paper border border-line/80 p-3 space-y-1.5 text-xs">
@@ -1857,8 +2762,26 @@
               </div>
             </div>
 
+            <!-- Personal Applied & Calendar Buttons -->
+            <div class="space-y-2 pt-1">
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="toggleAppliedUni('${escapeHtml(u.id)}')" class="flex-1 px-2.5 py-2 rounded-xl border text-xs font-bold transition ${
+                  trk.applied
+                    ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm hover:bg-emerald-700'
+                    : 'bg-emerald-50/60 text-emerald-800 border-emerald-200 hover:bg-emerald-100'
+                }">
+                  ${escapeHtml(trk.applied ? t('appliedBtnActive') : t('markAppliedBtn'))}
+                </button>
+                <button type="button" onclick="toggleTargetedUni('${escapeHtml(u.id)}')" class="flex-1 px-2.5 py-2 rounded-xl border text-xs font-bold transition ${
+                  trk.targeted
+                    ? 'bg-amber-50 text-amber-800 border-amber-300'
+                    : 'bg-white text-muted border-line hover:text-ink hover:bg-stone-50'
+                }">
+                  ${escapeHtml(trk.targeted ? t('inCalendarBtnActive') : t('addCalendarBtn'))}
+                </button>
+              </div>
             <!-- Action Buttons -->
-            <div class="flex items-center gap-2 pt-1">
+            <div class="flex items-center gap-2">
               <button type="button" onclick="openCircularModal('${escapeHtml(u.id)}')" class="flex-1 px-3 py-2.5 rounded-xl border border-line bg-paper hover:bg-stone-100 text-xs font-semibold text-ink transition">
                 ${escapeHtml(t('officialCircularBtn'))}
               </button>
@@ -1869,6 +2792,7 @@
               }">
                 ${escapeHtml(isEnded ? t('visitPortalBtn') : t('applyNowBtn'))}
               </a>
+            </div>
             </div>
           </article>
         `;
@@ -1899,6 +2823,7 @@
 
       const primaryTitle = isEn() ? u.nameEn : u.nameBn;
       const secondaryTitle = isEn() ? u.nameBn : u.nameEn;
+      const trk = getUniTrack(u.id);
 
       document.getElementById('circular-modal-content').innerHTML = `
         <div class="flex items-start justify-between gap-4 border-b border-line pb-4">
@@ -1945,6 +2870,52 @@
           </div>
 
           ${constituentsHtml}
+
+          <!-- My Application & Calendar Tracker Form -->
+          <div id="modal-tracker-box" class="rounded-xl bg-paper border border-brand-200 p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-xs font-bold text-brand-800 uppercase">${escapeHtml(t('modalTrackerHeading'))}</h3>
+                <p class="text-xs text-muted">${escapeHtml(t('modalTrackerDesc'))}</p>
+              </div>
+              <button type="button" onclick="closeCircularModal(); navigatePublic('my-calendar')" class="px-2.5 py-1 rounded-lg bg-white border border-brand-200 text-brand-700 text-xs font-bold hover:bg-brand-50">${escapeHtml(t('modalViewInCalBtn'))}</button>
+            </div>
+            <div class="flex flex-wrap gap-3 text-xs">
+              <label class="inline-flex items-center gap-2 font-semibold text-ink cursor-pointer">
+                <input id="mod-trk-applied" type="checkbox" ${trk.applied ? 'checked' : ''} class="rounded border-line text-brand-600 focus:ring-brand-600" />
+                <span>${escapeHtml(t('modalChkApplied'))}</span>
+              </label>
+              <label class="inline-flex items-center gap-2 font-semibold text-ink cursor-pointer">
+                <input id="mod-trk-targeted" type="checkbox" ${trk.targeted ? 'checked' : ''} class="rounded border-line text-amber-600 focus:ring-amber-600" />
+                <span>${escapeHtml(t('modalChkTarget'))}</span>
+              </label>
+              <label class="inline-flex items-center gap-2 font-semibold text-ink cursor-pointer">
+                <input id="mod-trk-admit" type="checkbox" ${trk.admitDownloaded ? 'checked' : ''} class="rounded border-line text-sky-600 focus:ring-sky-600" />
+                <span>${escapeHtml(t('modalChkAdmit'))}</span>
+              </label>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+              <div>
+                <label class="block text-[11px] font-semibold text-muted mb-1">${escapeHtml(t('modalUnitInputLabel'))}</label>
+                <input id="mod-trk-unit" type="text" value="${escapeHtml(trk.unitApplied)}" placeholder="KA, KHA" class="w-full px-3 py-2 bg-white border border-line rounded-xl" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-muted mb-1">${escapeHtml(t('modalRollInputLabel'))}</label>
+                <div class="flex gap-1">
+                  <input id="mod-trk-id" type="text" value="${escapeHtml(trk.applicantId)}" placeholder="123456 / PIN" class="w-full px-3 py-2 bg-white border border-line rounded-xl font-mono" />
+                  <button type="button" onclick="copyText(document.getElementById('mod-trk-id').value, 'Applicant ID')" class="px-2.5 py-2 rounded-xl border border-line bg-white hover:bg-stone-100 font-semibold shrink-0">${isEn() ? 'Copy' : 'কপি'}</button>
+                </div>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-muted mb-1">${escapeHtml(t('modalExamOverrideLabel'))}</label>
+                <input id="mod-trk-exam" type="date" value="${escapeHtml(trk.examDateOverride)}" class="w-full px-3 py-2 bg-white border border-line rounded-xl" />
+              </div>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="mod-trk-note" type="text" value="${escapeHtml(trk.note)}" placeholder="${escapeHtml(t('modalNoteInputLabel'))}" class="flex-1 px-3 py-2 text-xs bg-white border border-line rounded-xl" />
+              <button type="button" onclick="saveModalUniTracker('${escapeHtml(u.id)}')" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-sm shrink-0">${escapeHtml(t('modalSaveTrackerBtn'))}</button>
+            </div>
+          </div>
         </div>
 
         <div class="flex flex-wrap items-center justify-end gap-2.5 pt-2 border-t border-line">
@@ -2310,12 +3281,24 @@
 
       const recordId = (data.hscRoll || data.sscRoll || data.mobile || 'rec_' + Date.now()).toString();
       const syncedAt = new Date().toISOString();
+      const appliedUniversities = universities
+        .map(u => ({ u, trk: getUniTrack(u.id) }))
+        .filter(item => item.trk.applied)
+        .map(item => ({
+          id: item.u.id,
+          short: item.u.short,
+          nameEn: item.u.nameEn,
+          unitApplied: item.trk.unitApplied,
+          applicantId: item.trk.applicantId,
+          appliedAt: item.trk.appliedAt
+        }));
       const payload = {
         type: 'student_sync',
         recordId,
         syncedAt,
         source: SITE_ORIGIN,
         student: { ...data, photo300x300: undefined, signature300x80: undefined },
+        appliedUniversities,
         photo300x300: data.photo300x300 || '',
         signature300x80: data.signature300x80 || ''
       };
@@ -2483,6 +3466,21 @@
             <div>NID: <span class="font-mono">${escapeHtml(d.motherNid || '—')}</span></div>
           </div>
         </div>
+
+        ${(() => {
+          const appliedRows = universities
+            .map(u => ({ u, trk: getUniTrack(u.id) }))
+            .filter(item => item.trk.applied);
+          if (!appliedRows.length) return '';
+          return `
+            <div class="mb-4 p-3 rounded-xl border border-line text-xs space-y-1">
+              <div class="font-bold text-ink border-b border-line pb-1">${isEn() ? `Applied Universities (${appliedRows.length})` : `আবেদনকৃত বিশ্ববিদ্যালয়সমূহ (${toBnDigits(appliedRows.length)}টি)`}</div>
+              <div class="flex flex-wrap gap-2 pt-1">
+                ${appliedRows.map(({ u, trk }) => `<span class="px-2 py-0.5 rounded border border-line bg-paper font-medium">${escapeHtml(u.short)}${trk.unitApplied ? ` (${escapeHtml(trk.unitApplied)})` : ''}${trk.applicantId ? ` — ID: ${escapeHtml(trk.applicantId)}` : ''}</span>`).join('')}
+              </div>
+            </div>
+          `;
+        })()}
 
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-3 border-t border-line text-xs">
           <div class="space-y-1">
@@ -3381,7 +4379,8 @@ function doPost(e) {
       const urls = [
         { loc: `${SITE_ORIGIN}/`, freq: 'daily', priority: '1.0' },
         { loc: `${SITE_ORIGIN}/?tab=circulars`, freq: 'daily', priority: '0.95' },
-        { loc: `${SITE_ORIGIN}/?tab=my-info`, freq: 'weekly', priority: '0.85' },
+        { loc: `${SITE_ORIGIN}/?tab=my-profile`, freq: 'weekly', priority: '0.85' },
+        { loc: `${SITE_ORIGIN}/?tab=my-calendar`, freq: 'weekly', priority: '0.85' },
         { loc: `${SITE_ORIGIN}/?tab=transparency`, freq: 'monthly', priority: '0.75' },
         { loc: `${SITE_ORIGIN}/?tab=donate`, freq: 'monthly', priority: '0.70' }
       ];
@@ -3463,8 +4462,9 @@ function doPost(e) {
         buildStudentFormFields();
         renderTransparencyView();
         renderDonationMethods();
+        updateProfileHeaderCounters();
         const initialTab = urlParams.get('tab');
-        const validTabs = ['circulars', 'my-info', 'transparency', 'donate'];
+        const validTabs = ['circulars', 'my-profile', 'my-calendar', 'my-info', 'transparency', 'donate'];
         navigatePublic(validTabs.includes(initialTab) ? initialTab : 'circulars', false);
       }
     });
