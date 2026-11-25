@@ -4060,6 +4060,13 @@
       updateImageEditorPreview();
     }
 
+    function onEdExportChange(field, value) {
+      if (!imgEdState) return;
+      if (field === 'targetKb') imgEdState.targetKb = value;
+      else if (field === 'format') imgEdState.formatChoice = value;
+      updateImageEditorPreview();
+    }
+
     function bindEditorCanvasDrag() {
       const canvas = document.getElementById('img-ed-preview-canvas');
       if (!canvas || !imgEdState) return;
@@ -4264,13 +4271,13 @@
                 <div>
                   <label class="block text-[11px] font-semibold text-muted mb-1">${en ? 'Target File Size (optional)' : 'টার্গেট ফাইল সাইজ (ঐচ্ছিক)'}</label>
                   <div class="flex">
-                    <input id="ed-target-kb" type="number" min="5" max="2048" value="${escapeHtml(s.targetKb)}" placeholder="${en ? 'e.g. 100' : 'যেমন: 100'}" oninput="imgEdState.targetKb = this.value; updateImageEditorPreview()" class="w-full px-3 py-2 text-xs font-mono bg-white border border-line rounded-l-xl focus:outline-none" />
+                    <input id="ed-target-kb" type="number" min="5" max="2048" value="${escapeHtml(s.targetKb)}" placeholder="${en ? 'e.g. 100' : 'যেমন: 100'}" oninput="onEdExportChange('targetKb', this.value)" class="w-full px-3 py-2 text-xs font-mono bg-white border border-line rounded-l-xl focus:outline-none" />
                     <span class="px-2.5 py-2 text-xs font-bold bg-stone-100 border border-l-0 border-line rounded-r-xl text-ink">KB</span>
                   </div>
                 </div>
                 <div>
                   <label class="block text-[11px] font-semibold text-muted mb-1">${en ? 'Save Image As' : 'ফরম্যাট নির্বাচন'}</label>
-                  <select id="ed-format" onchange="imgEdState.formatChoice = this.value; updateImageEditorPreview()" class="w-full px-3 py-2 text-xs font-semibold bg-white border border-line rounded-xl">
+                  <select id="ed-format" onchange="onEdExportChange('format', this.value)" class="w-full px-3 py-2 text-xs font-semibold bg-white border border-line rounded-xl">
                     <option value="image/jpeg" ${s.formatChoice === 'image/jpeg' ? 'selected' : ''}>JPG (Admission Standard)</option>
                     <option value="image/png" ${s.formatChoice === 'image/png' ? 'selected' : ''}>PNG</option>
                     <option value="image/webp" ${s.formatChoice === 'image/webp' ? 'selected' : ''}>WEBP</option>
