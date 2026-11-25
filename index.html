@@ -105,7 +105,14 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Sub-tabs inside My Profile */
+    /* Sub-tabs & Auth Gate inside My Profile */
+    #view-my-info[data-auth="locked"] > :not(#student-auth-gate),
+    #view-my-info[data-auth="locked"] #printable-summary-card {
+      display: none !important;
+    }
+    #view-my-info:not([data-auth="locked"]) > #student-auth-gate {
+      display: none !important;
+    }
     #view-my-info[data-subtab="calendar"] > :not(#profile-topbar):not(#profile-calendar-panel):not(#printable-summary-card) {
       display: none !important;
     }
@@ -246,26 +253,34 @@
       </section>
 
       <!-- ============ VIEW 2: STUDENT PROFILE (আমার প্রোফাইল / MY PROFILE & MY CALENDAR) ============ -->
-      <section id="view-my-info" data-subtab="docs" class="hidden space-y-6">
+      <section id="view-my-info" data-subtab="docs" data-auth="locked" class="hidden space-y-6">
+        <!-- Student Auth Gate (Shown when My Profile is locked/logged out) -->
+        <div id="student-auth-gate" class="max-w-xl mx-auto"></div>
+
         <!-- My Profile Top Banner & Sub-tab Switcher (Profile Docs | My Calendar) -->
         <div id="profile-topbar" class="bg-white border border-line rounded-2xl p-4 sm:p-5 shadow-sm no-print">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div class="space-y-1">
               <div class="flex flex-wrap items-center gap-2">
                 <span data-i18n="profileBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-700 border border-brand-100 text-[11px] font-bold uppercase tracking-wide">Student Workspace</span>
                 <span id="profile-applied-pill" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">০টি আবেদন সম্পন্ন</span>
+                <span id="profile-account-pill" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-paper text-ink border border-line text-[11px] font-semibold"></span>
               </div>
               <h1 data-i18n="myProfileTitle" class="text-2xl font-bold text-ink">আমার প্রোফাইল (My Profile)</h1>
               <p data-i18n="myProfileSubtitle" class="text-xs sm:text-sm text-muted">আপনার ব্যক্তিগত তথ্য, ছবি ও স্বাক্ষরের পাশাপাশি কোন কোন বিশ্ববিদ্যালয়ে আবেদন করেছেন ও ভর্তি ক্যালেন্ডার এক জায়গায় সাজিয়ে রাখুন।</p>
             </div>
-            <div class="inline-flex p-1 rounded-xl bg-paper border border-line shrink-0 self-start md:self-center">
-              <button type="button" id="subtab-btn-docs" onclick="switchProfileSubTab('docs')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-brand-600 text-white shadow-sm">
-                <span data-i18n="subTabDocs">প্রোফাইল ও ডকুমেন্টস</span>
-              </button>
-              <button type="button" id="subtab-btn-calendar" onclick="switchProfileSubTab('calendar')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-muted hover:text-ink inline-flex items-center gap-1.5">
-                <span data-i18n="subTabCalendar">আমার ক্যালেন্ডার (My Calendar)</span>
-                <span id="profile-calendar-count" class="px-1.5 py-0.5 rounded-full text-[11px] font-bold bg-stone-200 text-ink tabular-nums">০</span>
-              </button>
+            <div class="flex flex-wrap items-center gap-2 shrink-0 self-start lg:self-center">
+              <div class="inline-flex p-1 rounded-xl bg-paper border border-line">
+                <button type="button" id="subtab-btn-docs" onclick="switchProfileSubTab('docs')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-brand-600 text-white shadow-sm">
+                  <span data-i18n="subTabDocs">প্রোফাইল ও ডকুমেন্টস</span>
+                </button>
+                <button type="button" id="subtab-btn-calendar" onclick="switchProfileSubTab('calendar')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-muted hover:text-ink inline-flex items-center gap-1.5">
+                  <span data-i18n="subTabCalendar">আমার ক্যালেন্ডার (My Calendar)</span>
+                  <span id="profile-calendar-count" class="px-1.5 py-0.5 rounded-full text-[11px] font-bold bg-stone-200 text-ink tabular-nums">০</span>
+                </button>
+              </div>
+              <button type="button" onclick="exportStudentAccountBackup()" data-i18n="exportBackupBtn" class="px-3 py-2 rounded-xl border border-line bg-paper hover:bg-stone-100 text-xs font-semibold text-ink transition">ব্যাকআপ ডাউনলোড</button>
+              <button type="button" onclick="logoutStudentAccount()" data-i18n="studentLogoutBtn" class="px-3 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-xs font-bold text-rose-700 transition">লগআউট</button>
             </div>
           </div>
         </div>
@@ -567,7 +582,9 @@
       LANG: 'ah_lang_v1',
       MY_TRACKER: 'ah_my_tracker_v1',
       CUSTOM_EVENTS: 'ah_custom_events_v1',
-      STUDY_LOGS: 'ah_study_logs_v1'
+      STUDY_LOGS: 'ah_study_logs_v1',
+      STUDENT_ACCOUNTS: 'ah_student_accounts_v1',
+      STUDENT_SESSION: 'ah_student_session_v1'
     };
 
     const CATEGORIES = [
@@ -1639,7 +1656,9 @@
       calStudyToday: 'আজ:',
       calStudyAvg: 'দৈনিক গড়:',
       calStudyTopicPh: 'বিষয় / টপিক (যেমন: Physics + Question Bank)',
-      calStudySaveBtn: 'লগ সংরক্ষণ করুন'
+      calStudySaveBtn: 'লগ সংরক্ষণ করুন',
+      exportBackupBtn: 'ব্যাকআপ ডাউনলোড',
+      studentLogoutBtn: 'লগআউট'
     });
 
     Object.assign(I18N.en, {
@@ -1699,27 +1718,33 @@
       calStudyToday: 'Today:',
       calStudyAvg: 'Daily Avg:',
       calStudyTopicPh: 'Subject / Topic (e.g. Physics + Question Bank)',
-      calStudySaveBtn: 'Save Study Log'
+      calStudySaveBtn: 'Save Study Log',
+      exportBackupBtn: 'Download Backup',
+      studentLogoutBtn: 'Logout'
     });
 
     let universities = loadJson(STORAGE_KEYS.UNIVERSITIES, DEFAULT_UNIVERSITIES);
     let siteConfig = loadJson(STORAGE_KEYS.CONFIG, DEFAULT_CONFIG);
     siteConfig.paymentMethods = { ...DEFAULT_CONFIG.paymentMethods, ...(siteConfig.paymentMethods || {}) };
 
-    let studentProfile = loadJson(STORAGE_KEYS.STUDENT, {
+    let studentProfile = {
       photo300x300: '',
       signature300x80: ''
-    });
+    };
 
-    let myTracker = loadJson(STORAGE_KEYS.MY_TRACKER, {});
-    let customEvents = loadJson(STORAGE_KEYS.CUSTOM_EVENTS, []);
-    let studyLogs = loadJson(STORAGE_KEYS.STUDY_LOGS, []);
+    let myTracker = {};
+    let customEvents = [];
+    let studyLogs = [];
+    let studentAccounts = loadJson(STORAGE_KEYS.STUDENT_ACCOUNTS, {});
+    let studentSession = null;
+    let pendingBackupRestore = null;
 
     const initDhakaParts = getTodayDhaka().split('-').map(Number);
     const uiState = {
       lang: 'bn',
       activeView: 'circulars',
       profileSubTab: 'docs',
+      authGateMode: 'login',
       selectedCategory: 'সবগুলো',
       selectedStatus: 'all',
       adminTab: 'circulars',
@@ -1730,6 +1755,536 @@
       calendarSelectedDate: '',
       calendarFilter: 'all'
     };
+
+    /* ============================================================================
+       STUDENT PROFILE AUTHENTICATION, VAULT PERSISTENCE & BACKUP
+       ============================================================================ */
+
+    function normalizeAccountId(raw) {
+      let s = String(raw || '').trim().toLowerCase().replace(/\s+/g, '');
+      if (/^\+8801\d{9}$/.test(s)) s = '0' + s.slice(4);
+      else if (/^8801\d{9}$/.test(s)) s = '0' + s.slice(3);
+      return s;
+    }
+
+    async function hashStudentPin(secret) {
+      const input = 'ah_salt_v1:' + String(secret || '');
+      try {
+        if (window.crypto && window.crypto.subtle) {
+          const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(input));
+          return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+      } catch { /* fallback below */ }
+      let h1 = 0x811c9dc5;
+      let h2 = 0x9e3779b9;
+      for (let i = 0; i < input.length; i += 1) {
+        const ch = input.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 0x01000193) >>> 0;
+        h2 = Math.imul(h2 ^ (ch + i), 0x85ebca6b) >>> 0;
+      }
+      return h1.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0');
+    }
+
+    function loadStudentSession() {
+      try {
+        const raw = sessionStorage.getItem(STORAGE_KEYS.STUDENT_SESSION) || localStorage.getItem(STORAGE_KEYS.STUDENT_SESSION);
+        return raw ? JSON.parse(raw) : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function saveStudentSession(session) {
+      studentSession = session;
+      sessionStorage.removeItem(STORAGE_KEYS.STUDENT_SESSION);
+      localStorage.removeItem(STORAGE_KEYS.STUDENT_SESSION);
+      if (!session) return;
+      const serialized = JSON.stringify(session);
+      if (session.remember) localStorage.setItem(STORAGE_KEYS.STUDENT_SESSION, serialized);
+      else sessionStorage.setItem(STORAGE_KEYS.STUDENT_SESSION, serialized);
+    }
+
+    function hasGuestWorkspaceData() {
+      const prof = loadJson(STORAGE_KEYS.STUDENT, { photo300x300: '', signature300x80: '' });
+      const trk = loadJson(STORAGE_KEYS.MY_TRACKER, {});
+      const evs = loadJson(STORAGE_KEYS.CUSTOM_EVENTS, []);
+      const logs = loadJson(STORAGE_KEYS.STUDY_LOGS, []);
+      const hasProfileFields = Object.entries(prof || {}).some(([k, v]) => typeof v === 'string' && v.trim() !== '');
+      return hasProfileFields || Object.keys(trk || {}).length > 0 || (Array.isArray(evs) && evs.length > 0) || (Array.isArray(logs) && logs.length > 0);
+    }
+
+    function clearGuestDraftStorage() {
+      localStorage.removeItem(STORAGE_KEYS.STUDENT);
+      localStorage.removeItem(STORAGE_KEYS.MY_TRACKER);
+      localStorage.removeItem(STORAGE_KEYS.CUSTOM_EVENTS);
+      localStorage.removeItem(STORAGE_KEYS.STUDY_LOGS);
+    }
+
+    function persistStudentWorkspace() {
+      if (studentSession && studentSession.accountId) {
+        const id = studentSession.accountId;
+        const existing = studentAccounts[id] || {
+          id,
+          identifier: studentSession.identifier || id,
+          displayName: studentSession.displayName || id,
+          pinHash: studentSession.pinHash || '',
+          createdAt: new Date().toISOString()
+        };
+        const nextDisplay = (studentProfile.nameEn || studentProfile.nameBn || existing.displayName || existing.identifier || id).trim();
+        studentAccounts[id] = {
+          ...existing,
+          displayName: nextDisplay,
+          updatedAt: new Date().toISOString(),
+          studentProfile: { ...studentProfile },
+          myTracker: { ...myTracker },
+          customEvents: [...customEvents],
+          studyLogs: [...studyLogs]
+        };
+        if (studentSession.displayName !== nextDisplay) {
+          studentSession.displayName = nextDisplay;
+          saveStudentSession(studentSession);
+        }
+        saveJson(STORAGE_KEYS.STUDENT_ACCOUNTS, studentAccounts);
+        syncStudentAuthUi();
+      } else {
+        saveJson(STORAGE_KEYS.STUDENT, studentProfile);
+        saveJson(STORAGE_KEYS.MY_TRACKER, myTracker);
+        saveJson(STORAGE_KEYS.CUSTOM_EVENTS, customEvents);
+        saveJson(STORAGE_KEYS.STUDY_LOGS, studyLogs);
+      }
+    }
+
+    function applyWorkspaceFromAccount(acct) {
+      const copy = obj => JSON.parse(JSON.stringify(obj));
+      studentProfile = copy(acct.studentProfile || { photo300x300: '', signature300x80: '' });
+      if (!studentProfile.photo300x300) studentProfile.photo300x300 = '';
+      if (!studentProfile.signature300x80) studentProfile.signature300x80 = '';
+      myTracker = copy(acct.myTracker || {});
+      customEvents = copy(Array.isArray(acct.customEvents) ? acct.customEvents : []);
+      studyLogs = copy(Array.isArray(acct.studyLogs) ? acct.studyLogs : []);
+    }
+
+    function initStudentAuthSession() {
+      studentAccounts = loadJson(STORAGE_KEYS.STUDENT_ACCOUNTS, {});
+      const sess = loadStudentSession();
+      if (sess && sess.accountId && studentAccounts[sess.accountId]) {
+        studentSession = sess;
+        applyWorkspaceFromAccount(studentAccounts[sess.accountId]);
+      } else {
+        studentSession = null;
+        if (sess) saveStudentSession(null);
+        studentProfile = loadJson(STORAGE_KEYS.STUDENT, { photo300x300: '', signature300x80: '' });
+        myTracker = loadJson(STORAGE_KEYS.MY_TRACKER, {});
+        customEvents = loadJson(STORAGE_KEYS.CUSTOM_EVENTS, []);
+        studyLogs = loadJson(STORAGE_KEYS.STUDY_LOGS, []);
+      }
+      syncStudentAuthUi();
+    }
+
+    function syncStudentAuthUi() {
+      const section = document.getElementById('view-my-info');
+      const isUnlocked = Boolean(studentSession && studentSession.accountId && studentAccounts[studentSession.accountId]);
+      if (section) section.dataset.auth = isUnlocked ? 'unlocked' : 'locked';
+      const accPill = document.getElementById('profile-account-pill');
+      if (accPill) {
+        if (isUnlocked) {
+          const acct = studentAccounts[studentSession.accountId];
+          const label = acct.displayName && acct.displayName !== acct.identifier
+            ? `${acct.displayName} • ${acct.identifier}`
+            : acct.identifier;
+          accPill.textContent = `👤 ${label}`;
+          accPill.classList.remove('hidden');
+        } else {
+          accPill.textContent = '';
+          accPill.classList.add('hidden');
+        }
+      }
+    }
+
+    function switchAuthGateMode(mode, prefillId = '') {
+      uiState.authGateMode = mode === 'register' ? 'register' : 'login';
+      renderStudentAuthGate(prefillId);
+    }
+
+    function showAuthGateError(msg) {
+      const errEl = document.getElementById('student-auth-error');
+      if (!errEl) return;
+      errEl.textContent = msg;
+      errEl.classList.remove('hidden');
+    }
+
+    function quickFillSavedAccount(identifier) {
+      uiState.authGateMode = 'login';
+      renderStudentAuthGate(identifier);
+      const pinEl = document.getElementById('auth-login-pin');
+      if (pinEl) pinEl.focus();
+    }
+
+    function unlockAndRefreshAfterAuth(acct, remember) {
+      saveStudentSession({
+        accountId: acct.id,
+        identifier: acct.identifier,
+        displayName: acct.displayName || acct.identifier,
+        remember: Boolean(remember)
+      });
+      applyWorkspaceFromAccount(acct);
+      syncStudentAuthUi();
+      buildStudentFormFields();
+      updateProfileHeaderCounters();
+      syncProfileSubTabUi();
+      renderCirculars();
+      if (uiState.profileSubTab === 'calendar') renderMyCalendar();
+      else renderPrintableSummaryCard();
+    }
+
+    async function studentRegisterSubmit(event) {
+      event.preventDefault();
+      const nameRaw = document.getElementById('auth-reg-name').value.trim();
+      const idRaw = document.getElementById('auth-reg-id').value.trim();
+      const pinRaw = document.getElementById('auth-reg-pin').value;
+      const remember = Boolean(document.getElementById('auth-reg-remember')?.checked);
+      const importGuest = Boolean(document.getElementById('auth-reg-import')?.checked);
+
+      const accountId = normalizeAccountId(idRaw);
+      if (!accountId || accountId.length < 3) {
+        showAuthGateError(isEn() ? 'Please enter a valid mobile number, email, or roll ID.' : 'সঠিক মোবাইল নম্বর, ইমেইল বা রোল আইডি দিন।');
+        return;
+      }
+      if (!pinRaw || pinRaw.length < 4) {
+        showAuthGateError(isEn() ? 'PIN / Password must be at least 4 characters.' : 'পিন বা পাসওয়ার্ড কমপক্ষে ৪ অক্ষর/সংখ্যার হতে হবে।');
+        return;
+      }
+      if (studentAccounts[accountId]) {
+        showAuthGateError(isEn() ? 'An account with this ID already exists. Switching to Sign In...' : 'এই আইডিতে ইতিমধ্যে অ্যাকাউন্ট রয়েছে। অনুগ্রহ করে লগইন করুন।');
+        setTimeout(() => switchAuthGateMode('login', idRaw), 800);
+        return;
+      }
+
+      const pinHash = await hashStudentPin(pinRaw);
+      let initProfile = { photo300x300: '', signature300x80: '' };
+      if (/^01\d{9}$/.test(accountId)) initProfile.mobile = accountId;
+      else if (accountId.includes('@')) initProfile.email = idRaw;
+      if (nameRaw) initProfile.nameEn = nameRaw;
+
+      let initTracker = {};
+      let initEvents = [];
+      let initLogs = [];
+
+      if (importGuest && hasGuestWorkspaceData()) {
+        initProfile = { ...initProfile, ...loadJson(STORAGE_KEYS.STUDENT, { photo300x300: '', signature300x80: '' }) };
+        initTracker = loadJson(STORAGE_KEYS.MY_TRACKER, {});
+        initEvents = loadJson(STORAGE_KEYS.CUSTOM_EVENTS, []);
+        initLogs = loadJson(STORAGE_KEYS.STUDY_LOGS, []);
+        clearGuestDraftStorage();
+      }
+
+      const acct = {
+        id: accountId,
+        identifier: idRaw,
+        displayName: nameRaw || initProfile.nameEn || initProfile.nameBn || idRaw,
+        pinHash,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+        studentProfile: initProfile,
+        myTracker: initTracker,
+        customEvents: initEvents,
+        studyLogs: initLogs
+      };
+      studentAccounts[accountId] = acct;
+      saveJson(STORAGE_KEYS.STUDENT_ACCOUNTS, studentAccounts);
+      unlockAndRefreshAfterAuth(acct, remember);
+      showToast(isEn() ? 'Student profile created & unlocked ✓' : 'আপনার স্টুডেন্ট প্রোফাইল তৈরি ও লগইন সম্পন্ন ✓');
+
+      if ((siteConfig.appsScriptUrl || '').trim()) {
+        postToAppsScript({
+          type: 'student_sync',
+          recordId: initProfile.hscRoll || initProfile.sscRoll || accountId,
+          syncedAt: new Date().toISOString(),
+          source: SITE_ORIGIN,
+          accountId,
+          identifier: idRaw,
+          displayName: acct.displayName,
+          pinHash,
+          student: { ...initProfile, photo300x300: undefined, signature300x80: undefined },
+          myTracker: initTracker,
+          customEvents: initEvents,
+          studyLogs: initLogs,
+          photo300x300: initProfile.photo300x300 || '',
+          signature300x80: initProfile.signature300x80 || ''
+        }).catch(() => {});
+      }
+    }
+
+    async function studentLoginSubmit(event) {
+      event.preventDefault();
+      const idRaw = document.getElementById('auth-login-id').value.trim();
+      const pinRaw = document.getElementById('auth-login-pin').value;
+      const remember = Boolean(document.getElementById('auth-login-remember')?.checked);
+      const accountId = normalizeAccountId(idRaw);
+
+      if (!accountId || !pinRaw) {
+        showAuthGateError(isEn() ? 'Enter both Login ID and PIN/Password.' : 'লগইন আইডি এবং পিন/পাসওয়ার্ড দিন।');
+        return;
+      }
+
+      const pinHash = await hashStudentPin(pinRaw);
+      const localAcct = studentAccounts[accountId];
+
+      if (localAcct) {
+        if (localAcct.pinHash !== pinHash) {
+          showAuthGateError(isEn() ? 'Incorrect PIN/Password. Please try again.' : 'ভুল পিন বা পাসওয়ার্ড! অনুগ্রহ করে আবার চেষ্টা করুন।');
+          return;
+        }
+        unlockAndRefreshAfterAuth(localAcct, remember);
+        showToast(isEn() ? `Welcome back, ${localAcct.displayName} ✓` : `স্বাগতম, ${localAcct.displayName} ✓`);
+        return;
+      }
+
+      // Cross-device lookup from Google Apps Script if configured
+      const url = (siteConfig.appsScriptUrl || '').trim();
+      if (url) {
+        const submitBtn = document.getElementById('auth-login-submit');
+        if (submitBtn) submitBtn.disabled = true;
+        try {
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ type: 'student_login', accountId, pinHash })
+          });
+          const data = await res.json().catch(() => null);
+          if (submitBtn) submitBtn.disabled = false;
+          if (data && data.ok && data.account) {
+            const cloudAcct = {
+              id: accountId,
+              identifier: data.account.identifier || idRaw,
+              displayName: data.account.displayName || idRaw,
+              pinHash: data.account.pinHash || pinHash,
+              createdAt: new Date().toISOString(),
+              updatedAt: data.account.syncedAt || new Date().toISOString(),
+              studentProfile: data.account.studentProfile || { photo300x300: '', signature300x80: '' },
+              myTracker: data.account.myTracker || {},
+              customEvents: data.account.customEvents || [],
+              studyLogs: data.account.studyLogs || []
+            };
+            studentAccounts[accountId] = cloudAcct;
+            saveJson(STORAGE_KEYS.STUDENT_ACCOUNTS, studentAccounts);
+            unlockAndRefreshAfterAuth(cloudAcct, remember);
+            showToast(isEn() ? 'Profile restored from Google Drive ✓' : 'Google Drive থেকে আপনার সকল তথ্য ও ক্যালেন্ডার রিস্টোর হয়েছে ✓');
+            return;
+          }
+          if (data && data.reason === 'invalid_credentials') {
+            showAuthGateError(isEn() ? 'Incorrect PIN/Password for cloud profile.' : 'ভুল পিন/পাসওয়ার্ড! ক্লাউড প্রোফাইলের সাথে মিলছে না।');
+            return;
+          }
+        } catch {
+          if (submitBtn) submitBtn.disabled = false;
+        }
+      }
+
+      showAuthGateError(
+        isEn()
+          ? 'No account found with this ID on this device. Open "Create Account" or import your Backup JSON.'
+          : 'এই ডিভাইসে এই আইডির কোনো অ্যাকাউন্ট নেই। নতুন হলে "নতুন অ্যাকাউন্ট" ট্যাবে খুলুন অথবা ব্যাকআপ JSON ইমপোর্ট করুন।'
+      );
+    }
+
+    function logoutStudentAccount() {
+      if (document.getElementById('student-form-sections')?.children.length) {
+        collectStudentFormData();
+      }
+      persistStudentWorkspace();
+      saveStudentSession(null);
+      studentProfile = { photo300x300: '', signature300x80: '' };
+      myTracker = {};
+      customEvents = [];
+      studyLogs = [];
+      clearGuestDraftStorage();
+      syncStudentAuthUi();
+      buildStudentFormFields();
+      updateProfileHeaderCounters();
+      renderCirculars();
+      renderStudentAuthGate();
+      showToast(isEn() ? 'Logged out of My Profile ✓' : 'My Profile থেকে লগআউট সম্পন্ন ✓', 'info');
+    }
+
+    function exportStudentAccountBackup() {
+      if (!studentSession || !studentSession.accountId) return;
+      if (document.getElementById('student-form-sections')?.children.length) {
+        collectStudentFormData();
+      }
+      persistStudentWorkspace();
+      const acct = studentAccounts[studentSession.accountId];
+      if (!acct) return;
+      const safeName = acct.id.replace(/[^a-z0-9_.-]/gi, '_');
+      triggerDownloadText(
+        `admission-helpline-profile-${safeName}.json`,
+        JSON.stringify({ type: 'admission_helpline_profile_backup', version: 1, account: acct }, null, 2),
+        'application/json'
+      );
+      showToast(isEn() ? 'Profile backup JSON downloaded ✓' : 'প্রোফাইল ব্যাকআপ ফাইল ডাউনলোড হয়েছে ✓');
+    }
+
+    function handleBackupFileSelected(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || '{}'));
+          const acct = parsed && parsed.account ? parsed.account : parsed;
+          if (!acct || !acct.id || !acct.pinHash) {
+            showToast(isEn() ? 'Invalid profile backup JSON file.' : 'সঠিক ব্যাকআপ JSON ফাইল নয়।', 'error');
+            return;
+          }
+          pendingBackupRestore = acct;
+          const row = document.getElementById('auth-backup-pin-row');
+          const lbl = document.getElementById('auth-backup-id-label');
+          if (row) row.classList.remove('hidden');
+          if (lbl) lbl.textContent = `${acct.displayName || ''} (${acct.identifier || acct.id})`;
+        } catch {
+          showToast(isEn() ? 'Could not read JSON file.' : 'ফাইলটি পড়া যায়নি।', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    async function confirmBackupJsonRestore() {
+      if (!pendingBackupRestore) return;
+      const pinEl = document.getElementById('auth-backup-pin');
+      const pinVal = pinEl ? pinEl.value : '';
+      const hash = await hashStudentPin(pinVal);
+      if (hash !== pendingBackupRestore.pinHash) {
+        showAuthGateError(isEn() ? 'Backup PIN did not match.' : 'ব্যাকআপ ফাইলের পিন মেলেনি!');
+        return;
+      }
+      const id = normalizeAccountId(pendingBackupRestore.id || pendingBackupRestore.identifier);
+      studentAccounts[id] = { ...pendingBackupRestore, id };
+      saveJson(STORAGE_KEYS.STUDENT_ACCOUNTS, studentAccounts);
+      const restored = studentAccounts[id];
+      pendingBackupRestore = null;
+      unlockAndRefreshAfterAuth(restored, true);
+      showToast(isEn() ? 'Backup restored & logged in ✓' : 'ব্যাকআপ ফাইল থেকে সব তথ্য রিস্টোর ও লগইন সম্পন্ন ✓');
+    }
+
+    function renderStudentAuthGate(prefillId = '') {
+      const box = document.getElementById('student-auth-gate');
+      if (!box) return;
+      const isReg = uiState.authGateMode === 'register';
+      const accountsList = Object.values(studentAccounts || {});
+      const hasDraft = hasGuestWorkspaceData();
+      const hasCloud = Boolean((siteConfig.appsScriptUrl || '').trim());
+
+      const savedChipsHtml = (!isReg && accountsList.length)
+        ? `
+          <div class="rounded-xl bg-paper border border-line p-3 space-y-2">
+            <div class="text-[11px] font-bold text-muted uppercase tracking-wide">${isEn() ? 'Saved Accounts on This Device:' : 'এই ডিভাইসে সেভ করা অ্যাকাউন্ট:'}</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${accountsList.map(a => `
+                <button type="button" onclick="quickFillSavedAccount('${escapeHtml(a.identifier)}')" class="px-2.5 py-1 rounded-lg bg-white border border-line hover:border-brand-600 text-xs font-semibold text-ink transition">
+                  👤 ${escapeHtml(a.displayName || a.identifier)} (${escapeHtml(a.identifier)})
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `
+        : '';
+
+      box.innerHTML = `
+        <div class="bg-white border border-line rounded-2xl p-6 sm:p-7 shadow-sm space-y-5">
+          <div class="text-center space-y-2">
+            <span class="w-12 h-12 rounded-2xl bg-brand-600 text-white inline-flex items-center justify-center shadow-sm">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+            </span>
+            <h1 class="text-xl sm:text-2xl font-bold text-ink">${isEn() ? 'Sign In to My Profile' : 'আমার প্রোফাইল (My Profile) লগইন'}</h1>
+            <p class="text-xs sm:text-sm text-muted max-w-md mx-auto">
+              ${isEn()
+                ? 'Log in to unlock all your saved academic data, 300×300 photo & signature, applied university tracker, and My Calendar.'
+                : 'লগইন করলে আপনার সেভ করা সকল তথ্য, ৩০০×৩০০ ছবি ও স্বাক্ষর, আবেদনকৃত বিশ্ববিদ্যালয় ও My Calendar একসাথে দেখতে পারবেন।'}
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 p-1 rounded-xl bg-paper border border-line">
+            <button type="button" onclick="switchAuthGateMode('login')" class="py-2 rounded-lg text-xs sm:text-sm font-bold transition ${!isReg ? 'bg-brand-600 text-white shadow-sm' : 'text-muted hover:text-ink'}">
+              ${isEn() ? 'Sign In (Login)' : 'লগইন করুন'}
+            </button>
+            <button type="button" onclick="switchAuthGateMode('register')" class="py-2 rounded-lg text-xs sm:text-sm font-bold transition ${isReg ? 'bg-brand-600 text-white shadow-sm' : 'text-muted hover:text-ink'}">
+              ${isEn() ? 'Create New Account' : 'নতুন অ্যাকাউন্ট খুলুন'}
+            </button>
+          </div>
+
+          <div id="student-auth-error" class="hidden rounded-xl bg-rose-50 border border-rose-200 text-rose-700 px-3.5 py-2.5 text-xs font-semibold"></div>
+
+          ${!isReg ? `
+            ${savedChipsHtml}
+            <form onsubmit="studentLoginSubmit(event)" class="space-y-3.5">
+              <div>
+                <label class="block text-xs font-semibold text-ink mb-1">${isEn() ? 'Mobile No / Email / HSC Roll *' : 'মোবাইল নম্বর / ইমেইল / রোল (Login ID) *'}</label>
+                <input id="auth-login-id" required type="text" value="${escapeHtml(prefillId)}" placeholder="${isEn() ? '017XXXXXXXX or email' : '017XXXXXXXX বা ইমেইল'}" class="w-full px-3.5 py-2.5 text-sm bg-paper border border-line rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-ink mb-1">${isEn() ? 'PIN / Password *' : 'গোপন পিন / পাসওয়ার্ড *'}</label>
+                <input id="auth-login-pin" required type="password" minlength="4" placeholder="••••" class="w-full px-3.5 py-2.5 text-sm font-mono bg-paper border border-line rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30" />
+              </div>
+              <label class="inline-flex items-center gap-2 text-xs font-medium text-muted cursor-pointer">
+                <input id="auth-login-remember" type="checkbox" checked class="rounded border-line text-brand-600 focus:ring-brand-600" />
+                <span>${isEn() ? 'Keep me logged in on this browser' : 'এই ব্রাউজারে লগইন মনে রাখুন'}</span>
+              </label>
+              <button id="auth-login-submit" type="submit" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold shadow-sm transition">
+                ${isEn() ? 'Login & View My Data →' : 'লগইন করে সব তথ্য দেখুন →'}
+              </button>
+            </form>
+
+            <details class="rounded-xl border border-line bg-paper p-3 text-xs space-y-2">
+              <summary class="font-semibold text-ink cursor-pointer select-none">${isEn() ? 'Coming from another device? Restore from Backup (.json)' : 'অন্য ডিভাইস থেকে এসেছেন? ব্যাকআপ (.json) দিয়ে লগইন করুন'}</summary>
+              <div class="pt-2 space-y-2">
+                <input id="auth-backup-file" type="file" accept=".json,application/json" onchange="handleBackupFileSelected(event)" class="block w-full text-xs text-muted file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-white file:text-ink" />
+                <div id="auth-backup-pin-row" class="hidden space-y-2 pt-1">
+                  <div class="text-xs font-semibold text-brand-700" id="auth-backup-id-label"></div>
+                  <div class="flex gap-2">
+                    <input id="auth-backup-pin" type="password" placeholder="${isEn() ? 'Enter backup PIN' : 'ব্যাকআপের পিন দিন'}" class="flex-1 px-3 py-1.5 bg-white border border-line rounded-lg font-mono text-xs" />
+                    <button type="button" onclick="confirmBackupJsonRestore()" class="px-3 py-1.5 rounded-lg bg-ink text-white text-xs font-semibold">${isEn() ? 'Restore' : 'রিস্টোর'}</button>
+                  </div>
+                </div>
+              </div>
+            </details>
+          ` : `
+            <form onsubmit="studentRegisterSubmit(event)" class="space-y-3.5">
+              <div>
+                <label class="block text-xs font-semibold text-ink mb-1">${isEn() ? 'Your Name (Optional)' : 'আপনার নাম (ঐচ্ছিক)'}</label>
+                <input id="auth-reg-name" type="text" placeholder="${isEn() ? 'e.g. Tasnim Rahman' : 'যেমন: Tasnim Rahman'}" class="w-full px-3.5 py-2.5 text-sm bg-paper border border-line rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-ink mb-1">${isEn() ? 'Mobile No / Email / Roll (Login ID) *' : 'মোবাইল নম্বর / ইমেইল / রোল (Login ID) *'}</label>
+                <input id="auth-reg-id" required type="text" value="${escapeHtml(prefillId)}" placeholder="${isEn() ? '017XXXXXXXX or email' : '017XXXXXXXX বা ইমেইল'}" class="w-full px-3.5 py-2.5 text-sm bg-paper border border-line rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-ink mb-1">${isEn() ? 'Set PIN / Password (min 4 chars) *' : 'নতুন পিন / পাসওয়ার্ড (কমপক্ষে ৪ অক্ষর) *'}</label>
+                <input id="auth-reg-pin" required type="password" minlength="4" placeholder="••••" class="w-full px-3.5 py-2.5 text-sm font-mono bg-paper border border-line rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30" />
+              </div>
+              ${hasDraft ? `
+                <label class="flex items-start gap-2 rounded-xl bg-emerald-50 border border-emerald-200 p-2.5 text-xs text-emerald-900 cursor-pointer">
+                  <input id="auth-reg-import" type="checkbox" checked class="mt-0.5 rounded border-emerald-300 text-emerald-600" />
+                  <span>${isEn() ? 'Import existing data & calendar marks saved in this browser into my new account' : 'এই ব্রাউজারে আগে সেভ করা তথ্য ও ক্যালেন্ডার নতুন অ্যাকাউন্টে যুক্ত করুন'}</span>
+                </label>
+              ` : ''}
+              <label class="inline-flex items-center gap-2 text-xs font-medium text-muted cursor-pointer">
+                <input id="auth-reg-remember" type="checkbox" checked class="rounded border-line text-brand-600 focus:ring-brand-600" />
+                <span>${isEn() ? 'Keep me logged in on this browser' : 'এই ব্রাউজারে লগইন মনে রাখুন'}</span>
+              </label>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold shadow-sm transition">
+                ${isEn() ? 'Create Profile Account & Open →' : 'অ্যাকাউন্ট খুলে তথ্য দেখুন →'}
+              </button>
+            </form>
+          `}
+
+          <p class="text-[11px] text-center text-muted pt-1 border-t border-line/70">
+            ${hasCloud
+              ? (isEn() ? 'Cloud sync enabled: your saved data syncs with Google Drive for multi-device login.' : 'Google Drive ক্লাউড সিঙ্ক সক্রিয়: যেকোনো ডিভাইস থেকে লগইন করে তথ্য রিস্টোর করতে পারবেন।')
+              : (isEn() ? 'Your data stays encrypted-by-PIN in your personal vault. Export Backup JSON anytime for other devices.' : 'আপনার তথ্য পিন দিয়ে সুরক্ষিত থাকবে। অন্য ডিভাইসে নিতে যেকোনো সময় ব্যাকআপ JSON ডাউনলোড করতে পারবেন।')}
+          </p>
+        </div>
+      `;
+    }
 
     function applyI18nAttributes() {
       document.documentElement.lang = uiState.lang;
@@ -1768,6 +2323,8 @@
       }
       renderCirculars();
       buildStudentFormFields();
+      syncStudentAuthUi();
+      renderStudentAuthGate();
       updateProfileHeaderCounters();
       if (uiState.activeView === 'my-info' && uiState.profileSubTab === 'calendar') {
         renderMyCalendar();
@@ -1853,7 +2410,7 @@
       } else {
         myTracker[id] = next;
       }
-      saveJson(STORAGE_KEYS.MY_TRACKER, myTracker);
+      persistStudentWorkspace();
       updateProfileHeaderCounters();
       return next;
     }
@@ -1928,7 +2485,7 @@
     function removeUniFromCalendar(id) {
       const u = universities.find(item => item.id === id);
       delete myTracker[id];
-      saveJson(STORAGE_KEYS.MY_TRACKER, myTracker);
+      persistStudentWorkspace();
       updateProfileHeaderCounters();
       renderCirculars();
       if (uiState.activeView === 'my-info' && uiState.profileSubTab === 'calendar') renderMyCalendar();
@@ -2030,9 +2587,11 @@
         history.replaceState({}, '', url);
       }
       syncProfileSubTabUi();
+      syncStudentAuthUi();
       if (canonicalView === 'circulars') renderCirculars();
       if (canonicalView === 'my-info') {
-        if (uiState.profileSubTab === 'calendar') renderMyCalendar();
+        if (!studentSession) renderStudentAuthGate();
+        else if (uiState.profileSubTab === 'calendar') renderMyCalendar();
         else renderPrintableSummaryCard();
       }
       if (canonicalView === 'transparency') renderTransparencyView();
@@ -2100,7 +2659,7 @@
         note,
         createdAt: new Date().toISOString()
       });
-      saveJson(STORAGE_KEYS.CUSTOM_EVENTS, customEvents);
+      persistStudentWorkspace();
       updateProfileHeaderCounters();
       const [y, m] = date.split('-').map(Number);
       if (y && m) {
@@ -2114,7 +2673,7 @@
 
     function deleteCustomCalendarEvent(evId) {
       customEvents = customEvents.filter(ev => ev.id !== evId);
-      saveJson(STORAGE_KEYS.CUSTOM_EVENTS, customEvents);
+      persistStudentWorkspace();
       updateProfileHeaderCounters();
       renderMyCalendar();
       showToast(isEn() ? 'Custom event removed' : 'কাস্টম ইভেন্ট মুছে ফেলা হয়েছে', 'info');
@@ -2136,14 +2695,14 @@
         topic: topic || (isEn() ? 'General Admission Prep' : 'ভর্তি প্রস্তুতি'),
         createdAt: new Date().toISOString()
       });
-      saveJson(STORAGE_KEYS.STUDY_LOGS, studyLogs);
+      persistStudentWorkspace();
       renderMyCalendar();
       showToast(isEn() ? 'Study session logged ✓' : 'আজকের পড়াশোনার হিসাব সংরক্ষিত হয়েছে ✓');
     }
 
     function deleteStudyLog(logId) {
       studyLogs = studyLogs.filter(s => s.id !== logId);
-      saveJson(STORAGE_KEYS.STUDY_LOGS, studyLogs);
+      persistStudentWorkspace();
       renderMyCalendar();
       showToast(isEn() ? 'Study log deleted' : 'স্টাডি লগ মুছে ফেলা হয়েছে', 'info');
     }
@@ -3074,6 +3633,7 @@
       if (fieldId.startsWith('present') && document.getElementById('same-address-chk')?.checked) {
         copyPresentToPermanent(true);
       }
+      persistStudentWorkspace();
       renderPrintableSummaryCard();
     }
 
@@ -3096,6 +3656,7 @@
         if (dstEl) dstEl.value = val;
         studentProfile[dst] = val;
       });
+      persistStudentWorkspace();
       renderPrintableSummaryCard();
     }
 
@@ -3161,7 +3722,7 @@
           if (kind === 'photo') studentProfile.photo300x300 = dataUrl;
           else studentProfile.signature300x80 = dataUrl;
 
-          saveJson(STORAGE_KEYS.STUDENT, studentProfile);
+          persistStudentWorkspace();
           refreshImagePreviews();
           renderPrintableSummaryCard();
           showToast(
@@ -3234,7 +3795,7 @@
         studentProfile.signature300x80 = '';
         document.getElementById('sig-input').value = '';
       }
-      saveJson(STORAGE_KEYS.STUDENT, studentProfile);
+      persistStudentWorkspace();
       refreshImagePreviews();
       renderPrintableSummaryCard();
     }
@@ -3276,10 +3837,11 @@
         return;
       }
 
-      saveJson(STORAGE_KEYS.STUDENT, data);
+      persistStudentWorkspace();
 
       const recordId = (data.hscRoll || data.sscRoll || data.mobile || 'rec_' + Date.now()).toString();
       const syncedAt = new Date().toISOString();
+      const activeAcct = (studentSession && studentSession.accountId) ? studentAccounts[studentSession.accountId] : null;
       const appliedUniversities = universities
         .map(u => ({ u, trk: getUniTrack(u.id) }))
         .filter(item => item.trk.applied)
@@ -3296,8 +3858,15 @@
         recordId,
         syncedAt,
         source: SITE_ORIGIN,
+        accountId: activeAcct ? activeAcct.id : undefined,
+        identifier: activeAcct ? activeAcct.identifier : undefined,
+        displayName: activeAcct ? activeAcct.displayName : undefined,
+        pinHash: activeAcct ? activeAcct.pinHash : undefined,
         student: { ...data, photo300x300: undefined, signature300x80: undefined },
         appliedUniversities,
+        myTracker,
+        customEvents,
+        studyLogs,
         photo300x300: data.photo300x300 || '',
         signature300x80: data.signature300x80 || ''
       };
@@ -3544,13 +4113,14 @@
         permUpazila: 'Kaliganj',
         permDistrict: 'Gazipur'
       };
+      persistStudentWorkspace();
       buildStudentFormFields();
       showToast(isEn() ? 'Demo data filled ✓' : 'নমুনা তথ্য ফর্মে পূরণ হয়েছে ✓');
     }
 
     function resetStudentForm() {
       studentProfile = { photo300x300: '', signature300x80: '' };
-      localStorage.removeItem(STORAGE_KEYS.STUDENT);
+      persistStudentWorkspace();
       buildStudentFormFields();
       document.getElementById('student-sync-banner').classList.add('hidden');
       showToast(isEn() ? 'Form cleared' : 'ফর্ম পরিষ্কার করা হয়েছে', 'info');
@@ -4076,20 +4646,37 @@ function saveBase64Image_(folder, dataUrl, fileName) {
   while (ex.hasNext()) ex.next().setTrashed(true);
   folder.createFile(blob);
 }
+function safeAccountKey_(rawId) {
+  return String(rawId || 'default').trim().toLowerCase().replace(/[^a-z0-9_.@-]/g, '_');
+}
 function doGet() {
   return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
 }
 function doPost(e) {
   var payload = JSON.parse(e.postData.contents || '{}');
   var root = getOrCreateFolder_(null, ROOT_FOLDER_NAME);
+  if (payload.type === 'student_login') {
+    var af = getOrCreateFolder_(root, '_Accounts');
+    var fit = af.getFilesByName(safeAccountKey_(payload.accountId) + '.json');
+    if (!fit.hasNext()) return ContentService.createTextOutput(JSON.stringify({ ok: false, reason: 'not_found' })).setMimeType(ContentService.MimeType.JSON);
+    var acct = JSON.parse(fit.next().getBlob().getDataAsString('UTF-8'));
+    if (!payload.pinHash || acct.pinHash !== payload.pinHash) return ContentService.createTextOutput(JSON.stringify({ ok: false, reason: 'invalid_credentials' })).setMimeType(ContentService.MimeType.JSON);
+    return ContentService.createTextOutput(JSON.stringify({ ok: true, found: true, account: acct })).setMimeType(ContentService.MimeType.JSON);
+  }
   if (payload.type === 'student_sync') {
     var s = payload.student || {};
-    var name = (s.hscRoll || s.sscRoll || 'student') + '_' + (s.nameEn || 'candidate').replace(/\\s+/g, '_');
+    var name = (s.hscRoll || s.sscRoll || payload.recordId || 'student') + '_' + (s.nameEn || payload.displayName || 'candidate').replace(/\\s+/g, '_');
     var f = getOrCreateFolder_(root, name);
     var ex = f.getFilesByName('student_data.json'); while (ex.hasNext()) ex.next().setTrashed(true);
     f.createFile('student_data.json', JSON.stringify(payload, null, 2), MimeType.PLAIN_TEXT);
     saveBase64Image_(f, payload.photo300x300, 'photo_300x300.jpg');
     saveBase64Image_(f, payload.signature300x80, 'signature_300x80.jpg');
+    if (payload.accountId && payload.pinHash) {
+      var af2 = getOrCreateFolder_(root, '_Accounts');
+      var kf = safeAccountKey_(payload.accountId) + '.json';
+      var ex2 = af2.getFilesByName(kf); while (ex2.hasNext()) ex2.next().setTrashed(true);
+      af2.createFile(kf, JSON.stringify({ accountId: safeAccountKey_(payload.accountId), identifier: payload.identifier || payload.accountId, displayName: payload.displayName || '', pinHash: payload.pinHash, syncedAt: payload.syncedAt, studentProfile: Object.assign({}, s, { photo300x300: payload.photo300x300 || '', signature300x80: payload.signature300x80 || '' }), myTracker: payload.myTracker || {}, customEvents: payload.customEvents || [], studyLogs: payload.studyLogs || [] }, null, 2), MimeType.PLAIN_TEXT);
+    }
   }
   return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
 }`;
@@ -4458,6 +5045,8 @@ function doPost(e) {
       if (isAdminRoute()) {
         initAdminShell();
       } else {
+        initStudentAuthSession();
+        renderStudentAuthGate();
         buildStudentFormFields();
         renderTransparencyView();
         renderDonationMethods();

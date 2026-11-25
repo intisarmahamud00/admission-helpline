@@ -43,6 +43,17 @@ function saveJsonFile_(folder, fileName, data) {
   return folder.createFile(fileName, jsonStr, MimeType.PLAIN_TEXT);
 }
 
+function safeAccountKey_(rawId) {
+  return String(rawId || 'default').trim().toLowerCase().replace(/[^a-z0-9_.@-]/g, '_');
+}
+
+function readJsonFile_(folder, fileName) {
+  var it = folder.getFilesByName(fileName);
+  if (!it.hasNext()) return null;
+  var text = it.next().getBlob().getDataAsString('UTF-8');
+  return JSON.parse(text);
+}
+
 function doGet() {
   return ContentService.createTextOutput(
     JSON.stringify({
@@ -60,10 +71,43 @@ function doPost(e) {
     var rootFolder = getOrCreateFolder_(null, ROOT_FOLDER_NAME);
 
     var type = payload.type || 'student_sync';
+    if (type === 'student_login') {
+      var accountsFolder = getOrCreateFolder_(rootFolder, '_Accounts');
+      var acctFileName = safeAccountKey_(payload.accountId) + '.json';
+      var savedAcct = readJsonFile_(accountsFolder, acctFileName);
+      if (!savedAcct) {
+        return ContentService.createTextOutput(
+          JSON.stringify({ ok: false, found: false, reason: 'not_found' })
+        ).setMimeType(ContentService.MimeType.JSON);
+      }
+      if (!payload.pinHash || savedAcct.pinHash !== payload.pinHash) {
+        return ContentService.createTextOutput(
+          JSON.stringify({ ok: false, found: true, reason: 'invalid_credentials' })
+        ).setMimeType(ContentService.MimeType.JSON);
+      }
+      return ContentService.createTextOutput(
+        JSON.stringify({
+          ok: true,
+          found: true,
+          account: {
+            id: savedAcct.accountId,
+            identifier: savedAcct.identifier || savedAcct.accountId,
+            displayName: savedAcct.displayName || '',
+            pinHash: savedAcct.pinHash,
+            syncedAt: savedAcct.syncedAt || '',
+            studentProfile: savedAcct.studentProfile || {},
+            myTracker: savedAcct.myTracker || {},
+            customEvents: savedAcct.customEvents || [],
+            studyLogs: savedAcct.studyLogs || []
+          }
+        })
+      ).setMimeType(ContentService.MimeType.JSON);
+    }
+
     if (type === 'student_sync') {
       var student = payload.student || {};
-      var safeRoll = (student.hscRoll || student.sscRoll || 'no_roll').toString().replace(/[^a-zA-Z0-9_-]/g, '');
-      var safeName = (student.nameEn || student.nameBn || 'student').toString().trim().replace(/[^a-zA-Z0-9_\- ]/g, '').replace(/\s+/g, '_');
+      var safeRoll = (student.hscRoll || student.sscRoll || payload.recordId || 'no_roll').toString().replace(/[^a-zA-Z0-9_-]/g, '');
+      var safeName = (student.nameEn || student.nameBn || payload.displayName || 'student').toString().trim().replace(/[^a-zA-Z0-9_\- ]/g, '').replace(/\s+/g, '_');
       var folderName = safeRoll + '_' + (safeName || 'candidate');
 
       var studentFolder = getOrCreateFolder_(rootFolder, folderName);
@@ -71,10 +115,29 @@ function doPost(e) {
       saveBase64Image_(studentFolder, payload.photo300x300, 'photo_300x300.jpg');
       saveBase64Image_(studentFolder, payload.signature300x80, 'signature_300x80.jpg');
 
+      if (payload.accountId && payload.pinHash) {
+        var accFolder = getOrCreateFolder_(rootFolder, '_Accounts');
+        var accountSnapshot = {
+          accountId: safeAccountKey_(payload.accountId),
+          identifier: payload.identifier || payload.accountId,
+          displayName: payload.displayName || student.nameEn || student.nameBn || '',
+          pinHash: payload.pinHash,
+          syncedAt: payload.syncedAt || new Date().toISOString(),
+          studentProfile: Object.assign({}, student, {
+            photo300x300: payload.photo300x300 || '',
+            signature300x80: payload.signature300x80 || ''
+          }),
+          myTracker: payload.myTracker || {},
+          customEvents: payload.customEvents || [],
+          studyLogs: payload.studyLogs || []
+        };
+        saveJsonFile_(accFolder, safeAccountKey_(payload.accountId) + '.json', accountSnapshot);
+      }
+
       return ContentService.createTextOutput(
         JSON.stringify({
           ok: true,
-          message: 'Student JSON, 300x300 Photo, and 300x80 Signature saved to Google Drive.',
+          message: 'Student JSON, account backup, 300x300 Photo, and 300x80 Signature saved to Google Drive.',
           folderName: folderName,
           folderUrl: studentFolder.getUrl(),
           syncedAt: new Date().toISOString()
