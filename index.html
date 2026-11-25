@@ -120,6 +120,17 @@
       display: none !important;
     }
 
+    .checker-bg {
+      background-color: #f8fafc;
+      background-image:
+        linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
+        linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
+        linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    }
+
     /* Print Styling for Printable Admission Summary Card */
     @media print {
       @page { size: A4 portrait; margin: 12mm; }
@@ -315,20 +326,20 @@
           <div id="student-sync-banner" class="mt-4 hidden rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium border"></div>
         </div>
 
-        <!-- Photo (300x300) & Signature (300x80) Auto-Resizer -->
+        <!-- Photo & Signature Auto-Resizer + Custom Studio Editor -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 no-print">
           <!-- Photo Box -->
           <div class="bg-white border border-line rounded-2xl p-5 shadow-sm space-y-4">
             <div class="flex items-start justify-between gap-2">
               <div>
-                <h2 data-i18n="photoTitle" class="text-base font-bold text-ink">প্রার্থীর ছবি (Auto-Resize 300×300 px)</h2>
-                <p data-i18n="photoDesc" class="text-xs text-muted">যেকোনো ছবি আপলোড করলে স্বয়ংক্রিয়ভাবে ৩০০×৩০০ পিক্সেলে রূপান্তর হবে।</p>
+                <h2 data-i18n="photoTitle" class="text-base font-bold text-ink">প্রার্থীর ছবি (Auto-Resize ও কাস্টম এডিট)</h2>
+                <p data-i18n="photoDesc" class="text-xs text-muted">ছবি আপলোডের পর সরাসরি ৩০০×৩০০ বা আপনার ইচ্ছামতো সাইজ, ক্রপ, ব্যাকগ্রাউন্ড ও KB সেট করতে পারবেন।</p>
               </div>
-              <span id="photo-meta-badge" class="px-2.5 py-1 rounded-lg bg-stone-100 text-xs font-mono font-medium text-muted">300×300 px</span>
+              <span id="photo-meta-badge" class="px-2.5 py-1 rounded-lg bg-stone-100 text-xs font-mono font-medium text-muted shrink-0">300×300 px</span>
             </div>
             <div class="flex flex-col sm:flex-row items-center gap-4">
               <div class="w-36 h-36 rounded-xl border-2 border-dashed border-line bg-paper flex items-center justify-center overflow-hidden shrink-0">
-                <img id="photo-preview" alt="300x300 Candidate Photo" class="hidden w-full h-full object-cover" />
+                <img id="photo-preview" alt="Candidate Photo" class="hidden w-full h-full object-contain" />
                 <span id="photo-placeholder" data-i18n-html="photoPlaceholder" class="text-xs text-muted text-center px-3">ছবি প্রিভিউ<br/>(300×300)</span>
               </div>
               <div class="flex-1 w-full space-y-2.5">
@@ -337,8 +348,11 @@
                   <input id="photo-input" type="file" accept="image/*" onchange="handleImageUpload(event, 'photo')" class="block w-full text-xs text-muted file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100 cursor-pointer" />
                 </label>
                 <div class="flex flex-wrap gap-2">
+                  <button type="button" id="edit-photo-btn" data-i18n="editResizeBtn" onclick="openImageEditor('photo')" disabled class="px-3.5 py-2 rounded-lg bg-brand-600 text-white text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed hover:bg-brand-700 transition inline-flex items-center gap-1.5">
+                    ✂️ ইচ্ছামতো এডিট / রিসাইজ
+                  </button>
                   <button type="button" id="download-photo-btn" data-i18n="downloadPhotoBtn" onclick="downloadResizedImage('photo')" disabled class="px-3.5 py-2 rounded-lg bg-ink text-white text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed hover:bg-stone-800 transition inline-flex items-center gap-1.5">
-                    ডাউনলোড (300×300 JPG)
+                    ডাউনলোড ↓
                   </button>
                   <button type="button" data-i18n="clearBtn" onclick="clearResizedImage('photo')" class="px-3 py-2 rounded-lg border border-line text-xs font-medium text-muted hover:text-ink hover:bg-stone-100 transition">মুছুন</button>
                 </div>
@@ -350,21 +364,24 @@
           <div class="bg-white border border-line rounded-2xl p-5 shadow-sm space-y-4">
             <div class="flex items-start justify-between gap-2">
               <div>
-                <h2 data-i18n="sigTitle" class="text-base font-bold text-ink">প্রার্থীর স্বাক্ষর (Auto-Resize 300×80 px)</h2>
-                <p data-i18n="sigDesc" class="text-xs text-muted">যেকোনো স্বাক্ষরের ছবি আপলোড করলে স্বয়ংক্রিয়ভাবে ৩০০×৮০ পিক্সেলে রূপান্তর হবে।</p>
+                <h2 data-i18n="sigTitle" class="text-base font-bold text-ink">প্রার্থীর স্বাক্ষর (Auto-Resize ও কাস্টম এডিট)</h2>
+                <p data-i18n="sigDesc" class="text-xs text-muted">স্বাক্ষর আপলোডের পর সরাসরি ৩০০×৮০ বা নিজের ইচ্ছামতো সাইজ, ক্রপ, ব্যাকগ্রাউন্ড ও ফরম্যাট পরিবর্তন করুন।</p>
               </div>
-              <span id="sig-meta-badge" class="px-2.5 py-1 rounded-lg bg-stone-100 text-xs font-mono font-medium text-muted">300×80 px</span>
+              <span id="sig-meta-badge" class="px-2.5 py-1 rounded-lg bg-stone-100 text-xs font-mono font-medium text-muted shrink-0">300×80 px</span>
             </div>
             <div class="space-y-3">
-              <div class="w-full max-w-[300px] h-[80px] rounded-xl border-2 border-dashed border-line bg-white flex items-center justify-center overflow-hidden mx-auto sm:mx-0">
-                <img id="sig-preview" alt="300x80 Candidate Signature" class="hidden w-full h-full object-contain" />
+              <div class="w-full max-w-[300px] h-[88px] rounded-xl border-2 border-dashed border-line bg-white flex items-center justify-center overflow-hidden mx-auto sm:mx-0">
+                <img id="sig-preview" alt="Candidate Signature" class="hidden w-full h-full object-contain" />
                 <span id="sig-placeholder" data-i18n="sigPlaceholder" class="text-xs text-muted">স্বাক্ষর প্রিভিউ (300×80 px)</span>
               </div>
-              <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 justify-between">
+              <div class="space-y-2.5">
                 <input id="sig-input" type="file" accept="image/*" onchange="handleImageUpload(event, 'sig')" class="block w-full text-xs text-muted file:mr-3 file:py-2 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100 cursor-pointer" />
-                <div class="flex items-center gap-2 shrink-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" id="edit-sig-btn" data-i18n="editResizeBtn" onclick="openImageEditor('sig')" disabled class="px-3.5 py-2 rounded-lg bg-brand-600 text-white text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed hover:bg-brand-700 transition">
+                    ✂️ ইচ্ছামতো এডিট / রিসাইজ
+                  </button>
                   <button type="button" id="download-sig-btn" data-i18n="downloadSigBtn" onclick="downloadResizedImage('sig')" disabled class="px-3.5 py-2 rounded-lg bg-ink text-white text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed hover:bg-stone-800 transition">
-                    ডাউনলোড (300×80 JPG)
+                    ডাউনলোড ↓
                   </button>
                   <button type="button" data-i18n="clearBtn" onclick="clearResizedImage('sig')" class="px-3 py-2 rounded-lg border border-line text-xs font-medium text-muted hover:text-ink hover:bg-stone-100 transition">মুছুন</button>
                 </div>
@@ -494,6 +511,11 @@
         </div>
       </div>
     </footer>
+  </div>
+
+  <!-- ==================== IMAGE EDITOR & CUSTOM RESIZER MODAL ==================== -->
+  <div id="image-editor-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 no-print" onclick="if(event.target===this) closeImageEditor()">
+    <div id="image-editor-modal-content" class="bg-white border border-line rounded-2xl max-w-5xl w-full max-h-[92vh] overflow-y-auto shadow-2xl"></div>
   </div>
 
   <!-- ==================== OFFICIAL CIRCULAR MODAL ==================== -->
@@ -1547,7 +1569,13 @@
     }
 
     function saveJson(key, value) {
-      localStorage.setItem(key, JSON.stringify(value));
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+        return true;
+      } catch {
+        showToast(isEn() ? 'Storage limit reached — try a smaller target KB or JPEG format.' : 'ব্রাউজার স্টোরেজ পূর্ণ — অনুগ্রহ করে ছবির Target KB কমিয়ে JPG ফরম্যাটে সেভ করুন।', 'error');
+        return false;
+      }
     }
 
     function showToast(message, tone = 'success') {
@@ -1658,7 +1686,14 @@
       calStudyTopicPh: 'বিষয় / টপিক (যেমন: Physics + Question Bank)',
       calStudySaveBtn: 'লগ সংরক্ষণ করুন',
       exportBackupBtn: 'ব্যাকআপ ডাউনলোড',
-      studentLogoutBtn: 'লগআউট'
+      studentLogoutBtn: 'লগআউট',
+      photoTitle: 'প্রার্থীর ছবি (Auto-Resize ও কাস্টম এডিট)',
+      photoDesc: 'ছবি আপলোডের পর সরাসরি ৩০০×৩০০ বা আপনার ইচ্ছামতো সাইজ, ক্রপ, ব্যাকগ্রাউন্ড ও KB সেট করতে পারবেন।',
+      sigTitle: 'প্রার্থীর স্বাক্ষর (Auto-Resize ও কাস্টম এডিট)',
+      sigDesc: 'স্বাক্ষর আপলোডের পর সরাসরি ৩০০×৮০ বা নিজের ইচ্ছামতো সাইজ, ক্রপ, ব্যাকগ্রাউন্ড ও ফরম্যাট পরিবর্তন করুন।',
+      editResizeBtn: '✂️ ইচ্ছামতো এডিট / রিসাইজ',
+      downloadPhotoBtn: 'ডাউনলোড ↓',
+      downloadSigBtn: 'ডাউনলোড ↓'
     });
 
     Object.assign(I18N.en, {
@@ -1720,7 +1755,14 @@
       calStudyTopicPh: 'Subject / Topic (e.g. Physics + Question Bank)',
       calStudySaveBtn: 'Save Study Log',
       exportBackupBtn: 'Download Backup',
-      studentLogoutBtn: 'Logout'
+      studentLogoutBtn: 'Logout',
+      photoTitle: 'Candidate Photo (Auto-Resize & Custom Editor)',
+      photoDesc: 'Upload your photo for instant 300×300 or customize exact Width×Height, %, crop, background fill & target KB.',
+      sigTitle: 'Candidate Signature (Auto-Resize & Custom Editor)',
+      sigDesc: 'Upload your signature for instant 300×80 or customize Width×Height, %, rotation, background & format anytime.',
+      editResizeBtn: '✂️ Edit / Resize',
+      downloadPhotoBtn: 'Download ↓',
+      downloadSigBtn: 'Download ↓'
     });
 
     let universities = loadJson(STORAGE_KEYS.UNIVERSITIES, DEFAULT_UNIVERSITIES);
@@ -3682,96 +3724,640 @@
     }
 
     /* HTML5 Canvas Auto-Resizer (300x300 Photo cover-crop, 300x80 Signature contain-fit) */
+    /* Interactive Image Editor & Resizer Studio (Photo & Signature) */
+    const imageEditorSources = { photo: null, sig: null };
+    let imgEdState = null;
+
+    function encodeCanvasWithTarget(canvas, mime, targetKb) {
+      if ((mime === 'image/jpeg' || mime === 'image/webp') && targetKb > 0) {
+        const targetBytes = targetKb * 1024;
+        let lo = 0.08;
+        let hi = 0.96;
+        let bestUrl = canvas.toDataURL(mime, lo);
+        for (let i = 0; i < 8; i += 1) {
+          const mid = (lo + hi) / 2;
+          const url = canvas.toDataURL(mime, mid);
+          const bytes = Math.round(((url.length - (url.indexOf(',') + 1)) * 3) / 4);
+          if (bytes <= targetBytes) {
+            bestUrl = url;
+            lo = mid;
+          } else {
+            hi = mid;
+          }
+        }
+        return bestUrl;
+      }
+      return canvas.toDataURL(mime, mime === 'image/png' ? undefined : 0.92);
+    }
+
+    function dataUrlByteKb(dataUrl) {
+      if (!dataUrl || typeof dataUrl !== 'string') return 0;
+      const comma = dataUrl.indexOf(',');
+      const b64Len = comma >= 0 ? dataUrl.length - comma - 1 : dataUrl.length;
+      return Math.max(1, Math.round((b64Len * 3) / 4 / 1024));
+    }
+
+    function renderImageOnCanvas(img, state, targetCanvas) {
+      const w = Math.max(16, Math.min(4000, Math.round(Number(state.width) || 300)));
+      const h = Math.max(16, Math.min(4000, Math.round(Number(state.height) || 300)));
+      targetCanvas.width = w;
+      targetCanvas.height = h;
+      const ctx = targetCanvas.getContext('2d');
+      ctx.clearRect(0, 0, w, h);
+
+      // JPG does not support transparency, so always fill when JPG or when Background Fill is checked
+      if (state.bgEnabled || state.mime === 'image/jpeg') {
+        ctx.fillStyle = state.bgColor || '#FFFFFF';
+        ctx.fillRect(0, 0, w, h);
+      }
+
+      const rotRad = ((state.rotate || 0) * Math.PI) / 180;
+      const quarterTurn = Math.abs(state.rotate || 0) % 180 === 90;
+      const srcW = quarterTurn ? img.height : img.width;
+      const srcH = quarterTurn ? img.width : img.height;
+
+      let baseScale = 1;
+      let scaleX = 1;
+      let scaleY = 1;
+      if (state.fitMode === 'stretch') {
+        scaleX = (w / srcW) * (state.zoom || 1);
+        scaleY = (h / srcH) * (state.zoom || 1);
+      } else if (state.fitMode === 'contain') {
+        const pad = state.kind === 'sig' ? Math.max(4, Math.round(Math.min(w, h) * 0.06)) : 0;
+        baseScale = Math.min((w - pad * 2) / srcW, (h - pad * 2) / srcH);
+        scaleX = scaleY = baseScale * (state.zoom || 1);
+      } else {
+        baseScale = Math.max(w / srcW, h / srcH);
+        scaleX = scaleY = baseScale * (state.zoom || 1);
+      }
+
+      const offsetX = ((state.panX || 0) / 100) * (w * 0.6);
+      const offsetY = ((state.panY || 0) / 100) * (h * 0.6);
+
+      ctx.save();
+      ctx.translate(w / 2 + offsetX, h / 2 + offsetY);
+      ctx.rotate(rotRad);
+      if (state.flipX) ctx.scale(-1, 1);
+      if (quarterTurn) {
+        ctx.drawImage(
+          img,
+          -(img.width * scaleY) / 2,
+          -(img.height * scaleX) / 2,
+          img.width * scaleY,
+          img.height * scaleX
+        );
+      } else {
+        ctx.drawImage(
+          img,
+          -(img.width * scaleX) / 2,
+          -(img.height * scaleY) / 2,
+          img.width * scaleX,
+          img.height * scaleY
+        );
+      }
+      ctx.restore();
+      return targetCanvas;
+    }
+
     function handleImageUpload(event, kind) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
+      const origMime = /image\/(png|webp|jpeg|jpg)/i.test(file.type)
+        ? (file.type.toLowerCase() === 'image/jpg' ? 'image/jpeg' : file.type.toLowerCase())
+        : 'image/jpeg';
+
       const reader = new FileReader();
       reader.onload = function (loadEvt) {
         const img = new Image();
         img.onload = function () {
-          const targetW = 300;
-          const targetH = kind === 'photo' ? 300 : 80;
+          imageEditorSources[kind] = { img, origMime, name: file.name || (kind === 'photo' ? 'photo' : 'signature') };
+
+          // Immediately save default 300x300 / 300x80 preview and then open studio editor for custom resizing
+          const defW = 300;
+          const defH = kind === 'photo' ? 300 : 80;
           const canvas = document.createElement('canvas');
-          canvas.width = targetW;
-          canvas.height = targetH;
-          const ctx = canvas.getContext('2d');
+          renderImageOnCanvas(img, {
+            kind,
+            width: defW,
+            height: defH,
+            fitMode: kind === 'photo' ? 'cover' : 'contain',
+            bgEnabled: true,
+            bgColor: '#FFFFFF',
+            zoom: 1,
+            panX: 0,
+            panY: 0,
+            rotate: 0,
+            flipX: false,
+            mime: 'image/jpeg'
+          }, canvas);
 
-          // Fill crisp white background (prevents black areas on transparent PNGs)
-          ctx.fillStyle = '#FFFFFF';
-          ctx.fillRect(0, 0, targetW, targetH);
-
+          const dataUrl = encodeCanvasWithTarget(canvas, 'image/jpeg', 0);
+          const meta = { w: defW, h: defH, mime: 'image/jpeg', kb: dataUrlByteKb(dataUrl) };
           if (kind === 'photo') {
-            // Center-crop cover to exact 300x300
-            const scale = Math.max(targetW / img.width, targetH / img.height);
-            const drawW = img.width * scale;
-            const drawH = img.height * scale;
-            const dx = (targetW - drawW) / 2;
-            const dy = (targetH - drawH) / 2;
-            ctx.drawImage(img, dx, dy, drawW, drawH);
+            studentProfile.photo300x300 = dataUrl;
+            studentProfile.photoMeta = meta;
           } else {
-            // Contain-fit inside 300x80 with slight padding so signature is never clipped
-            const pad = 6;
-            const scale = Math.min((targetW - pad * 2) / img.width, (targetH - pad * 2) / img.height);
-            const drawW = img.width * scale;
-            const drawH = img.height * scale;
-            const dx = (targetW - drawW) / 2;
-            const dy = (targetH - drawH) / 2;
-            ctx.drawImage(img, dx, dy, drawW, drawH);
+            studentProfile.signature300x80 = dataUrl;
+            studentProfile.sigMeta = meta;
           }
-
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.9);
-          if (kind === 'photo') studentProfile.photo300x300 = dataUrl;
-          else studentProfile.signature300x80 = dataUrl;
-
           persistStudentWorkspace();
           refreshImagePreviews();
           renderPrintableSummaryCard();
-          showToast(
-            kind === 'photo'
-              ? (isEn() ? 'Photo resized to 300×300 px ✓' : 'ছবি ৩০০×৩০০ পিক্সেলে প্রস্তুত ✓')
-              : (isEn() ? 'Signature resized to 300×80 px ✓' : 'স্বাক্ষর ৩০০×৮০ পিক্সেলে প্রস্তুত ✓')
-          );
+          openImageEditor(kind);
         };
         img.src = loadEvt.target.result;
       };
       reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    function openImageEditor(kind) {
+      const existingDataUrl = kind === 'photo' ? studentProfile.photo300x300 : studentProfile.signature300x80;
+      const existingMeta = kind === 'photo' ? studentProfile.photoMeta : studentProfile.sigMeta;
+      const cached = imageEditorSources[kind];
+
+      const initFromImg = (img, origMime, metaOverride) => {
+        const defaultW = metaOverride?.w || (kind === 'photo' ? 300 : 300);
+        const defaultH = metaOverride?.h || (kind === 'photo' ? 300 : 80);
+        const mime = metaOverride?.mime || 'image/jpeg';
+        imgEdState = {
+          kind,
+          img,
+          origMime: origMime || 'image/jpeg',
+          resizeTab: 'size',
+          width: defaultW,
+          height: defaultH,
+          lockRatio: true,
+          lockedRatio: defaultW / defaultH,
+          percent: Math.round((defaultW / img.width) * 100) || 100,
+          fitMode: kind === 'photo' ? 'cover' : 'contain',
+          bgEnabled: true,
+          bgColor: '#FFFFFF',
+          zoom: 1,
+          panX: 0,
+          panY: 0,
+          rotate: 0,
+          flipX: false,
+          targetKb: '',
+          formatChoice: mime === 'image/png' ? 'image/png' : (mime === 'image/webp' ? 'image/webp' : 'image/jpeg'),
+          mime
+        };
+        renderImageEditorModal();
+        document.getElementById('image-editor-modal').classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+      };
+
+      if (cached && cached.img) {
+        initFromImg(cached.img, cached.origMime, existingMeta);
+        return;
+      }
+
+      if (!existingDataUrl) return;
+      const img = new Image();
+      img.onload = function () {
+        imageEditorSources[kind] = { img, origMime: existingMeta?.mime || 'image/jpeg', name: kind };
+        initFromImg(img, existingMeta?.mime || 'image/jpeg', existingMeta);
+      };
+      img.src = existingDataUrl;
+    }
+
+    function closeImageEditor() {
+      const modal = document.getElementById('image-editor-modal');
+      if (modal) modal.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+      imgEdState = null;
+    }
+
+    function resolveEditorMime(choice) {
+      if (!imgEdState) return 'image/jpeg';
+      if (choice === 'original') return imgEdState.origMime || 'image/jpeg';
+      return choice;
+    }
+
+    function updateImageEditorPreview() {
+      if (!imgEdState || !imgEdState.img) return;
+      const canvas = document.getElementById('img-ed-preview-canvas');
+      if (!canvas) return;
+      imgEdState.mime = resolveEditorMime(imgEdState.formatChoice);
+      renderImageOnCanvas(imgEdState.img, imgEdState, canvas);
+
+      const targetKb = parseInt(imgEdState.targetKb, 10) || 0;
+      const dataUrl = encodeCanvasWithTarget(canvas, imgEdState.mime, targetKb);
+      const kb = dataUrlByteKb(dataUrl);
+      const fmtLabel = imgEdState.mime === 'image/png' ? 'PNG' : (imgEdState.mime === 'image/webp' ? 'WEBP' : 'JPG');
+
+      const outBadge = document.getElementById('img-ed-output-meta');
+      if (outBadge) {
+        outBadge.textContent = `${imgEdState.width} × ${imgEdState.height} px • ${kb} KB • ${fmtLabel}`;
+      }
+      const kbWarn = document.getElementById('img-ed-kb-warn');
+      if (kbWarn) {
+        const showPngNote = targetKb > 0 && imgEdState.mime === 'image/png';
+        kbWarn.classList.toggle('hidden', !showPngNote);
+      }
+      imgEdState.lastPreviewUrl = dataUrl;
+      imgEdState.lastPreviewKb = kb;
+    }
+
+    function switchEdResizeTab(tab) {
+      if (!imgEdState) return;
+      imgEdState.resizeTab = tab;
+      renderImageEditorModal();
+    }
+
+    function onEdDimChange(dim, rawVal) {
+      if (!imgEdState) return;
+      const n = Math.max(16, Math.min(4000, parseInt(rawVal, 10) || 0));
+      if (!n) return;
+      if (dim === 'w') {
+        imgEdState.width = n;
+        if (imgEdState.lockRatio && imgEdState.lockedRatio) {
+          imgEdState.height = Math.max(16, Math.min(4000, Math.round(n / imgEdState.lockedRatio)));
+          const hEl = document.getElementById('ed-height-input');
+          if (hEl) hEl.value = imgEdState.height;
+        }
+      } else {
+        imgEdState.height = n;
+        if (imgEdState.lockRatio && imgEdState.lockedRatio) {
+          imgEdState.width = Math.max(16, Math.min(4000, Math.round(n * imgEdState.lockedRatio)));
+          const wEl = document.getElementById('ed-width-input');
+          if (wEl) wEl.value = imgEdState.width;
+        }
+      }
+      updateImageEditorPreview();
+    }
+
+    function toggleEdLockRatio(checked) {
+      if (!imgEdState) return;
+      imgEdState.lockRatio = Boolean(checked);
+      if (imgEdState.lockRatio && imgEdState.height > 0) {
+        imgEdState.lockedRatio = imgEdState.width / imgEdState.height;
+      }
+    }
+
+    function onEdPercentChange(rawVal) {
+      if (!imgEdState || !imgEdState.img) return;
+      const pct = Math.max(5, Math.min(300, parseInt(rawVal, 10) || 100));
+      imgEdState.percent = pct;
+      imgEdState.width = Math.max(16, Math.min(4000, Math.round((imgEdState.img.width * pct) / 100)));
+      imgEdState.height = Math.max(16, Math.min(4000, Math.round((imgEdState.img.height * pct) / 100)));
+      const pNum = document.getElementById('ed-pct-input');
+      const pRng = document.getElementById('ed-pct-range');
+      const pLbl = document.getElementById('ed-pct-dim-preview');
+      if (pNum && pNum.value !== String(pct)) pNum.value = pct;
+      if (pRng && pRng.value !== String(pct)) pRng.value = pct;
+      if (pLbl) pLbl.textContent = `${pct}% = ${imgEdState.width} × ${imgEdState.height} px`;
+      updateImageEditorPreview();
+    }
+
+    function applyEdPreset(w, h, fitMode) {
+      if (!imgEdState) return;
+      imgEdState.width = Math.max(16, Math.min(4000, w));
+      imgEdState.height = Math.max(16, Math.min(4000, h));
+      imgEdState.lockedRatio = imgEdState.width / imgEdState.height;
+      if (fitMode) imgEdState.fitMode = fitMode;
+      imgEdState.resizeTab = 'size';
+      renderImageEditorModal();
+    }
+
+    function setEdFitMode(mode) {
+      if (!imgEdState) return;
+      imgEdState.fitMode = mode;
+      renderImageEditorModal();
+    }
+
+    function adjustEdTransform(action, value) {
+      if (!imgEdState) return;
+      if (action === 'zoom') imgEdState.zoom = parseFloat(value) || 1;
+      else if (action === 'rotL') imgEdState.rotate = ((imgEdState.rotate || 0) + 270) % 360;
+      else if (action === 'rotR') imgEdState.rotate = ((imgEdState.rotate || 0) + 90) % 360;
+      else if (action === 'flip') imgEdState.flipX = !imgEdState.flipX;
+      else if (action === 'reset') {
+        imgEdState.zoom = 1;
+        imgEdState.panX = 0;
+        imgEdState.panY = 0;
+        imgEdState.rotate = 0;
+        imgEdState.flipX = false;
+        const zr = document.getElementById('ed-zoom-range');
+        if (zr) zr.value = '1';
+      }
+      const zLbl = document.getElementById('ed-zoom-label');
+      if (zLbl) zLbl.textContent = `${Math.round((imgEdState.zoom || 1) * 100)}%`;
+      updateImageEditorPreview();
+    }
+
+    function setEdBackground(enabled, color) {
+      if (!imgEdState) return;
+      if (typeof enabled === 'boolean') imgEdState.bgEnabled = enabled;
+      if (color) {
+        imgEdState.bgColor = color;
+        imgEdState.bgEnabled = true;
+      }
+      const chk = document.getElementById('ed-bg-chk');
+      const pic = document.getElementById('ed-bg-color');
+      if (chk) chk.checked = imgEdState.bgEnabled;
+      if (pic && imgEdState.bgColor) pic.value = imgEdState.bgColor;
+      updateImageEditorPreview();
+    }
+
+    function bindEditorCanvasDrag() {
+      const canvas = document.getElementById('img-ed-preview-canvas');
+      if (!canvas || !imgEdState) return;
+      let dragging = false;
+      let startX = 0;
+      let startY = 0;
+      let basePanX = 0;
+      let basePanY = 0;
+
+      const onDown = (clientX, clientY) => {
+        dragging = true;
+        startX = clientX;
+        startY = clientY;
+        basePanX = imgEdState.panX || 0;
+        basePanY = imgEdState.panY || 0;
+      };
+      const onMove = (clientX, clientY) => {
+        if (!dragging || !imgEdState) return;
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const dxPct = ((clientX - startX) / rect.width) * 140;
+        const dyPct = ((clientY - startY) / rect.height) * 140;
+        imgEdState.panX = Math.max(-100, Math.min(100, basePanX + dxPct));
+        imgEdState.panY = Math.max(-100, Math.min(100, basePanY + dyPct));
+        updateImageEditorPreview();
+      };
+      const onUp = () => { dragging = false; };
+
+      canvas.onmousedown = e => { onDown(e.clientX, e.clientY); };
+      canvas.onmousemove = e => { if (dragging) onMove(e.clientX, e.clientY); };
+      canvas.onmouseup = onUp;
+      canvas.onmouseleave = onUp;
+      canvas.ontouchstart = e => { if (e.touches[0]) { e.preventDefault(); onDown(e.touches[0].clientX, e.touches[0].clientY); } };
+      canvas.ontouchmove = e => { if (dragging && e.touches[0]) { e.preventDefault(); onMove(e.touches[0].clientX, e.touches[0].clientY); } };
+      canvas.ontouchend = onUp;
+    }
+
+    function applyEditedImageToProfile() {
+      if (!imgEdState) return;
+      updateImageEditorPreview();
+      const dataUrl = imgEdState.lastPreviewUrl;
+      if (!dataUrl) return;
+      const meta = {
+        w: imgEdState.width,
+        h: imgEdState.height,
+        mime: imgEdState.mime,
+        kb: imgEdState.lastPreviewKb || dataUrlByteKb(dataUrl)
+      };
+      if (imgEdState.kind === 'photo') {
+        studentProfile.photo300x300 = dataUrl;
+        studentProfile.photoMeta = meta;
+      } else {
+        studentProfile.signature300x80 = dataUrl;
+        studentProfile.sigMeta = meta;
+      }
+      persistStudentWorkspace();
+      refreshImagePreviews();
+      renderPrintableSummaryCard();
+      const labelW = meta.w;
+      const labelH = meta.h;
+      closeImageEditor();
+      showToast(
+        isEn()
+          ? `Image saved (${labelW}×${labelH} px • ${meta.kb} KB) ✓`
+          : `ছবি সেভ হয়েছে (${toBnDigits(labelW)}×${toBnDigits(labelH)} px • ${toBnDigits(meta.kb)} KB) ✓`
+      );
+    }
+
+    function downloadFromImageEditor() {
+      if (!imgEdState) return;
+      updateImageEditorPreview();
+      const dataUrl = imgEdState.lastPreviewUrl;
+      if (!dataUrl) return;
+      const ext = imgEdState.mime === 'image/png' ? 'png' : (imgEdState.mime === 'image/webp' ? 'webp' : 'jpg');
+      const prefix = imgEdState.kind === 'photo' ? 'photo' : 'signature';
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = `${prefix}_${imgEdState.width}x${imgEdState.height}.${ext}`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    function renderImageEditorModal() {
+      const container = document.getElementById('image-editor-modal-content');
+      if (!container || !imgEdState || !imgEdState.img) return;
+      const s = imgEdState;
+      const en = isEn();
+      const presets = [
+        { w: 300, h: 300, fit: 'cover', lbl: en ? '300×300 (BD Admission Photo)' : '৩০০×৩০০ (ভর্তি ফরম ছবি)' },
+        { w: 300, h: 80, fit: 'contain', lbl: en ? '300×80 (BD Signature)' : '৩০০×৮০ (স্বাক্ষর স্ট্যান্ডার্ড)' },
+        { w: 300, h: 100, fit: 'contain', lbl: en ? '300×100 (Wide Signature)' : '৩০০×১০০ (চওড়া স্বাক্ষর)' },
+        { w: 413, h: 531, fit: 'cover', lbl: en ? '413×531 (Passport Ratio)' : '৪১৩×৫৩১ (পাসপোর্ট সাইজ)' },
+        { w: 600, h: 600, fit: 'cover', lbl: en ? '600×600 (HD Square)' : '৬০০×৬০০ (এইচডি বর্গ)' },
+        { w: s.img.width, h: s.img.height, fit: 'contain', lbl: en ? `Original (${s.img.width}×${s.img.height})` : `মূল সাইজ (${s.img.width}×${s.img.height})` }
+      ];
+
+      container.innerHTML = `
+        <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-line bg-paper/70">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-ink">${s.kind === 'photo' ? (en ? 'Candidate Photo Studio — Custom Resize & Edit' : 'প্রার্থীর ছবি এডিটর — ইচ্ছামতো রিসাইজ ও ক্রপ') : (en ? 'Candidate Signature Studio — Custom Resize & Edit' : 'প্রার্থীর স্বাক্ষর এডিটর — ইচ্ছামতো রিসাইজ ও এডিট')}</h2>
+            <p class="text-xs text-muted">${en ? 'Drag inside the preview to adjust position, choose Size / Percentage / Presets, Background Fill & Target KB.' : 'প্রিভিউতে ড্র্যাগ করে পজিশন ঠিক করুন এবং নিজস্ব সাইজ (Width×Height), শতাংশ, ব্যাকগ্রাউন্ড ও Target KB সেট করুন।'}</p>
+          </div>
+          <button type="button" onclick="closeImageEditor()" class="p-2 rounded-lg border border-line bg-white hover:bg-stone-100 text-muted hover:text-ink shrink-0" aria-label="Close">✕</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 p-5">
+          <!-- Left Studio Settings Column -->
+          <div class="lg:col-span-5 space-y-4">
+            <!-- Resize Settings -->
+            <div class="rounded-2xl border border-line bg-paper p-4 space-y-3">
+              <div class="text-xs font-bold uppercase tracking-wide text-brand-700">${en ? 'Resize Settings' : 'রিসাইজ সেটিংস (Resize Settings)'}</div>
+              <div class="grid grid-cols-3 p-1 rounded-xl bg-white border border-line text-xs font-bold">
+                <button type="button" onclick="switchEdResizeTab('size')" class="py-1.5 rounded-lg transition ${s.resizeTab === 'size' ? 'bg-brand-600 text-white shadow-sm' : 'text-muted hover:text-ink'}">${en ? 'By Size' : 'সাইজ অনুযায়ী'}</button>
+                <button type="button" onclick="switchEdResizeTab('percent')" class="py-1.5 rounded-lg transition ${s.resizeTab === 'percent' ? 'bg-brand-600 text-white shadow-sm' : 'text-muted hover:text-ink'}">${en ? 'As Percentage' : 'শতাংশ (%)'}</button>
+                <button type="button" onclick="switchEdResizeTab('presets')" class="py-1.5 rounded-lg transition ${s.resizeTab === 'presets' ? 'bg-brand-600 text-white shadow-sm' : 'text-muted hover:text-ink'}">${en ? 'Presets' : 'প্রিসেট'}</button>
+              </div>
+
+              ${s.resizeTab === 'size' ? `
+                <div class="space-y-2.5 pt-1">
+                  <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                      <label class="block text-[11px] font-semibold text-muted mb-1">${en ? 'Width (px)' : 'প্রস্থ / Width (px)'}</label>
+                      <input id="ed-width-input" type="number" min="16" max="4000" value="${s.width}" oninput="onEdDimChange('w', this.value)" class="w-full px-3 py-2 text-sm font-mono bg-white border border-line rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-semibold text-muted mb-1">${en ? 'Height (px)' : 'উচ্চতা / Height (px)'}</label>
+                      <input id="ed-height-input" type="number" min="16" max="4000" value="${s.height}" oninput="onEdDimChange('h', this.value)" class="w-full px-3 py-2 text-sm font-mono bg-white border border-line rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600/30" />
+                    </div>
+                  </div>
+                  <label class="inline-flex items-center gap-2 text-xs font-semibold text-ink cursor-pointer">
+                    <input type="checkbox" ${s.lockRatio ? 'checked' : ''} onchange="toggleEdLockRatio(this.checked)" class="rounded border-line text-brand-600 focus:ring-brand-600" />
+                    <span>${en ? 'Lock Aspect Ratio' : 'অনুপাত লক রাখুন (Lock Aspect Ratio)'}</span>
+                  </label>
+                </div>
+              ` : s.resizeTab === 'percent' ? `
+                <div class="space-y-2.5 pt-1">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="font-semibold text-muted">${en ? 'Scale Percentage:' : 'শতাংশ নির্বাচন:'}</span>
+                    <span id="ed-pct-dim-preview" class="font-mono font-bold text-brand-700">${s.percent}% = ${s.width} × ${s.height} px</span>
+                  </div>
+                  <div class="flex items-center gap-2.5">
+                    <input id="ed-pct-range" type="range" min="10" max="250" value="${s.percent}" oninput="onEdPercentChange(this.value)" class="flex-1 accent-brand-600" />
+                    <input id="ed-pct-input" type="number" min="5" max="300" value="${s.percent}" oninput="onEdPercentChange(this.value)" class="w-16 px-2 py-1.5 text-xs font-mono bg-white border border-line rounded-lg text-center" />
+                  </div>
+                </div>
+              ` : `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1">
+                  ${presets.map(p => `
+                    <button type="button" onclick="applyEdPreset(${p.w}, ${p.h}, '${p.fit}')" class="px-2.5 py-2 rounded-xl border text-left text-xs font-semibold transition ${
+                      s.width === p.w && s.height === p.h
+                        ? 'bg-brand-50 border-brand-600 text-brand-800'
+                        : 'bg-white border-line text-ink hover:bg-stone-100'
+                    }">${escapeHtml(p.lbl)}</button>
+                  `).join('')}
+                </div>
+              `}
+            </div>
+
+            <!-- Crop, Zoom & Background Fill -->
+            <div class="rounded-2xl border border-line bg-paper p-4 space-y-3">
+              <div class="text-xs font-bold uppercase tracking-wide text-ink">${en ? 'Crop, Transform & Background Fill' : 'ক্রপ, জুম ও ব্যাকগ্রাউন্ড ফিল'}</div>
+              <div class="grid grid-cols-3 gap-1.5 text-[11px] font-semibold">
+                <button type="button" onclick="setEdFitMode('cover')" class="px-2 py-1.5 rounded-lg border transition ${s.fitMode === 'cover' ? 'bg-ink text-white border-ink' : 'bg-white border-line text-muted hover:text-ink'}">${en ? 'Cover Crop' : 'ক্রপ (Cover)'}</button>
+                <button type="button" onclick="setEdFitMode('contain')" class="px-2 py-1.5 rounded-lg border transition ${s.fitMode === 'contain' ? 'bg-ink text-white border-ink' : 'bg-white border-line text-muted hover:text-ink'}">${en ? 'Contain Fit' : 'সম্পূর্ণ ছবি'}</button>
+                <button type="button" onclick="setEdFitMode('stretch')" class="px-2 py-1.5 rounded-lg border transition ${s.fitMode === 'stretch' ? 'bg-ink text-white border-ink' : 'bg-white border-line text-muted hover:text-ink'}">${en ? 'Stretch' : 'স্ট্রেচ'}</button>
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-semibold text-muted">${en ? 'Zoom' : 'জুম (Zoom)'}</span>
+                  <span id="ed-zoom-label" class="font-mono font-bold text-ink">${Math.round((s.zoom || 1) * 100)}%</span>
+                </div>
+                <input id="ed-zoom-range" type="range" min="0.5" max="3" step="0.05" value="${s.zoom}" oninput="adjustEdTransform('zoom', this.value)" class="w-full accent-brand-600" />
+              </div>
+
+              <div class="flex flex-wrap gap-1.5 text-xs">
+                <button type="button" onclick="adjustEdTransform('rotL')" class="px-2.5 py-1.5 rounded-lg bg-white border border-line hover:bg-stone-100 font-semibold">↺ 90°</button>
+                <button type="button" onclick="adjustEdTransform('rotR')" class="px-2.5 py-1.5 rounded-lg bg-white border border-line hover:bg-stone-100 font-semibold">↻ 90°</button>
+                <button type="button" onclick="adjustEdTransform('flip')" class="px-2.5 py-1.5 rounded-lg bg-white border border-line hover:bg-stone-100 font-semibold">⇄ ${en ? 'Flip' : 'ফ্লিপ'}</button>
+                <button type="button" onclick="adjustEdTransform('reset')" class="ml-auto px-2.5 py-1.5 rounded-lg bg-white border border-line hover:bg-stone-100 font-semibold text-muted">${en ? 'Reset Crop' : 'রিসেট'}</button>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-line/70">
+                <label class="inline-flex items-center gap-2 text-xs font-semibold text-ink cursor-pointer">
+                  <input id="ed-bg-chk" type="checkbox" ${s.bgEnabled ? 'checked' : ''} onchange="setEdBackground(this.checked)" class="rounded border-line text-brand-600 focus:ring-brand-600" />
+                  <span>${en ? 'Background Fill' : 'ব্যাকগ্রাউন্ড ফিল'}</span>
+                </label>
+                <div class="flex items-center gap-1.5">
+                  ${['#FFFFFF', '#E0F2FE', '#F1F5F9', '#000000'].map(c => `
+                    <button type="button" onclick="setEdBackground(true, '${c}')" title="${c}" class="w-5 h-5 rounded-full border border-stone-300 shadow-sm" style="background-color:${c}"></button>
+                  `).join('')}
+                  <input id="ed-bg-color" type="color" value="${escapeHtml(s.bgColor)}" oninput="setEdBackground(true, this.value)" class="w-7 h-6 p-0 border border-line rounded cursor-pointer bg-white" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Export Settings (matching user screenshot) -->
+            <div class="rounded-2xl border border-line bg-paper p-4 space-y-3">
+              <div class="text-xs font-bold uppercase tracking-wide text-ink">${en ? 'Export Settings' : 'এক্সপোর্ট সেটিংস (Export Settings)'}</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-semibold text-muted mb-1">${en ? 'Target File Size (optional)' : 'টার্গেট ফাইল সাইজ (ঐচ্ছিক)'}</label>
+                  <div class="flex">
+                    <input id="ed-target-kb" type="number" min="5" max="2048" value="${escapeHtml(s.targetKb)}" placeholder="${en ? 'e.g. 100' : 'যেমন: 100'}" oninput="imgEdState.targetKb = this.value; updateImageEditorPreview()" class="w-full px-3 py-2 text-xs font-mono bg-white border border-line rounded-l-xl focus:outline-none" />
+                    <span class="px-2.5 py-2 text-xs font-bold bg-stone-100 border border-l-0 border-line rounded-r-xl text-ink">KB</span>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-muted mb-1">${en ? 'Save Image As' : 'ফরম্যাট নির্বাচন'}</label>
+                  <select id="ed-format" onchange="imgEdState.formatChoice = this.value; updateImageEditorPreview()" class="w-full px-3 py-2 text-xs font-semibold bg-white border border-line rounded-xl">
+                    <option value="image/jpeg" ${s.formatChoice === 'image/jpeg' ? 'selected' : ''}>JPG (Admission Standard)</option>
+                    <option value="image/png" ${s.formatChoice === 'image/png' ? 'selected' : ''}>PNG</option>
+                    <option value="image/webp" ${s.formatChoice === 'image/webp' ? 'selected' : ''}>WEBP</option>
+                    <option value="original" ${s.formatChoice === 'original' ? 'selected' : ''}>${en ? 'Original Format' : 'মূল ফরম্যাট (Original)'}</option>
+                  </select>
+                </div>
+              </div>
+              <p id="img-ed-kb-warn" class="hidden text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">
+                ${en ? 'Target File Size max compression applies cleanly to JPG & WEBP formats.' : 'টার্গেট KB সাইজ কমপ্রেস শুধুমাত্র JPG এবং WEBP ফরম্যাটে কার্যকর হয়।'}
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Live Canvas Preview Studio -->
+          <div class="lg:col-span-7 flex flex-col justify-between gap-4">
+            <div class="flex-1 checker-bg border border-line rounded-2xl p-4 flex flex-col items-center justify-center min-h-[320px] relative overflow-hidden">
+              <canvas id="img-ed-preview-canvas" class="max-w-full max-h-[380px] object-contain shadow-md border border-stone-300 cursor-grab active:cursor-grabbing"></canvas>
+              <span class="mt-2.5 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white/90 border border-line text-muted shadow-sm">
+                ${en ? 'Tip: Drag image on canvas to adjust crop framing' : 'টিপস: ছবির ওপর মাউস/আঙুল দিয়ে ড্র্যাগ করে পজিশন ঠিক করুন'}
+              </span>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-paper border border-line px-4 py-2.5 text-xs">
+              <span class="text-muted font-mono">${en ? 'Original:' : 'মূল সাইজ:'} <strong class="text-ink">${s.img.width} × ${s.img.height} px</strong></span>
+              <span id="img-ed-output-meta" class="font-mono font-bold text-brand-700">${s.width} × ${s.height} px</span>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-end gap-2.5 pt-1">
+              <button type="button" onclick="closeImageEditor()" class="px-4 py-2.5 rounded-xl border border-line bg-paper hover:bg-stone-100 text-xs sm:text-sm font-semibold text-ink">${en ? 'Cancel' : 'বাতিল'}</button>
+              <button type="button" onclick="downloadFromImageEditor()" class="px-4 py-2.5 rounded-xl border border-ink bg-white hover:bg-stone-100 text-xs sm:text-sm font-semibold text-ink">${en ? 'Download Edited ↓' : 'এডিটেড ফাইল ডাউনলোড ↓'}</button>
+              <button type="button" onclick="applyEditedImageToProfile()" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">${en ? 'Save & Apply to Profile ✓' : 'সেভ ও প্রোফাইলে ব্যবহার করুন ✓'}</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      updateImageEditorPreview();
+      bindEditorCanvasDrag();
     }
 
     function refreshImagePreviews() {
       const photoUrl = studentProfile.photo300x300;
+      const pMeta = studentProfile.photoMeta;
       const photoImg = document.getElementById('photo-preview');
       const photoPh = document.getElementById('photo-placeholder');
+      const photoEditBtn = document.getElementById('edit-photo-btn');
       const photoBtn = document.getElementById('download-photo-btn');
       const photoBadge = document.getElementById('photo-meta-badge');
       if (photoUrl) {
         photoImg.src = photoUrl;
         photoImg.classList.remove('hidden');
         photoPh.classList.add('hidden');
+        if (photoEditBtn) photoEditBtn.disabled = false;
         photoBtn.disabled = false;
-        const kb = Math.max(1, Math.round((photoUrl.length * 3) / 4 / 1024));
-        photoBadge.textContent = `300×300 px • ${kb} KB`;
+        const w = pMeta?.w || 300;
+        const h = pMeta?.h || 300;
+        const kb = dataUrlByteKb(photoUrl);
+        photoBadge.textContent = `${w}×${h} px • ${kb} KB`;
       } else {
         photoImg.classList.add('hidden');
         photoPh.classList.remove('hidden');
+        if (photoEditBtn) photoEditBtn.disabled = true;
         photoBtn.disabled = true;
         photoBadge.textContent = '300×300 px';
       }
 
       const sigUrl = studentProfile.signature300x80;
+      const sMeta = studentProfile.sigMeta;
       const sigImg = document.getElementById('sig-preview');
       const sigPh = document.getElementById('sig-placeholder');
+      const sigEditBtn = document.getElementById('edit-sig-btn');
       const sigBtn = document.getElementById('download-sig-btn');
       const sigBadge = document.getElementById('sig-meta-badge');
       if (sigUrl) {
         sigImg.src = sigUrl;
         sigImg.classList.remove('hidden');
         sigPh.classList.add('hidden');
+        if (sigEditBtn) sigEditBtn.disabled = false;
         sigBtn.disabled = false;
-        const kb = Math.max(1, Math.round((sigUrl.length * 3) / 4 / 1024));
-        sigBadge.textContent = `300×80 px • ${kb} KB`;
+        const w = sMeta?.w || 300;
+        const h = sMeta?.h || 80;
+        const kb = dataUrlByteKb(sigUrl);
+        sigBadge.textContent = `${w}×${h} px • ${kb} KB`;
       } else {
         sigImg.classList.add('hidden');
         sigPh.classList.remove('hidden');
+        if (sigEditBtn) sigEditBtn.disabled = true;
         sigBtn.disabled = true;
         sigBadge.textContent = '300×80 px';
       }
@@ -3780,20 +4366,30 @@
     function downloadResizedImage(kind) {
       const url = kind === 'photo' ? studentProfile.photo300x300 : studentProfile.signature300x80;
       if (!url) return;
+      const meta = kind === 'photo' ? studentProfile.photoMeta : studentProfile.sigMeta;
+      const w = meta?.w || 300;
+      const h = meta?.h || (kind === 'photo' ? 300 : 80);
+      const mime = meta?.mime || '';
+      const ext = mime === 'image/png' || url.startsWith('data:image/png')
+        ? 'png'
+        : (mime === 'image/webp' || url.startsWith('data:image/webp') ? 'webp' : 'jpg');
       const a = document.createElement('a');
       a.href = url;
-      a.download = kind === 'photo' ? 'photo_300x300.jpg' : 'signature_300x80.jpg';
+      a.download = kind === 'photo' ? `photo_${w}x${h}.${ext}` : `signature_${w}x${h}.${ext}`;
       document.body.appendChild(a);
       a.click();
       a.remove();
     }
 
     function clearResizedImage(kind) {
+      imageEditorSources[kind] = null;
       if (kind === 'photo') {
         studentProfile.photo300x300 = '';
+        delete studentProfile.photoMeta;
         document.getElementById('photo-input').value = '';
       } else {
         studentProfile.signature300x80 = '';
+        delete studentProfile.sigMeta;
         document.getElementById('sig-input').value = '';
       }
       persistStudentWorkspace();
@@ -5059,7 +5655,10 @@ function doPost(e) {
     });
 
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeCircularModal();
+      if (e.key === 'Escape') {
+        closeImageEditor();
+        closeCircularModal();
+      }
     });
   </script>
 </body>
