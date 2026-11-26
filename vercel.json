@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "cleanUrls": true,
+  "cleanUrls": false,
   "trailingSlash": false,
   "headers": [
     {
@@ -34,7 +34,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!assets/|sitemap\\.xml|robots\\.txt|favicon\\.svg|google-apps-script\\.gs).*)",
+      "source": "/((?!assets/|sitemap\\.xml|robots\\.txt|favicon\\.svg|google-apps-script\\.gs|google[a-z0-9]+\\.html).*)",
       "destination": "/index.html"
     }
   ]
