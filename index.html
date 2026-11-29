@@ -594,7 +594,7 @@
 
     const SITE_ORIGIN = 'https://admissionhelpline.vercel.app';
     const STORAGE_KEYS = {
-      UNIVERSITIES: 'ah_universities_v3',
+      UNIVERSITIES: 'ah_universities_v4',
       CONFIG: 'ah_config_v2',
       STUDENT: 'ah_student_profile_v1',
       SYNCED_RECORDS: 'ah_synced_records_v1',
@@ -857,7 +857,7 @@
       bup: { units: 'FST, FASS, FBS, FSSS', examDate: '16–23 January 2027 (Faculty-wise)', fee: 'BDT 1,200 (per faculty)', eligibility: 'FST (Science): Total GPA 9.00 (min 4.00 each in SSC & HSC). FBS/FASS/FSSS: Total GPA 8.00–8.50. Admission test conducted in English medium.' },
       du: { units: 'Science (A), Arts & Law (B), Business (C), Fine Arts (Cha), IBA', examDate: '5 Dec (IBA), 12 Dec (Sci), 19 Dec (Arts), 22 Dec (Fine Arts), 26 Dec 2026 (Bus)', fee: 'BDT 1,200 (Sci/Arts/Bus), BDT 1,400 (Fine Arts), BDT 1,500 (IBA)', eligibility: 'Extended application deadline closed 28 Nov 2026 (11:59 PM). Science Unit: Min 3.50 each & Total 8.00; Arts/Business: Min 3.00 each & Total 7.50. First-timers only.' },
       buet: { units: 'Group Ka (Engineering) & Group Kha (Engineering + Architecture)', examDate: '1 February 2027 (Preliminary/Selection Test)', fee: 'BDT 1,300 (A) / 1,500 (B)', eligibility: 'Min GPA 4.00 in SSC and GPA 5.00 in HSC with A+ in Higher Math, Physics & Chemistry. Fee payment deadline: 8 Jan 2027; top 10,000 shortlist.' },
-      mbbs: { units: 'MBBS & BDS Combined National Admission Test (DGME)', examDate: '18 December 2026', fee: 'BDT 1,000 (Fee deadline: 4 Dec 2026)', eligibility: 'Science with Biology; Total GPA 9.00 (min 3.50 each in SSC & HSC) and min GPA 4.00 in HSC Biology. Joint MBBS & BDS test via dgme.teletalk.com.bd.' },
+      mbbs: { units: 'Combined National MBBS & BDS Admission Test (Govt & Private Medical & Dental Colleges - DGME)', examDate: '18 December 2026 (Combined MBBS & BDS test)', fee: 'BDT 1,000 (Fee deadline: 4 Dec 2026)', eligibility: 'Government & Private Medical (MBBS) and Dental (BDS) colleges share one single combined DGME test in 2026–27. Applications run 25 Nov (6:30 PM) to 3 Dec 2026 via dgme.teletalk.com.bd. Science GPA 9.00 total (min 3.50 each) & 4.00 in HSC Biology.' },
       gst: {
         units: 'Unit A (Science), Unit B (Humanities), Unit C (Business), Unit D (Arch)',
         examDate: '19 Mar (Unit B), 20 Mar (Units C & D), 27 Mar 2027 (Unit A)',
@@ -910,7 +910,6 @@
       nstu: { units: 'Engineering, Science, Pharmacy, Business & Social Science (via GST)', examDate: '19–27 March 2027 (GST Cluster)', fee: 'As per GST 2026–27 circular', eligibility: 'Included in GST Cluster 2026–27. Official online application dates open once the detailed GST circular drops on gstadmission.ac.bd.' },
       pust: { units: 'Engineering & Technology, Science, Humanities & Business (via GST)', examDate: '19–27 March 2027 (GST Cluster)', fee: 'As per GST 2026–27 circular', eligibility: 'Included in GST Cluster 2026–27. Official online application dates will publish via gstadmission.ac.bd.' },
       nu: { units: 'B.A, B.S.S, B.B.A & B.Sc (Honours)', examDate: 'GPA Merit List (2026–27 circular not yet published)', fee: 'BDT 250 / Circular pending', eligibility: '2026–27 Honours circular yet to release on nu.ac.bd/admissions (previous 2025–26 intake ran 23 Nov – 31 Dec 2025).' },
-      bds: { units: 'BDS & MBBS Combined National Admission Test (DGME)', examDate: '18 December 2026 (Combined MBBS & BDS test)', fee: 'BDT 1,000 (Fee deadline: 4 Dec 2026)', eligibility: 'MBBS and BDS share one combined national DGME test in 2026–27 (25 Nov – 3 Dec 2026) via dgme.teletalk.com.bd.' },
       ju: { units: 'Units A, B, C, C1, D, E & IBA-JU', examDate: '10–21 January 2027 (Campus-based)', fee: 'BDT 800 (A–D), BDT 700 (E), BDT 600 (C1, IBA-JU)', eligibility: '2026–27 applications run 22 Nov (10:00 AM) to 15 Dec 2026 (11:59 PM) on admission.juniv.edu. Admit card download starts 25 Dec 2026.' },
       duet: { units: 'Diploma-in-Engineering to B.Sc. Engineering', examDate: 'Circular pending for 2026–27 (Usually mid-year)', fee: 'As per DUET circular (Pending)', eligibility: 'Official 2026–27 admission dates for Diploma-in-Engineering graduates not yet published on admission.duetbd.org.' },
       bsmrstu: { units: 'Faculties A–H (Gopalganj Science & Tech Univ — via GST)', examDate: '19–27 March 2027 (GST Cluster)', fee: 'As per GST 2026–27 circular', eligibility: 'Included in GST Cluster 2026–27. Exact application start and closing dates pending official announcement on gstadmission.ac.bd.' }
@@ -961,27 +960,11 @@
       },
       {
         id: 'mbbs',
-        short: 'MBBS',
-        nameBn: 'সরকারি ও বেসরকারি মেডিকেল কলেজ (DGME)',
-        nameEn: 'Government & Private Medical College Admission (MBBS)',
+        short: 'MBBS / BDS',
+        nameBn: 'সরকারি ও বেসরকারি মেডিকেল ও ডেন্টাল কলেজ (MBBS ও BDS - DGME)',
+        nameEn: 'Government & Private Medical & Dental Colleges (MBBS & BDS - DGME)',
         category: 'মেডিকেল ও ডেন্টাল',
-        units: 'MBBS ও BDS সমন্বিত জাতীয় ভর্তি পরীক্ষা (DGME)',
-        startDate: '2026-11-25',
-        lastDate: '2026-12-03',
-        examDate: '১৮ ডিসেম্বর ২০২৬',
-        fee: '১,০০০ টাকা (ফি জমা ৪ ডিসে পর্যন্ত)',
-        applyUrl: 'https://dgme.teletalk.com.bd/',
-        officialUrl: 'https://dgme.gov.bd/',
-        pdfUrl: 'https://dgme.gov.bd/',
-        eligibility: '২০২৬–২৭ শিক্ষাবর্ষে MBBS ও BDS সমন্বিত ভর্তি পরীক্ষা। আবেদন ২৫ নভে সন্ধ্যা ৬:৩০ থেকে ৩ ডিসে রাত ১১:৫৯। SSC ও HSC মোট GPA ৯.০০ (জীববিজ্ঞানে ৪.০০)।'
-      },
-      {
-        id: 'bds',
-        short: 'BDS',
-        nameBn: 'সরকারি ও বেসরকারি ডেন্টাল কলেজ (BDS - DGME)',
-        nameEn: 'Dental College & Dental Units Admission (BDS)',
-        category: 'মেডিকেল ও ডেন্টাল',
-        units: 'BDS ও MBBS সমন্বিত জাতীয় ভর্তি পরীক্ষা (DGME)',
+        units: 'সমন্বিত জাতীয় MBBS ও BDS ভর্তি পরীক্ষা (সরকারি ও বেসরকারি মেডিকেল ও ডেন্টাল)',
         startDate: '2026-11-25',
         lastDate: '2026-12-03',
         examDate: '১৮ ডিসেম্বর ২০২৬ (সমন্বিত MBBS ও BDS পরীক্ষা)',
@@ -989,7 +972,7 @@
         applyUrl: 'https://dgme.teletalk.com.bd/',
         officialUrl: 'https://dgme.gov.bd/',
         pdfUrl: 'https://dgme.gov.bd/',
-        eligibility: '২০২৬–২৭ সেশনে MBBS ও BDS একত্রে সমন্বিত প্রশ্নপত্রে পরীক্ষা অনুষ্ঠিত হবে। আবেদন চলবে ২৫ নভে – ৩ ডিসে ২০২৬।'
+        eligibility: '২০২৬–২৭ শিক্ষাবর্ষে সরকারি ও বেসরকারি মেডিকেল (MBBS) এবং ডেন্টাল (BDS) কলেজসমূহের ভর্তি পরীক্ষা একত্রে সমন্বিত প্রশ্নপত্রে অনুষ্ঠিত হবে। আবেদন ২৫ নভে সন্ধ্যা ৬:৩০ থেকে ৩ ডিসে রাত ১১:৫৯ (ফি জমা ৪ ডিসে)। SSC ও HSC মোট GPA ৯.০০ (ন্যূনতম ৩.৫০ ও জীববিজ্ঞানে ৪.০০)।'
       },
       {
         id: 'jnu',
