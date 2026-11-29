@@ -13,181 +13,319 @@
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://admissionhelpline.vercel.app/?uni=du</loc>
+    <loc>https://admissionhelpline.vercel.app/university/du</loc>
     <lastmod>2026-11-29</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.90</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
   </url>
   <url>
-    <loc>https://admissionhelpline.vercel.app/?uni=ru</loc>
+    <loc>https://admissionhelpline.vercel.app/university/ru</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>daily</changefreq>
-    <priority>0.90</priority>
+    <priority>0.92</priority>
   </url>
   <url>
-    <loc>https://admissionhelpline.vercel.app/?uni=mbbs</loc>
+    <loc>https://admissionhelpline.vercel.app/university/mbbs</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>daily</changefreq>
-    <priority>0.95</priority>
+    <priority>0.92</priority>
   </url>
   <url>
-    <loc>https://admissionhelpline.vercel.app/?uni=afmc</loc>
+    <loc>https://admissionhelpline.vercel.app/university/jnu</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>daily</changefreq>
-    <priority>0.90</priority>
+    <priority>0.92</priority>
   </url>
   <url>
-    <loc>https://admissionhelpline.vercel.app/?uni=jnu</loc>
+    <loc>https://admissionhelpline.vercel.app/university/kuet</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>daily</changefreq>
-    <priority>0.90</priority>
+    <priority>0.92</priority>
   </url>
   <url>
-    <loc>https://admissionhelpline.vercel.app/?uni=kuet</loc>
+    <loc>https://admissionhelpline.vercel.app/university/ju</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>daily</changefreq>
-    <priority>0.90</priority>
+    <priority>0.92</priority>
   </url>
   <url>
-    <loc>https://admissionhelpline.vercel.app/?uni=ju</loc>
+    <loc>https://admissionhelpline.vercel.app/university/agri</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>daily</changefreq>
-    <priority>0.90</priority>
+    <priority>0.92</priority>
   </url>
   <url>
-    <loc>https://admissionhelpline.vercel.app/?uni=agri</loc>
+    <loc>https://admissionhelpline.vercel.app/university/pstu</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>daily</changefreq>
-    <priority>0.90</priority>
+    <priority>0.92</priority>
   </url>
   <url>
-    <loc>https://admissionhelpline.vercel.app/?uni=pstu</loc>
+    <loc>https://admissionhelpline.vercel.app/university/bup</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://admissionhelpline.vercel.app/university/buet</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://admissionhelpline.vercel.app/university/butex</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://admissionhelpline.vercel.app/university/cu</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://admissionhelpline.vercel.app/university/ruet</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://admissionhelpline.vercel.app/university/mist</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://admissionhelpline.vercel.app/university/sust</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://admissionhelpline.vercel.app/university/cuet</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://admissionhelpline.vercel.app/university/hstu</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://admissionhelpline.vercel.app/university/afmc</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://admissionhelpline.vercel.app/university/gst</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://admissionhelpline.vercel.app/university/mbstu</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://admissionhelpline.vercel.app/university/just</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://admissionhelpline.vercel.app/university/nstu</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://admissionhelpline.vercel.app/university/pust</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://admissionhelpline.vercel.app/university/bsmrstu</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://admissionhelpline.vercel.app/university/duet</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://admissionhelpline.vercel.app/university/nu</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://admissionhelpline.vercel.app/university/diu</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://admissionhelpline.vercel.app/university/bracu</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://admissionhelpline.vercel.app/university/nsu</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://admissionhelpline.vercel.app/university/aiub</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://admissionhelpline.vercel.app/university/iu</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://admissionhelpline.vercel.app/university/ku</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://admissionhelpline.vercel.app/university/cou</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://admissionhelpline.vercel.app/university/jkkniu</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://admissionhelpline.vercel.app/university/brur</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://admissionhelpline.vercel.app/university/bu</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://admissionhelpline.vercel.app/university/rub</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://admissionhelpline.vercel.app/university/bdu</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://admissionhelpline.vercel.app/university/shu</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://admissionhelpline.vercel.app/university/rmstu</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://admissionhelpline.vercel.app/university/bsfmstu</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://admissionhelpline.vercel.app/university/sstu</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://admissionhelpline.vercel.app/university/kishoreganj</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://admissionhelpline.vercel.app/university/cstu</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://admissionhelpline.vercel.app/university/prstu</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://admissionhelpline.vercel.app/university/bau</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://admissionhelpline.vercel.app/?uni=bup</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.90</priority>
-  </url>
-  <url>
-    <loc>https://admissionhelpline.vercel.app/?uni=buet</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.95</priority>
-  </url>
-  <url>
-    <loc>https://admissionhelpline.vercel.app/?uni=butex</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.90</priority>
-  </url>
-  <url>
-    <loc>https://admissionhelpline.vercel.app/?uni=cu</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.90</priority>
-  </url>
-  <url>
-    <loc>https://admissionhelpline.vercel.app/?uni=ruet</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.90</priority>
-  </url>
-  <url>
-    <loc>https://admissionhelpline.vercel.app/?uni=mist</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.90</priority>
-  </url>
-  <url>
-    <loc>https://admissionhelpline.vercel.app/?uni=sust</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.90</priority>
-  </url>
-  <url>
-    <loc>https://admissionhelpline.vercel.app/?uni=cuet</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.90</priority>
-  </url>
-  <url>
-    <loc>https://admissionhelpline.vercel.app/?uni=hstu</loc>
+    <loc>https://admissionhelpline.vercel.app/university/sau</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://admissionhelpline.vercel.app/?uni=gst</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.95</priority>
-  </url>
-  <url>
-    <loc>https://admissionhelpline.vercel.app/?uni=mbstu</loc>
+    <loc>https://admissionhelpline.vercel.app/university/gau</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://admissionhelpline.vercel.app/?uni=just</loc>
+    <loc>https://admissionhelpline.vercel.app/university/cvasu</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://admissionhelpline.vercel.app/?uni=nstu</loc>
+    <loc>https://admissionhelpline.vercel.app/university/sylhet-agri</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://admissionhelpline.vercel.app/?uni=pust</loc>
+    <loc>https://admissionhelpline.vercel.app/university/kau</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://admissionhelpline.vercel.app/?uni=bsmrstu</loc>
+    <loc>https://admissionhelpline.vercel.app/university/hau</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://admissionhelpline.vercel.app/?uni=duet</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://admissionhelpline.vercel.app/?uni=nu</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.90</priority>
-  </url>
-  <url>
-    <loc>https://admissionhelpline.vercel.app/?uni=diu</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.95</priority>
-  </url>
-  <url>
-    <loc>https://admissionhelpline.vercel.app/?uni=bracu</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://admissionhelpline.vercel.app/?uni=nsu</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://admissionhelpline.vercel.app/?uni=aiub</loc>
+    <loc>https://admissionhelpline.vercel.app/university/kurigram-agri</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>

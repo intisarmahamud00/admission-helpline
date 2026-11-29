@@ -34,7 +34,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!assets/|sitemap\\.xml|robots\\.txt|favicon\\.svg|google-apps-script\\.gs|google[a-z0-9]+\\.html).*)",
+      "source": "/((?!assets/|university/|sitemap\\.xml|robots\\.txt|favicon\\.svg|google-apps-script\\.gs|google[a-z0-9]+\\.html).*)",
       "destination": "/index.html"
     }
   ]
