@@ -594,7 +594,7 @@
 
     const SITE_ORIGIN = 'https://admissionhelpline.vercel.app';
     const STORAGE_KEYS = {
-      UNIVERSITIES: 'ah_universities_v2',
+      UNIVERSITIES: 'ah_universities_v3',
       CONFIG: 'ah_config_v2',
       STUDENT: 'ah_student_profile_v1',
       SYNCED_RECORDS: 'ah_synced_records_v1',
@@ -855,7 +855,7 @@
 
     const EN_UNI_META = {
       bup: { units: 'FST, FASS, FBS, FSSS', examDate: '16–23 January 2027 (Faculty-wise)', fee: 'BDT 1,200 (per faculty)', eligibility: 'FST (Science): Total GPA 9.00 (min 4.00 each in SSC & HSC). FBS/FASS/FSSS: Total GPA 8.00–8.50. Admission test conducted in English medium.' },
-      du: { units: 'Science (A), Arts & Law (B), Business (C), Fine Arts (Cha), IBA', examDate: '5 Dec (IBA), 12 Dec (Sci), 19 Dec (Arts), 22 Dec (Fine Arts), 26 Dec 2026 (Bus)', fee: 'BDT 1,050', eligibility: 'Extended application deadline: 28 Nov 2026 (11:59 PM). Science Unit: Min 3.50 each & Total 8.00; Arts/Business: Min 3.00 each & Total 7.50. First-timers only.' },
+      du: { units: 'Science (A), Arts & Law (B), Business (C), Fine Arts (Cha), IBA', examDate: '5 Dec (IBA), 12 Dec (Sci), 19 Dec (Arts), 22 Dec (Fine Arts), 26 Dec 2026 (Bus)', fee: 'BDT 1,200 (Sci/Arts/Bus), BDT 1,400 (Fine Arts), BDT 1,500 (IBA)', eligibility: 'Extended application deadline closed 28 Nov 2026 (11:59 PM). Science Unit: Min 3.50 each & Total 8.00; Arts/Business: Min 3.00 each & Total 7.50. First-timers only.' },
       buet: { units: 'Group Ka (Engineering) & Group Kha (Engineering + Architecture)', examDate: '1 February 2027 (Preliminary/Selection Test)', fee: 'BDT 1,300 (A) / 1,500 (B)', eligibility: 'Min GPA 4.00 in SSC and GPA 5.00 in HSC with A+ in Higher Math, Physics & Chemistry. Fee payment deadline: 8 Jan 2027; top 10,000 shortlist.' },
       mbbs: { units: 'MBBS & BDS Combined National Admission Test (DGME)', examDate: '18 December 2026', fee: 'BDT 1,000 (Fee deadline: 4 Dec 2026)', eligibility: 'Science with Biology; Total GPA 9.00 (min 3.50 each in SSC & HSC) and min GPA 4.00 in HSC Biology. Joint MBBS & BDS test via dgme.teletalk.com.bd.' },
       gst: {
@@ -883,10 +883,10 @@
       sust: { units: 'A (Science & Engineering), B (Humanities & Social Science), B1 (Arch)', examDate: '17–18 January 2027 (Rescheduled exam dates)', fee: 'As per SUST 2026–27 circular (Pending)', eligibility: 'Admission test rescheduled to 17–18 Jan 2027. Detailed online application start and closing dates are yet to be published on admission.sust.edu.bd.' },
       ru: { units: 'A (Humanities), B (Business), C (Science)', examDate: '12 Feb (Unit B), 13 Feb 2027 (Unit C); Unit A per RU notice', fee: 'Primary BDT 55, Final BDT 1,320', eligibility: 'Preliminary online application runs 15 Nov (12:00 PM) to 30 Nov 2026 (11:59 PM) on admission.ru.ac.bd. Second-timers eligible.' },
       mist: { units: 'Unit C (Science), Unit A (Engineering & URP), Unit B (Architecture)', examDate: '5 Feb 2027 (Unit C) & 6 Feb 2027 (Units A & B)', fee: 'BDT 1,000 (A) / 1,200 (B)', eligibility: 'Applications run 5 Jan (10:00 AM) to 21 Jan 2027 (11:59 PM). Min GPA 4.00 in SSC & required HSC Math/Physics/Chemistry/English grades.' },
-      afmc: { units: 'AFMC (Dhaka Cantonment) & Army/Navy Medical Colleges', examDate: 'December 2026 / January 2027 (Circular pending)', fee: 'BDT 1,000 (Expected)', eligibility: '2026–27 official AFMC circular not yet published on afmc.edu.bd as of 25 Nov 2026; follows national medical/HSC timeline.' },
+      afmc: { units: 'AFMC (Dhaka Cantonment), 5 Army Medical Colleges & Navy Medical College', examDate: '15 January 2027 (Friday, 10:00 AM – 11:15 AM)', fee: 'BDT 1,000 (Teletalk prepaid within 24 hrs)', eligibility: '2026–27 online application opens 29 Nov 2026 (12:00 PM) to 4 Jan 2027 (11:59 PM) via afmc.teletalk.com.bd. HSC 2025/2026 & SSC 2023+ Science; Total GPA 8.50 with min 3.50 in Biology (8.00 quota). Admit cards: 12–15 Jan 2027.' },
       jnu: { units: 'Unit A (Sci), B (Arts), C (Bus), D (SocSci), E (Fine Arts)', examDate: '1 Jan (A), 8 Jan (E), 15 Jan (B), 22 Jan (C), 23 Jan 2027 (D)', fee: 'Primary BDT 100, Final BDT 700', eligibility: 'Online application runs 25 Nov to 10 Dec 2026 (11:59 PM) independently on admission.jnu.ac.bd.' },
       kuet: { units: 'Civil, Mechanical, EEE, CSE, Architecture & URP', examDate: '8 January 2027', fee: 'BDT 1,200 (A) / 1,300 (B)', eligibility: 'Applications run 10 Nov (10:00 AM) to 10 Dec 2026 (9:00 PM) via admission.kuet.ac.bd. Result on 21 Jan 2027.' },
-      cu: { units: 'A (Sci), C (Bus), B/B1/B2 (Arts), D/D1 (Social Science)', examDate: '29 January – 8 February 2027 (C: 29 Jan, A: 30 Jan, B: 5 Feb, D: 6 Feb)', fee: 'BDT 1,000', eligibility: 'Revised schedule starts 10 Dec 2026 & closes 10 Jan 2027 (Fee deadline: 12 Jan 2027) on admission.cu.ac.bd. Second-timers allowed.' },
+      cu: { units: 'A (Sci), C (Bus), B/B1/B2 (Arts), D/D1 (Social Science)', examDate: '29 Jan (C), 30 Jan (A), 3–4 Feb (B1/B2), 5 Feb (B), 6 Feb (D), 8 Feb 2027 (D1)', fee: 'BDT 1,000', eligibility: 'Revised schedule starts 10 Dec 2026 & closes 10 Jan 2027 (Fee deadline: 12 Jan 2027) on admission.cu.ac.bd. Second-timers allowed.' },
       ruet: { units: 'Group A (Engineering) & Group B (Engineering + Architecture)', examDate: '28 January 2027 (Common question paper incl. BUET center)', fee: 'BDT 1,200', eligibility: 'Online application opens 12 Dec 2026 and closes 7 Jan 2027 via admission.ruet.ac.bd.' },
       agri: {
         units: 'Integrated Agriculture, DVM, Fisheries, Ag. Engineering & Economics',
@@ -937,11 +937,11 @@
         startDate: '2026-11-11',
         lastDate: '2026-11-28',
         examDate: '৫ ডিসে (IBA), ১২ ডিসে (বিজ্ঞান), ১৯ ডিসে (কলা), ২২ ডিসে (চারুকলা), ২৬ ডিসে ২০২৬ (ব্যবসায়)',
-        fee: '১,০৫০ টাকা',
+        fee: '১,২০০ টাকা (বিজ্ঞান/কলা/ব্যবসায়), ১,৪০০ টাকা (চারুকলা), ১,৫০০ টাকা (IBA)',
         applyUrl: 'https://admission.eis.du.ac.bd/',
         officialUrl: 'https://admission.eis.du.ac.bd/',
         pdfUrl: 'https://admission.eis.du.ac.bd/',
-        eligibility: 'বর্ধিত আবেদনের শেষ সময়: ২৮ নভেম্বর ২০২৬ রাত ১১:৫৯। বিজ্ঞান: ন্যূনতম ৩.৫০ সহ মোট GPA ৮.০০; কলা ও ব্যবসায়: মোট GPA ৭.৫০। শুধুমাত্র প্রথমবার সুযোগ।'
+        eligibility: 'বর্ধিত আবেদনের সময়সীমা ২৮ নভেম্বর ২০২৬ (রাত ১১:৫৯) শেষ হয়েছে। বিজ্ঞান: ন্যূনতম ৩.৫০ সহ মোট GPA ৮.০০; কলা ও ব্যবসায়: মোট GPA ৭.৫০। শুধুমাত্র প্রথমবার সুযোগ।'
       },
       {
         id: 'ru',
@@ -1139,7 +1139,7 @@
         units: 'A (বিজ্ঞান), C (ব্যবসায়), B/B1/B2 (কলা), D/D1 (সমাজবিজ্ঞান)',
         startDate: '2026-12-10',
         lastDate: '2027-01-10',
-        examDate: '২৯ জানুয়ারি – ৮ ফেব্রুয়ারি ২০২৭ (C: ২৯ জানু, A: ৩০ জানু, B: ৫ ফেব্রু, D: ৬ ফেব্রু)',
+        examDate: '২৯ জানু (C), ৩০ জানু (A), ৩–৪ ফেব্রু (B1/B2), ৫ ফেব্রু (B), ৬ ফেব্রু (D), ৮ ফেব্রু ২০২৭ (D1)',
         fee: '১,০০০ টাকা',
         applyUrl: 'https://admission.cu.ac.bd/',
         officialUrl: 'https://cu.ac.bd/',
@@ -1232,15 +1232,15 @@
         nameBn: 'আর্মড ফোর্সেস মেডিকেল কলেজ ও আর্মি মেডিকেল কলেজ',
         nameEn: 'Armed Forces Medical College (AFMC & AMC)',
         category: 'মেডিকেল ও ডেন্টাল',
-        units: 'AFMC (ঢাকা ক্যান্টনমেন্ট) ও আর্মি/নেভি মেডিকেল কলেজসমূহ',
-        startDate: '',
-        lastDate: '',
-        examDate: 'ডিসেম্বর ২০২৬ / জানুয়ারি ২০২৭ (বিজ্ঞপ্তি অপ্রকাশিত)',
-        fee: '১,০০০ টাকা (সম্ভাব্য)',
+        units: 'AFMC (ঢাকা ক্যান্টনমেন্ট), ৫টি আর্মি মেডিকেল ও নেভি মেডিকেল কলেজ',
+        startDate: '2026-11-29',
+        lastDate: '2027-01-04',
+        examDate: '১৫ জানুয়ারি ২০২৭ (সকাল ১০:০০–১১:১৫)',
+        fee: '১,০০০ টাকা (আবেদনের ২৪ ঘণ্টার মধ্যে)',
         applyUrl: 'https://afmc.teletalk.com.bd/',
-        officialUrl: 'https://afmc.edu.bd/',
-        pdfUrl: 'https://afmc.edu.bd/',
-        eligibility: '২৫ নভেম্বর ২০২৬ পর্যন্ত ২০২৬–২৭ সেশনের AFMC পূর্ণাঙ্গ বিজ্ঞপ্তি প্রকাশিত হয়নি; afmc.edu.bd নজরে রাখুন।'
+        officialUrl: 'https://www.afmc.edu.bd/',
+        pdfUrl: 'https://www.afmc.edu.bd/',
+        eligibility: '২০২৬–২৭ আবেদন ২৯ নভে ২০২৬ (দুপুর ১২টা) – ৪ জানু ২০২৭ (রাত ১১:৫৯)। HSC: ২০২৫/২০২৬, SSC: ২০২৩+ (বিজ্ঞান)। মোট GPA ৮.৫০ ও জীববিজ্ঞানে ৩.৫০ (উপজাতীয়/পার্বত্য কোটায় ৮.০০)। প্রবেশপত্র ১২–১৫ জানু।'
       },
       {
         id: 'gst',
