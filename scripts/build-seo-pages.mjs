@@ -70,11 +70,22 @@ function safeJsonLd(obj) {
 }
 
 function computeStatus(startDate, lastDate) {
-  const today = '2026-11-29';
+  const today = '2026-12-15';
   if (!lastDate) return { status: 'upcoming', labelBn: 'বিজ্ঞপ্তি প্রকাশিতব্য (TBA)', labelEn: 'Upcoming Circular (TBA)', tone: 'bg-sky-50 text-sky-700 border-sky-200' };
   if (today > lastDate) return { status: 'ended', labelBn: 'আবেদনের সময় শেষ (Closed)', labelEn: 'Application Closed', tone: 'bg-stone-100 text-stone-700 border-stone-200' };
   if (startDate && today < startDate) return { status: 'upcoming', labelBn: 'আসন্ন আবেদন (Upcoming)', labelEn: 'Upcoming Application', tone: 'bg-sky-50 text-sky-700 border-sky-200' };
   return { status: 'ongoing', labelBn: 'আবেদন চলছে (Ongoing)', labelEn: 'Ongoing Application', tone: 'bg-emerald-50 text-emerald-700 border-emerald-200' };
+}
+
+function computeAdmitState(u) {
+  const today = '2026-12-15';
+  const live = Boolean(u.admitStartDate && today >= u.admitStartDate && (!u.admitEndDate || today <= u.admitEndDate));
+  return {
+    live,
+    url: u.admitUrl || u.applyUrl || u.officialUrl,
+    noteBn: u.admitNoteBn || 'পরীক্ষার আগে পোর্টাল থেকে ডাউনলোড করা যাবে',
+    noteEn: u.admitNoteEn || 'Available before exam on official portal'
+  };
 }
 
 const byId = Object.fromEntries(DEFAULT_UNIVERSITIES.map(u => [u.id, u]));
@@ -96,6 +107,15 @@ const ALL_PAGES = [
       examDateEn: en.examDate || u.examDate,
       feeBn: u.fee,
       feeEn: en.fee || u.fee,
+      admitStartDate: u.admitStartDate || '',
+      admitEndDate: u.admitEndDate || '',
+      admitNoteBn: u.admitNote || '',
+      admitNoteEn: en.admitNote || u.admitNote || '',
+      admitUrl: u.admitUrl || u.applyUrl || u.officialUrl,
+      resultPublished: u.resultStatus === 'published',
+      resultDateBn: u.resultDate || 'ফলাফল প্রকাশ হলে এখান থেকে দেখা যাবে',
+      resultDateEn: en.resultDate || u.resultDate || 'Result portal activates once published',
+      resultUrl: u.resultUrl || u.officialUrl || u.applyUrl,
       unitsBn: u.units,
       unitsEn: en.units || u.units,
       eligibilityBn: u.eligibility,
@@ -124,6 +144,15 @@ const ALL_PAGES = [
       examDateEn: pEn.examDate || p.examDate,
       feeBn: p.fee,
       feeEn: pEn.fee || p.fee,
+      admitStartDate: p.admitStartDate || '',
+      admitEndDate: p.admitEndDate || '',
+      admitNoteBn: p.admitNote || '',
+      admitNoteEn: pEn.admitNote || p.admitNote || '',
+      admitUrl: p.admitUrl || c.applyUrl,
+      resultPublished: p.resultStatus === 'published',
+      resultDateBn: p.resultDate || 'ফলাফল প্রকাশ হলে এখান থেকে দেখা যাবে',
+      resultDateEn: pEn.resultDate || p.resultDate || 'Result portal activates once published',
+      resultUrl: p.resultUrl || c.applyUrl,
       unitsBn: `${c.short} অনার্স ভর্তি — ${p.units}`,
       unitsEn: `${c.short} Undergraduate Admission via ${p.short} — ${pEn.units || p.units}`,
       eligibilityBn: `${c.nameBn} (${c.city}) ২০২৬–২৭ সেশনে ${c.clusterName}-এর মাধ্যমে ভর্তি কার্যক্রম পরিচালনা করবে। ${p.eligibility}`,
@@ -157,6 +186,7 @@ const prioritySitemapList = [];
 for (const u of ALL_PAGES) {
   const canonicalUrl = `${ORIGIN}/university/${u.slug}`;
   const st = computeStatus(u.startDate, u.lastDate);
+  const adm = computeAdmitState(u);
   const startLabel = u.startDate || (st.status === 'ongoing' ? 'Open Now (চলমান)' : 'TBA (প্রকাশিতব্য)');
   const endLabel = u.lastDate || 'TBA (প্রকাশিতব্য)';
 
@@ -361,6 +391,32 @@ for (const u of ALL_PAGES) {
           <p class="text-xs text-muted leading-relaxed pt-1 border-t border-emerald-200/70">${esc(u.eligibilityEn)}</p>
         </section>
 
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <section class="${adm.live ? 'bg-indigo-50 border-indigo-300' : 'bg-paper border-line'} border rounded-xl p-4 flex flex-col justify-between gap-2.5">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-xs font-bold uppercase tracking-wide text-indigo-900">🎫 প্রবেশপত্র ডাউনলোড (Admit Card)</h2>
+                ${adm.live ? '<span class="px-2 py-0.5 rounded-full bg-indigo-600 text-white text-[10px] font-bold">LIVE NOW</span>' : ''}
+              </div>
+              <p class="text-xs font-semibold text-ink">${esc(adm.noteBn)}</p>
+              <p class="text-[11px] text-muted">${esc(adm.noteEn)}</p>
+            </div>
+            <a href="${esc(adm.url)}" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-lg text-center text-xs font-bold ${adm.live ? 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm' : 'bg-white border border-indigo-200 text-indigo-800 hover:bg-indigo-50'}">প্রবেশপত্র ডাউনলোড করুন ↗</a>
+          </section>
+
+          <section class="${u.resultPublished ? 'bg-emerald-50 border-emerald-300' : 'bg-paper border-line'} border rounded-xl p-4 flex flex-col justify-between gap-2.5">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-xs font-bold uppercase tracking-wide ${u.resultPublished ? 'text-emerald-900' : 'text-ink'}">🏆 ভর্তি পরীক্ষার ফলাফল (Result)</h2>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${u.resultPublished ? 'bg-emerald-600 text-white' : 'bg-stone-200 text-stone-700'}">${u.resultPublished ? 'Published ✓' : 'Pending'}</span>
+              </div>
+              <p class="text-xs font-semibold text-ink">${esc(u.resultDateBn)}</p>
+              <p class="text-[11px] text-muted">${esc(u.resultDateEn)}</p>
+            </div>
+            <a href="${esc(u.resultUrl)}" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-lg text-center text-xs font-bold ${u.resultPublished ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm' : 'bg-white border border-line text-ink hover:bg-stone-50'}">${u.resultPublished ? 'প্রকাশিত ফলাফল দেখুন ✓ ↗' : 'ফলাফল পোর্টাল চেক করুন ↗'}</a>
+          </section>
+        </div>
+
         ${clusterMembersHtml}
       </div>
 
@@ -422,7 +478,7 @@ for (const u of ALL_PAGES) {
 }
 
 // Generate expanded clean sitemap.xml covering all 59 canonical URLs
-const today = '2026-11-29';
+const today = '2026-12-15';
 const sitemapUrls = [
   { loc: `${ORIGIN}/`, freq: 'daily', priority: '1.0' },
   { loc: `${ORIGIN}/?tab=circulars`, freq: 'daily', priority: '0.95' },

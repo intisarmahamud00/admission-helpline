@@ -105,18 +105,18 @@
           },
           {
             "@type": "Question",
-            "name": "When are the 2026–27 Medical (MBBS & BDS) and AFMC admission dates?",
+            "name": "When are the 2026–27 Medical (MBBS & BDS), AFMC, and GST admission dates?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "DGME Government & Private Medical and Dental (MBBS & BDS) online applications run from 25 November to 3 December 2026 with the combined test on 18 December 2026. AFMC & Army Medical College applications run from 29 November 2026 to 4 January 2027 with the exam on 15 January 2027."
+              "text": "DGME Government & Private Medical and Dental (MBBS & BDS) admit card download runs 14–17 December 2026 for the 18 December exam. AFMC runs 29 Nov 2026 – 4 Jan 2027 (exam 15 Jan). GST Cluster applications run 15 Dec 2026 – 15 Jan 2027."
             }
           },
           {
             "@type": "Question",
-            "name": "When does DIU (Daffodil International University) Spring 2027 admission close?",
+            "name": "Where can candidates download Admit Cards and check published results?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Daffodil International University (DIU) Spring 2027 online applications close on 21 December 2026, with admission tests scheduled on 25–26 December 2026 via admission.daffodilvarsity.edu.bd."
+              "text": "Every circular card and detail modal on Admission Helpline includes dedicated Admit Card Download and Admission Result portals, plus quick status filter pills for Admit Cards and Published Results."
             }
           },
           {
@@ -432,12 +432,12 @@
                 <p class="text-muted mt-1.5 leading-relaxed">Track verified 2026–27 application start dates, deadlines, fees, exam dates, GPA criteria, and direct portals for DU, RU, CU, JU, JnU, BUP, BUET, KUET, RUET, CUET, BUTEX, MIST, MBBS/BDS, AFMC, GST, Agri Cluster, DIU, NSU, BRACU, and AIUB sorted in Asia/Dhaka time.</p>
               </details>
               <details class="rounded-xl bg-paper border border-line p-3">
-                <summary class="font-bold text-ink cursor-pointer">When are the 2026–27 Medical (MBBS &amp; BDS) and AFMC admission dates?</summary>
-                <p class="text-muted mt-1.5 leading-relaxed">DGME Medical &amp; Dental (MBBS &amp; BDS) online applications run 25 Nov – 3 Dec 2026 (combined exam 18 Dec 2026). AFMC applications run 29 Nov 2026 – 4 Jan 2027 (exam 15 Jan 2027).</p>
+                <summary class="font-bold text-ink cursor-pointer">When are the 2026–27 Medical (MBBS &amp; BDS), AFMC, and GST admission dates?</summary>
+                <p class="text-muted mt-1.5 leading-relaxed">DGME Medical &amp; Dental (MBBS &amp; BDS) admit cards are live 14–17 Dec 2026 for the 18 Dec exam. AFMC runs 29 Nov – 4 Jan 2027 (exam 15 Jan). GST Cluster runs 15 Dec 2026 – 15 Jan 2027.</p>
               </details>
               <details class="rounded-xl bg-paper border border-line p-3">
-                <summary class="font-bold text-ink cursor-pointer">When does DIU (Daffodil International University) Spring 2027 admission close?</summary>
-                <p class="text-muted mt-1.5 leading-relaxed">Daffodil International University (DIU) Spring 2027 online applications close on 21 Dec 2026 with admission tests scheduled on 25–26 Dec 2026 via admission.daffodilvarsity.edu.bd.</p>
+                <summary class="font-bold text-ink cursor-pointer">Where can candidates download Admit Cards and check published results?</summary>
+                <p class="text-muted mt-1.5 leading-relaxed">Use the Admit Card and Results filter pills or open any university circular card to download official Admit Cards directly or view published admission results (like DU IBA, BRACU, and NSU).</p>
               </details>
               <details class="rounded-xl bg-paper border border-line p-3">
                 <summary class="font-bold text-ink cursor-pointer">How do I resize my photo (300×300) and signature (300×80) for admission forms?</summary>
@@ -779,7 +779,7 @@
 
     const SITE_ORIGIN = 'https://admissionhelpline.vercel.app';
     const STORAGE_KEYS = {
-      UNIVERSITIES: 'ah_universities_v5',
+      UNIVERSITIES: 'ah_universities_v6',
       CONFIG: 'ah_config_v2',
       STUDENT: 'ah_student_profile_v1',
       SYNCED_RECORDS: 'ah_synced_records_v1',
@@ -820,6 +820,8 @@
       { id: 'all', bn: 'সব সার্কুলার', en: 'All Circulars' },
       { id: 'ongoing', bn: 'এখন আবেদন চলছে', en: 'Ongoing' },
       { id: 'upcoming', bn: 'আসন্ন বিজ্ঞপ্তি', en: 'Upcoming' },
+      { id: 'admit', bn: '🎫 প্রবেশপত্র (Admit)', en: '🎫 Admit Card' },
+      { id: 'result', bn: '🏆 ফলাফল প্রকাশিত', en: '🏆 Results' },
       { id: 'ended', bn: 'আবেদনের সময় শেষ', en: 'Ended' },
       { id: 'applied', bn: 'আবেদন করেছি ✓', en: 'Applied ✓' },
       { id: 'calendar', bn: 'আমার ক্যালেন্ডার ★', en: 'My Calendar ★' }
@@ -1041,15 +1043,17 @@
     };
 
     const EN_UNI_META = {
-      bup: { units: 'FST, FASS, FBS, FSSS', examDate: '16–23 January 2027 (Faculty-wise)', fee: 'BDT 1,200 (per faculty)', eligibility: 'FST (Science): Total GPA 9.00 (min 4.00 each in SSC & HSC). FBS/FASS/FSSS: Total GPA 8.00–8.50. Admission test conducted in English medium.' },
-      du: { units: 'Science (A), Arts & Law (B), Business (C), Fine Arts (Cha), IBA', examDate: '5 Dec (IBA), 12 Dec (Sci), 19 Dec (Arts), 22 Dec (Fine Arts), 26 Dec 2026 (Bus)', fee: 'BDT 1,200 (Sci/Arts/Bus), BDT 1,400 (Fine Arts), BDT 1,500 (IBA)', eligibility: 'Extended application deadline closed 28 Nov 2026 (11:59 PM). Science Unit: Min 3.50 each & Total 8.00; Arts/Business: Min 3.00 each & Total 7.50. First-timers only.' },
-      buet: { units: 'Group Ka (Engineering) & Group Kha (Engineering + Architecture)', examDate: '1 February 2027 (Preliminary/Selection Test)', fee: 'BDT 1,300 (A) / 1,500 (B)', eligibility: 'Min GPA 4.00 in SSC and GPA 5.00 in HSC with A+ in Higher Math, Physics & Chemistry. Fee payment deadline: 8 Jan 2027; top 10,000 shortlist.' },
-      mbbs: { units: 'Combined National MBBS & BDS Admission Test (Govt & Private Medical & Dental Colleges - DGME)', examDate: '18 December 2026 (Combined MBBS & BDS test)', fee: 'BDT 1,000 (Fee deadline: 4 Dec 2026)', eligibility: 'Government & Private Medical (MBBS) and Dental (BDS) colleges share one single combined DGME test in 2026–27. Applications run 25 Nov (6:30 PM) to 3 Dec 2026 via dgme.teletalk.com.bd. Science GPA 9.00 total (min 3.50 each) & 4.00 in HSC Biology.' },
+      bup: { units: 'FST, FASS, FBS, FSSS', examDate: '16–23 January 2027 (Faculty-wise)', fee: 'BDT 1,200 (per faculty)', admitNote: 'Expected ~1 week before unit exam', resultDate: 'Published after exam on bup.edu.bd', eligibility: 'FST (Science): Total GPA 9.00 (min 4.00 each in SSC & HSC). FBS/FASS/FSSS: Total GPA 8.00–8.50. Admission test conducted in English medium.' },
+      du: { units: 'Science (A), Arts & Law (B), Business (C), Fine Arts (Cha), IBA', examDate: '5 Dec (IBA Held), 12 Dec (Sci Held), 19 Dec (Arts), 22 Dec (Fine Arts), 26 Dec 2026 (Bus)', fee: 'BDT 1,200 (Sci/Arts/Bus), BDT 1,400 (Fine Arts), BDT 1,500 (IBA)', admitNote: 'Live Download (Unit-wise through Dec 26)', resultDate: 'IBA BBA Written Result Published 13 Dec 2026 (167 qualified; Viva 17 Dec); Sci/Arts/Bus after exams', eligibility: 'Extended application closed 28 Nov 2026. Admit cards active per unit; IBA BBA written results live on iba-du.edu & admission.eis.du.ac.bd.' },
+      buet: { units: 'Group Ka (Engineering) & Group Kha (Engineering + Architecture)', examDate: '1 February 2027 (Selection Test)', fee: 'BDT 1,300 (A) / 1,500 (B)', admitNote: 'After 16 Jan 2027 top-10,000 shortlist', resultDate: 'After 1 Feb 2027 admission test', eligibility: 'Min GPA 4.00 in SSC and GPA 5.00 in HSC with A+ in Higher Math, Physics & Chemistry. Fee deadline: 8 Jan 2027; shortlist 16 Jan 2027.' },
+      mbbs: { units: 'Combined National MBBS & BDS Admission Test (Govt & Private Medical & Dental Colleges - DGME)', examDate: '18 December 2026 (10:00 AM – 11:15 AM)', fee: 'BDT 1,000 (Closed)', admitNote: 'LIVE 14–17 Dec 2026 (Colour A4 Print Mandatory)', resultDate: 'Published after 18 Dec 2026 exam on dgme.gov.bd', eligibility: 'Government & Private Medical (MBBS) and Dental (BDS) share one combined DGME exam on 18 Dec 2026. Admit card download open 14–17 Dec via dgme.teletalk.com.bd.' },
       gst: {
-        units: 'Unit A (Science), Unit B (Humanities), Unit C (Business), Unit D (Arch)',
-        examDate: '19 Mar (Unit B), 20 Mar (Units C & D), 27 Mar 2027 (Unit A)',
-        fee: 'As per GST 2026–27 circular (Pending)',
-        eligibility: 'Coordinated by PSTU for 2026–27 (~20 universities). Exam dates finalized for March 2027; official online application start & deadline to be announced on gstadmission.ac.bd.',
+        units: 'Unit C (Business), Unit B (Humanities), Unit A (Science), Arch Drawing',
+        examDate: '19 Mar (Unit C), 20 Mar (Unit B), 27 Mar 2027 (Unit A & Arch 3 PM)',
+        fee: 'BDT 1,500 (+BDT 500 for Architecture)',
+        admitNote: 'Opens after 15 Jan 2027 deadline',
+        resultDate: 'After March 2027 GST exams',
+        eligibility: '2026–27 revised GST applications OPEN 15 Dec 2026 (12:00 PM) to 15 Jan 2027 (11:59 PM) on gstadmission.ac.bd. SSC 2022–24 & HSC 2025–26; Sci GPA 3.00 each/6.50 total, Hum/Bus 2.75 each/6.00 total.',
         constituents: [
           'Islamic University (IU)', 'Khulna University (KU)',
           'Comilla University (CoU)', 'Jatiya Kabi Kazi Nazrul Islam University (JKKNIU)',
@@ -1063,23 +1067,25 @@
           'Chandpur Science & Tech Univ (CSTU)', 'Pirojpur Science & Tech Univ (PRSTU)'
         ]
       },
-      hstu: { units: 'A (Agri/Science), B (Engineering/CSE), C (Business), D (Humanities)', examDate: '24–28 January 2027 (Confirmed separate intake)', fee: 'As per HSTU 2026–27 circular (Pending)', eligibility: 'HSTU conducts its 2026–27 admission independently (non-GST). Exams confirmed 24–28 Jan 2027; detailed application dates pending on hstu.ac.bd/admission.' },
-      mbstu: { units: 'Engineering, Life Science, Science & Business Studies (via GST)', examDate: '19–27 March 2027 (GST Cluster)', fee: 'As per GST 2026–27 circular', eligibility: 'Included in GST Cluster 2026–27. Official online application window opens via gstadmission.ac.bd once detailed GST circular is published.' },
-      just: { units: 'Engineering, Biological Science, Applied Science & Business (via GST)', examDate: '19–27 March 2027 (GST Cluster)', fee: 'As per GST 2026–27 circular', eligibility: 'Core member of GST Cluster 2026–27. Official online application dates will open via gstadmission.ac.bd.' },
-      butex: { units: 'B.Sc. in Textile Engineering (10 Departments)', examDate: '29 January 2027 (10:00 AM – 12:00 PM)', fee: 'Preliminary BDT 300, Written BDT 1,000', eligibility: 'Applications run 1 Dec 2026 – 10 Jan 2027 (GCE eq. till 22 Dec). Top 14,000 shortlist on 15 Jan 2027; Admit cards 17–28 Jan.' },
-      sust: { units: 'A (Science & Engineering), B (Humanities & Social Science), B1 (Arch)', examDate: '17–18 January 2027 (Rescheduled exam dates)', fee: 'As per SUST 2026–27 circular (Pending)', eligibility: 'Admission test rescheduled to 17–18 Jan 2027. Detailed online application start and closing dates are yet to be published on admission.sust.edu.bd.' },
-      ru: { units: 'A (Humanities), B (Business), C (Science)', examDate: '12 Feb (Unit B), 13 Feb 2027 (Unit C); Unit A per RU notice', fee: 'Primary BDT 55, Final BDT 1,320', eligibility: 'Preliminary online application runs 15 Nov (12:00 PM) to 30 Nov 2026 (11:59 PM) on admission.ru.ac.bd. Second-timers eligible.' },
-      mist: { units: 'Unit C (Science), Unit A (Engineering & URP), Unit B (Architecture)', examDate: '5 Feb 2027 (Unit C) & 6 Feb 2027 (Units A & B)', fee: 'BDT 1,000 (A) / 1,200 (B)', eligibility: 'Applications run 5 Jan (10:00 AM) to 21 Jan 2027 (11:59 PM). Min GPA 4.00 in SSC & required HSC Math/Physics/Chemistry/English grades.' },
-      afmc: { units: 'AFMC (Dhaka Cantonment), 5 Army Medical Colleges & Navy Medical College', examDate: '15 January 2027 (Friday, 10:00 AM – 11:15 AM)', fee: 'BDT 1,000 (Teletalk prepaid within 24 hrs)', eligibility: '2026–27 online application opens 29 Nov 2026 (12:00 PM) to 4 Jan 2027 (11:59 PM) via afmc.teletalk.com.bd. HSC 2025/2026 & SSC 2023+ Science; Total GPA 8.50 with min 3.50 in Biology (8.00 quota). Admit cards: 12–15 Jan 2027.' },
-      jnu: { units: 'Unit A (Sci), B (Arts), C (Bus), D (SocSci), E (Fine Arts)', examDate: '1 Jan (A), 8 Jan (E), 15 Jan (B), 22 Jan (C), 23 Jan 2027 (D)', fee: 'Primary BDT 100, Final BDT 700', eligibility: 'Online application runs 25 Nov to 10 Dec 2026 (11:59 PM) independently on admission.jnu.ac.bd.' },
-      kuet: { units: 'Civil, Mechanical, EEE, CSE, Architecture & URP', examDate: '8 January 2027', fee: 'BDT 1,200 (A) / 1,300 (B)', eligibility: 'Applications run 10 Nov (10:00 AM) to 10 Dec 2026 (9:00 PM) via admission.kuet.ac.bd. Result on 21 Jan 2027.' },
-      cu: { units: 'A (Sci), C (Bus), B/B1/B2 (Arts), D/D1 (Social Science)', examDate: '29 Jan (C), 30 Jan (A), 3–4 Feb (B1/B2), 5 Feb (B), 6 Feb (D), 8 Feb 2027 (D1)', fee: 'BDT 1,000', eligibility: 'Revised schedule starts 10 Dec 2026 & closes 10 Jan 2027 (Fee deadline: 12 Jan 2027) on admission.cu.ac.bd. Second-timers allowed.' },
-      ruet: { units: 'Group A (Engineering) & Group B (Engineering + Architecture)', examDate: '28 January 2027 (Common question paper incl. BUET center)', fee: 'BDT 1,200', eligibility: 'Online application opens 12 Dec 2026 and closes 7 Jan 2027 via admission.ruet.ac.bd.' },
+      hstu: { units: 'A (Agri/Science), B (Engineering/CSE), C (Business), D (Humanities)', examDate: '2–5 February 2027 (Confirmed)', fee: 'BDT 1,000 per unit (Arch +BDT 200 via bKash)', admitNote: 'Opens ahead of 2–5 Feb 2027 exams', resultDate: 'After Feb 2027 admission tests', eligibility: 'HSTU conducts its own separate 2026–27 admission: online applications run 23 Dec 2026 to 15 Jan 2027 on admission.hstu.ac.bd / hstu.ac.bd.' },
+      mbstu: { units: 'Engineering, Life Science, Science & Business Studies (via GST)', examDate: '19–27 March 2027 (GST Cluster)', fee: 'BDT 1,500 (GST Cluster)', admitNote: 'After 15 Jan 2027 via gstadmission.ac.bd', resultDate: 'With GST Cluster results (Mar/Apr 2027)', eligibility: 'Included in GST Cluster 2026–27: online applications LIVE 15 Dec 2026 – 15 Jan 2027 via gstadmission.ac.bd.' },
+      just: { units: 'Engineering, Biological Science, Applied Science & Business (via GST)', examDate: '19–27 March 2027 (GST Cluster)', fee: 'BDT 1,500 (GST Cluster)', admitNote: 'After 15 Jan 2027 via gstadmission.ac.bd', resultDate: 'With GST Cluster results (Mar/Apr 2027)', eligibility: 'Included in GST Cluster 2026–27: online applications LIVE 15 Dec 2026 – 15 Jan 2027 via gstadmission.ac.bd.' },
+      butex: { units: 'B.Sc. in Textile Engineering (10 Departments)', examDate: '29 January 2027 (10:00 AM – 12:00 PM)', fee: 'Preliminary BDT 300, Written BDT 1,000', admitNote: 'Shortlist 15 Jan; Admit Cards 17–28 Jan 2027', resultDate: 'After 29 Jan 2027 written test', eligibility: 'Applications run 1 Dec 2026 – 10 Jan 2027 (GCE eq. till 22 Dec). Top 14,000 shortlist on 15 Jan 2027; Admit cards 17–28 Jan.' },
+      sust: { units: 'Unit A (Science & Arch) & Unit B (Humanities, Social Science & Business)', examDate: '17 Jan (Unit A) & 18 Jan 2027 (Unit B)', fee: 'BDT 1,250 (Arch BDT 1,400; Dhaka center +BDT 300)', admitNote: 'Opens 72 hours before each unit exam (Colour A4)', resultDate: 'After Jan 2027 admission tests', eligibility: '2026–27 applications open 17 Dec 2026 to 2 Jan 2027 via admission.sust.edu.bd. Exams on 17–18 Jan 2027 (2:30–4:00 PM).' },
+      ru: { units: 'A (Humanities), B (Business), C (Science)', examDate: '12 Feb (Unit B), 13 Feb (Unit C), 20 Feb 2027 (Unit A)', fee: 'Primary BDT 55, Final BDT 1,320', admitNote: 'Photo/Selfie fix till 20 Dec 2026 (6 PM); Admit card before Feb exam', resultDate: 'After Feb 2027 unit exams', eligibility: 'Prelim closed 30 Nov 2026. Photo/Selfie rejected correction open till 20 Dec 2026 (6:00 PM) on admission.ru.ac.bd — no admit card without accepted photo.' },
+      mist: { units: 'Unit C (Science), Unit A (Engineering & URP), Unit B (Architecture)', examDate: '5 Feb 2027 (Unit C) & 6 Feb 2027 (Units A & B)', fee: 'BDT 1,000 (A) / 1,200 (B)', admitNote: 'Issued after eligible candidate shortlist', resultDate: 'After Feb 2027 exams on mist.ac.bd', eligibility: 'Applications run 5 Jan (10:00 AM) to 21 Jan 2027 (11:59 PM). Min GPA 4.00 in SSC & required HSC Math/Physics/Chemistry/English grades.' },
+      afmc: { units: 'AFMC (Dhaka Cantonment), 5 Army Medical Colleges & Navy Medical College', examDate: '15 January 2027 (Friday, 10:00 AM – 11:15 AM)', fee: 'BDT 1,000 (Teletalk prepaid within 24 hrs)', admitNote: 'Download window: 12–15 January 2027', resultDate: 'After 15 Jan 2027 test on afmc.edu.bd', eligibility: '2026–27 online application open 29 Nov 2026 to 4 Jan 2027 via afmc.teletalk.com.bd. HSC 2025/2026 & SSC 2023+ Science; Total GPA 8.50 (Bio 3.50).' },
+      jnu: { units: 'Unit A (Sci), B (Arts), C (Bus), D (SocSci), E (Fine Arts)', examDate: '1 Jan (A), 8 Jan (E), 15 Jan (B), 22 Jan (C), 23 Jan 2027 (D)', fee: 'Primary BDT 100, Final BDT 700', admitNote: 'Download Window: 18–25 Dec 2026 (jnuadmission.com)', resultDate: 'Published progressively after Jan 2027 tests', eligibility: 'Applications closed 10 Dec 2026. Admit card download scheduled 18–25 Dec 2026 via jnuadmission.com.' },
+      kuet: { units: 'Civil, Mechanical, EEE, CSE, Architecture & URP', examDate: '8 January 2027', fee: 'BDT 1,200 (A) / 1,300 (B)', admitNote: 'Shortlist & Admit Card Download from 20 Dec 2026', resultDate: 'Expected 21 January 2027', eligibility: 'Applications closed 10 Dec 2026. Eligible candidate shortlist & admit card download open 20 Dec 2026 on admission.kuet.ac.bd (Result: 21 Jan).' },
+      cu: { units: 'A (Sci), C (Bus), B/B1/B2 (Arts), D/D1 (Social Science)', examDate: '29 Jan (C), 30 Jan (A), 3–4 Feb (B1/B2), 5 Feb (B), 6 Feb (D), 8 Feb 2027 (D1)', fee: 'BDT 1,000', admitNote: 'Available ~2 weeks before each unit exam', resultDate: 'After Jan/Feb 2027 unit tests', eligibility: 'Revised schedule open 10 Dec 2026 – 10 Jan 2027 (Fee deadline: 12 Jan 2027) on admission.cu.ac.bd. Second-timers allowed.' },
+      ruet: { units: 'Group A (Engineering) & Group B (Engineering + Architecture)', examDate: '28 January 2027 (Common question paper incl. BUET center)', fee: 'BDT 1,200', admitNote: 'Issued after application verification in Jan 2027', resultDate: 'After 28 Jan 2027 exam on admission.ruet.ac.bd', eligibility: 'Online application runs 12 Dec 2026 to 7 Jan 2027 via admission.ruet.ac.bd.' },
       agri: {
         units: 'Integrated Agriculture, DVM, Fisheries, Ag. Engineering & Economics',
-        examDate: '2 January 2027 (11:00 AM – 12:00 PM, Tentative)',
+        examDate: '2 January 2027 (11:00 AM – 12:00 PM)',
         fee: 'BDT 1,200',
-        eligibility: '2026–27 ACAS online applications run 25 Nov to 15 Dec 2026 via acas.edu.bd (coordinated by SAU). Min GPA 4.00 each (excl. 4th subject) & Total 8.50.',
+        admitNote: 'Download starts 27 December 2026 (acas.edu.bd)',
+        resultDate: 'Published after 2 Jan 2027 exam on acas.edu.bd',
+        eligibility: '2026–27 ACAS online applications close TODAY (15 Dec 2026). Admit cards open 27 Dec 2026; 100-mark MCQ exam on 2 Jan 2027.',
         constituents: [
           'Bangladesh Agricultural University (BAU), Mymensingh',
           'Gazipur Agricultural University (GAU / formerly BSMRAU), Gazipur',
@@ -1092,18 +1098,18 @@
           'Patuakhali Science & Technology University (PSTU - Agriculture Unit)'
         ]
       },
-      pstu: { units: 'Agriculture (ACAS 25 Nov–15 Dec) & CSE/BBA/Law (GST Lead)', examDate: '2 Jan 2027 (Agri Unit via ACAS) / 19–27 Mar 2027 (GST)', fee: 'BDT 1,200 (ACAS Agri) / GST Policy', eligibility: 'PSTU Agriculture admits via Agricultural Cluster (ACAS: 25 Nov–15 Dec 2026); non-agri units follow GST 2026–27 led by PSTU.' },
-      cuet: { units: 'Group A (Engineering) & Group B (Engineering + Architecture)', examDate: '23 January 2027 (Tentative)', fee: 'BDT 1,200 (Expected)', eligibility: 'Admission test tentatively slated for 23 Jan 2027; detailed 2026–27 online application start and closing dates not yet published on cuet.ac.bd.' },
-      nstu: { units: 'Engineering, Science, Pharmacy, Business & Social Science (via GST)', examDate: '19–27 March 2027 (GST Cluster)', fee: 'As per GST 2026–27 circular', eligibility: 'Included in GST Cluster 2026–27. Official online application dates open once the detailed GST circular drops on gstadmission.ac.bd.' },
-      pust: { units: 'Engineering & Technology, Science, Humanities & Business (via GST)', examDate: '19–27 March 2027 (GST Cluster)', fee: 'As per GST 2026–27 circular', eligibility: 'Included in GST Cluster 2026–27. Official online application dates will publish via gstadmission.ac.bd.' },
-      nu: { units: 'B.A, B.S.S, B.B.A & B.Sc (Honours)', examDate: 'GPA Merit List (2026–27 circular not yet published)', fee: 'BDT 250 / Circular pending', eligibility: '2026–27 Honours circular yet to release on nu.ac.bd/admissions (previous 2025–26 intake ran 23 Nov – 31 Dec 2025).' },
-      ju: { units: 'Units A, B, C, C1, D, E & IBA-JU', examDate: '10–21 January 2027 (Campus-based)', fee: 'BDT 800 (A–D), BDT 700 (E), BDT 600 (C1, IBA-JU)', eligibility: '2026–27 applications run 22 Nov (10:00 AM) to 15 Dec 2026 (11:59 PM) on admission.juniv.edu. Admit card download starts 25 Dec 2026.' },
-      duet: { units: 'Diploma-in-Engineering to B.Sc. Engineering', examDate: 'Circular pending for 2026–27 (Usually mid-year)', fee: 'As per DUET circular (Pending)', eligibility: 'Official 2026–27 admission dates for Diploma-in-Engineering graduates not yet published on admission.duetbd.org.' },
-      bsmrstu: { units: 'Faculties A–H (Gopalganj Science & Tech Univ — via GST)', examDate: '19–27 March 2027 (GST Cluster)', fee: 'As per GST 2026–27 circular', eligibility: 'Included in GST Cluster 2026–27. Exact application start and closing dates pending official announcement on gstadmission.ac.bd.' },
-      diu: { units: 'FSIT (CSE/SWE), FE (EEE/Civil), FBE (BBA), FHSS & FHLS', examDate: '25–26 December 2026 (Spring 2027 Bi & Tri)', fee: 'BDT 1,000', eligibility: 'Spring 2027 admission closes 21 Dec 2026 via admission.daffodilvarsity.edu.bd. Merit scholarships (10%–50%) and special waivers available.' },
-      bracu: { units: 'Engineering, Computer Science, Architecture, BBA, Economics & Pharmacy', examDate: '27 Nov 2026 (Domestic Held) / 12 Dec 2026 (International)', fee: 'BDT 1,500', eligibility: 'Spring 2027 domestic intake closed 23 Nov 2026 (test held 27 Nov); international applicant deadline 6 Dec 2026 on admissions.bracu.ac.bd.' },
-      nsu: { units: 'School of Engineering, Business, Health/Life Sciences & Humanities', examDate: '28 Nov 2026 (Spring 2027 Held)', fee: 'BDT 1,500', eligibility: 'Spring 2027 primary slot concluded on 22 Nov 2026 (test held 28 Nov). Monitor admissions.northsouth.edu for next slot / Summer intake.' },
-      aiub: { units: 'FST (CSE), FE (EEE/COE/IPE), FBA (BBA) & FASS', examDate: 'Late Nov 2026 (Slot 1 Concluded)', fee: 'BDT 1,500', eligibility: 'Spring 2026–27 Slot 1 ran 18 Oct – 23 Nov 2026 via admission.aiub.edu. Check portal for upcoming Slot 2 circular.' }
+      pstu: { units: 'Agriculture (ACAS till 15 Dec) & Non-Agri Units (GST 15 Dec–15 Jan)', examDate: '2 Jan 2027 (Agri Unit via ACAS) / 19–27 Mar 2027 (GST Lead)', fee: 'BDT 1,200 (Agri) / BDT 1,500 (GST)', admitNote: 'Agri Admit Card: 27 Dec 2026 | GST: After 15 Jan 2027', resultDate: 'Jan 2027 (Agri) & Mar/Apr 2027 (GST)', eligibility: 'PSTU Agriculture closes 15 Dec 2026 via acas.edu.bd (admit 27 Dec); PSTU CSE/BBA/Law via GST OPEN 15 Dec 2026 – 15 Jan 2027.' },
+      cuet: { units: 'Group A (Engineering) & Group B (Engineering + Architecture)', examDate: '23 January 2027 (Tentative)', fee: 'BDT 1,200 (Expected)', admitNote: 'Ahead of Jan 2027 exam on admissioncuet.ac.bd', resultDate: 'After Jan/Feb 2027 exam', eligibility: 'Probable exam date 23 Jan 2027; detailed 2026–27 application dates rolling out mid-to-late Dec on admissioncuet.ac.bd & cuet.ac.bd.' },
+      nstu: { units: 'Engineering, Science, Pharmacy, Business & Social Science (via GST)', examDate: '19–27 March 2027 (GST Cluster)', fee: 'BDT 1,500 (GST Cluster)', admitNote: 'After 15 Jan 2027 via gstadmission.ac.bd', resultDate: 'With GST Cluster results (Mar/Apr 2027)', eligibility: 'Included in GST Cluster 2026–27: online applications LIVE 15 Dec 2026 – 15 Jan 2027 on gstadmission.ac.bd.' },
+      pust: { units: 'Engineering & Technology, Science, Humanities & Business (via GST)', examDate: '19–27 March 2027 (GST Cluster)', fee: 'BDT 1,500 (GST Cluster)', admitNote: 'After 15 Jan 2027 via gstadmission.ac.bd', resultDate: 'With GST Cluster results (Mar/Apr 2027)', eligibility: 'Included in GST Cluster 2026–27: online applications LIVE 15 Dec 2026 – 15 Jan 2027 on gstadmission.ac.bd.' },
+      nu: { units: 'B.A, B.S.S, B.B.A & B.Sc (Honours)', examDate: 'GPA Merit List (2026–27 circular pending)', fee: 'As per 2026–27 circular', admitNote: 'Merit-based admission (No test admit card for Hons)', resultDate: 'Merit Lists published on nu.ac.bd/admissions', eligibility: '2026–27 Honours circular yet to release on nu.ac.bd/admissions as of 15 Dec 2026.' },
+      ju: { units: 'Units A, B, C, C1, D, E & IBA-JU', examDate: '10–21 January 2027 (Campus-based)', fee: 'BDT 800 (A–D), BDT 700 (E), BDT 600 (C1, IBA-JU)', admitNote: 'Download starts 25 December 2026 (admission.juniv.edu)', resultDate: 'Unit-wise after Jan 2027 exams', eligibility: '2026–27 applications close TODAY (15 Dec 2026, 11:59 PM) on admission.juniv.edu. Admit card download opens 25 Dec 2026.' },
+      duet: { units: 'Diploma-in-Engineering to B.Sc. Engineering & Architecture', examDate: 'Circular pending (Usually Mar–Jun)', fee: 'As per DUET circular (Pending)', admitNote: 'Announced post-application on admission.duetbd.org', resultDate: 'After DUET test on admission.duetbd.org', eligibility: 'Official 2026–27 admission dates for Diploma-in-Engineering graduates not yet published as of Dec 2026.' },
+      bsmrstu: { units: 'Faculties A–H (Gopalganj Science & Tech Univ — via GST)', examDate: '19–27 March 2027 (GST Cluster)', fee: 'BDT 1,500 (GST Cluster)', admitNote: 'After 15 Jan 2027 via gstadmission.ac.bd', resultDate: 'With GST Cluster results (Mar/Apr 2027)', eligibility: 'Included in GST Cluster 2026–27: online applications LIVE 15 Dec 2026 – 15 Jan 2027 on gstadmission.ac.bd.' },
+      diu: { units: 'FSIT (CSE/SWE), FE (EEE/Civil), FBE (BBA), FHSS & FHLS', examDate: '25–26 December 2026 (Spring 2027 Bi & Tri)', fee: 'BDT 1,000', admitNote: 'Download via admission.daffodilvarsity.edu.bd', resultDate: 'Published shortly after 25–26 Dec 2026 test', eligibility: 'Spring 2027 admission closes 21 Dec 2026 via admission.daffodilvarsity.edu.bd. Merit scholarships (10%–50%) and special waivers available.' },
+      bracu: { units: 'Engineering, Computer Science, Architecture, BBA, Economics & Pharmacy', examDate: '27 Nov 2026 (Held) / Postgrad till 4 Jan 2027', fee: 'BDT 1,500', admitNote: 'Issued per intake on admissions.bracu.ac.bd', resultDate: 'Spring 2027 UG Admission Result Published (Dec 2026)', eligibility: 'Spring 2027 UG test held 27 Nov 2026 and results published in early Dec 2026 on admissions.bracu.ac.bd.' },
+      nsu: { units: 'School of Engineering, Business, Health/Life Sciences & Humanities', examDate: '28 Nov 2026 (UG Held) / 18 Dec 2026 (Grad)', fee: 'BDT 1,500', admitNote: 'Applicant portal: admissions.northsouth.edu', resultDate: 'Spring 2027 UG Result Published (Check portal)', eligibility: 'Spring 2027 UG test held 28 Nov 2026 with results rolling out on admissions.northsouth.edu; Graduate deadline 15 Dec 2026.' },
+      aiub: { units: 'FST (CSE), FE (EEE/COE/IPE), FBA (BBA) & FASS (except B.Pharm & LL.B.)', examDate: '5 January 2027 (Spring Slot 2 Written: 12 PM UG / 6:30 PM PG)', fee: 'BDT 1,500', admitNote: 'Available on admission.aiub.edu after payment', resultDate: 'Slot 2 Written: 10 Jan, Final: 14 Jan 2027 (Slot 1 Out)', eligibility: 'Spring 2026–27 Slot 2 OPEN 14 Dec 2026 to 3 Jan 2027 (2:00 PM), payment till 4 Jan. Exam 5 Jan, Viva 11 Jan, Final Result 14 Jan 2027.' }
     };
 
     const DEFAULT_CONFIG = {
@@ -1126,12 +1132,19 @@
         units: 'বিজ্ঞান (ক), কলা ও আইন (খ), ব্যবসায় (গ), চারুকলা (চ), IBA',
         startDate: '2026-11-11',
         lastDate: '2026-11-28',
-        examDate: '৫ ডিসে (IBA), ১২ ডিসে (বিজ্ঞান), ১৯ ডিসে (কলা), ২২ ডিসে (চারুকলা), ২৬ ডিসে ২০২৬ (ব্যবসায়)',
+        examDate: '৫ ডিসে (IBA সম্পন্ন), ১২ ডিসে (বিজ্ঞান), ১৯ ডিসে (কলা), ২২ ডিসে (চারুকলা), ২৬ ডিসে ২০২৬ (ব্যবসায়)',
         fee: '১,২০০ টাকা (বিজ্ঞান/কলা/ব্যবসায়), ১,৪০০ টাকা (চারুকলা), ১,৫০০ টাকা (IBA)',
+        admitStartDate: '2026-12-01',
+        admitEndDate: '2026-12-26',
+        admitNote: 'ইউনিট অনুযায়ী ডাউনলোড চলমান (১–২৬ ডিসে)',
+        admitUrl: 'https://admission.eis.du.ac.bd/',
+        resultStatus: 'published',
+        resultDate: 'IBA BBA লিখিত ফলাফল ১৩ ডিসে প্রকাশিত (১৬৭ জন উত্তীর্ণ; ভাইভা ১৭ ডিসে)',
+        resultUrl: 'https://admission.eis.du.ac.bd/',
         applyUrl: 'https://admission.eis.du.ac.bd/',
         officialUrl: 'https://admission.eis.du.ac.bd/',
         pdfUrl: 'https://admission.eis.du.ac.bd/',
-        eligibility: 'বর্ধিত আবেদনের সময়সীমা ২৮ নভেম্বর ২০২৬ (রাত ১১:৫৯) শেষ হয়েছে। বিজ্ঞান: ন্যূনতম ৩.৫০ সহ মোট GPA ৮.০০; কলা ও ব্যবসায়: মোট GPA ৭.৫০। শুধুমাত্র প্রথমবার সুযোগ।'
+        eligibility: 'আবেদন ২৮ নভে ২০২৬ শেষ। কলা, চারুকলা ও ব্যবসায় ইউনিটের প্রবেশপত্র ডাউনলোড চলমান। IBA লিখিত ফলাফল ১৩ ডিসে ২০২৬ প্রকাশিত হয়েছে।'
       },
       {
         id: 'ru',
@@ -1142,12 +1155,19 @@
         units: 'A (মানবিক), B (বাণিজ্য), C (বিজ্ঞান)',
         startDate: '2026-11-15',
         lastDate: '2026-11-30',
-        examDate: '১২ ফেব্রুয়ারি (B), ১৩ ফেব্রুয়ারি ২০২৭ (C) এবং ইউনিট A রাবি সূচি অনুযায়ী',
+        examDate: '১২ ফেব্রু (B), ১৩ ফেব্রু (C), ২০ ফেব্রু ২০২৭ (A)',
         fee: 'প্রাথমিক ৫৫ টাকা, চূড়ান্ত ১,৩২০ টাকা',
+        admitStartDate: '',
+        admitEndDate: '',
+        admitNote: 'ছবি/সেলফি সংশোধন ২০ ডিসে (সন্ধ্যা ৬টা); প্রবেশপত্র পরীক্ষার ১–২ সপ্তাহ আগে',
+        admitUrl: 'https://admission.ru.ac.bd/',
+        resultStatus: 'pending',
+        resultDate: 'ফেব্রুয়ারি ২০২৭ পরীক্ষার পর প্রকাশিত হবে',
+        resultUrl: 'https://admission.ru.ac.bd/',
         applyUrl: 'https://admission.ru.ac.bd/',
         officialUrl: 'https://www.ru.ac.bd/',
         pdfUrl: 'https://admission.ru.ac.bd/',
-        eligibility: '২০২৬–২৭ প্রাথমিক আবেদন ১৫–৩০ নভেম্বর ২০২৬ (রাত ১১:৫৯ পর্যন্ত)। বিজ্ঞান: মোট ৮.০০, বাণিজ্য: ৭.৫০, মানবিক: ৭.০০। ২য় বার পরীক্ষার সুযোগ রয়েছে।'
+        eligibility: 'প্রাথমিক আবেদন ৩০ নভে ২০২৬ শেষ। Rejected ছবি/সেলফি জরিমানা ছাড়া ২০ ডিসে (সন্ধ্যা ৬টা) পর্যন্ত সংশোধনযোগ্য; ছবি গৃহীত না হলে প্রবেশপত্র মিলবে না।'
       },
       {
         id: 'mbbs',
@@ -1158,12 +1178,19 @@
         units: 'সমন্বিত জাতীয় MBBS ও BDS ভর্তি পরীক্ষা (সরকারি ও বেসরকারি মেডিকেল ও ডেন্টাল)',
         startDate: '2026-11-25',
         lastDate: '2026-12-03',
-        examDate: '১৮ ডিসেম্বর ২০২৬ (সমন্বিত MBBS ও BDS পরীক্ষা)',
-        fee: '১,০০০ টাকা (ফি জমা ৪ ডিসে পর্যন্ত)',
+        examDate: '১৮ ডিসেম্বর ২০২৬ (সকাল ১০:০০–১১:১৫)',
+        fee: '১,০০০ টাকা (আবেদন সমাপ্ত)',
+        admitStartDate: '2026-12-14',
+        admitEndDate: '2026-12-17',
+        admitNote: '১৪–১৭ ডিসে ২০২৬ (A4 কাগজে রঙিন প্রিন্ট বাধ্যতামূলক)',
+        admitUrl: 'https://dgme.teletalk.com.bd/',
+        resultStatus: 'pending',
+        resultDate: '১৮ ডিসে ২০২৬ পরীক্ষার পর dgme.gov.bd-তে প্রকাশিত হবে',
+        resultUrl: 'https://dgme.gov.bd/',
         applyUrl: 'https://dgme.teletalk.com.bd/',
         officialUrl: 'https://dgme.gov.bd/',
         pdfUrl: 'https://dgme.gov.bd/',
-        eligibility: '২০২৬–২৭ শিক্ষাবর্ষে সরকারি ও বেসরকারি মেডিকেল (MBBS) এবং ডেন্টাল (BDS) কলেজসমূহের ভর্তি পরীক্ষা একত্রে সমন্বিত প্রশ্নপত্রে অনুষ্ঠিত হবে। আবেদন ২৫ নভে সন্ধ্যা ৬:৩০ থেকে ৩ ডিসে রাত ১১:৫৯ (ফি জমা ৪ ডিসে)। SSC ও HSC মোট GPA ৯.০০ (ন্যূনতম ৩.৫০ ও জীববিজ্ঞানে ৪.০০)।'
+        eligibility: '২০২৬–২৭ শিক্ষাবর্ষে MBBS ও BDS সমন্বিত পরীক্ষা ১৮ ডিসে ২০২৬ অনুষ্ঠিত হবে। প্রবেশপত্র ডাউনলোড এখন চলমান (১৪–১৭ ডিসে); অবশ্যই রঙিন প্রিন্ট নিতে হবে।'
       },
       {
         id: 'jnu',
@@ -1176,10 +1203,17 @@
         lastDate: '2026-12-10',
         examDate: '১ জানু (A), ৮ জানু (E), ১৫ জানু (B), ২২ জানু (C), ২৩ জানু ২০২৭ (D)',
         fee: 'প্রাথমিক ১০০ টাকা, চূড়ান্ত ৭০০ টাকা',
+        admitStartDate: '2026-12-18',
+        admitEndDate: '2026-12-25',
+        admitNote: 'ডাউনলোড ১৮–২৫ ডিসে ২০২৬ (jnuadmission.com)',
+        admitUrl: 'https://jnuadmission.com/',
+        resultStatus: 'pending',
+        resultDate: 'জানুয়ারি ২০২৭ পরীক্ষা শেষে ইউনিটভিত্তিক প্রকাশ',
+        resultUrl: 'https://jnuadmission.com/',
         applyUrl: 'https://admission.jnu.ac.bd/',
         officialUrl: 'https://jnu.ac.bd/',
         pdfUrl: 'https://admission.jnu.ac.bd/',
-        eligibility: '২০২৬–২৭ সেশনে স্বতন্ত্রভাবে আবেদন ২৫ নভে – ১০ ডিসে ২০২৬ (রাত ১১:৫৯)। বিজ্ঞান: ৮.০০, ব্যবসায়: ৭.৫০, কলা ও সামাজিক বিজ্ঞান: ৭.০০।'
+        eligibility: 'আবেদন ১০ ডিসে ২০২৬ শেষ হয়েছে। প্রবেশপত্র ডাউনলোড চলবে ১৮–২৫ ডিসে ২০২৬ jnuadmission.com পোর্টালে।'
       },
       {
         id: 'kuet',
@@ -1192,10 +1226,17 @@
         lastDate: '2026-12-10',
         examDate: '৮ জানুয়ারি ২০২৭',
         fee: '১,২০০ টাকা (ক) / ১,৩০০ টাকা (খ)',
+        admitStartDate: '2026-12-20',
+        admitEndDate: '2027-01-08',
+        admitNote: 'যোগ্য তালিকা ও প্রবেশপত্র প্রকাশ: ২০ ডিসে ২০২৬ থেকে',
+        admitUrl: 'https://admission.kuet.ac.bd/',
+        resultStatus: 'pending',
+        resultDate: '২১ জানুয়ারি ২০২৭ (সম্ভাব্য ফলাফল প্রকাশ)',
+        resultUrl: 'https://admission.kuet.ac.bd/',
         applyUrl: 'https://admission.kuet.ac.bd/',
         officialUrl: 'https://www.kuet.ac.bd/',
         pdfUrl: 'https://admission.kuet.ac.bd/',
-        eligibility: 'আবেদন চলবে ১০ নভে (সকাল ১০টা) থেকে ১০ ডিসে ২০২৬ (রাত ৯টা)। ফলাফল প্রকাশ ২১ জানুয়ারি ২০২৭।'
+        eligibility: 'আবেদন ১০ ডিসে ২০২৬ সমাপ্ত। যোগ্য প্রার্থীদের তালিকা ও প্রবেশপত্র ডাউনলোড শুরু হবে ২০ ডিসে ২০২৬; ফলাফল ২১ জানু ২০২৭।'
       },
       {
         id: 'ju',
@@ -1208,10 +1249,17 @@
         lastDate: '2026-12-15',
         examDate: '১০–২১ জানুয়ারি ২০২৭ (ক্যাম্পাস কেন্দ্র)',
         fee: '৮০০ টাকা (A–D), ৭০০ টাকা (E), ৬০০ টাকা (C1, IBA-JU)',
+        admitStartDate: '2026-12-25',
+        admitEndDate: '2027-01-21',
+        admitNote: 'প্রবেশপত্র ডাউনলোড শুরু: ২৫ ডিসে ২০২৬',
+        admitUrl: 'https://admission.juniv.edu/',
+        resultStatus: 'pending',
+        resultDate: 'জানুয়ারি ২০২৭ পরীক্ষার পর ইউনিটভিত্তিক প্রকাশ',
+        resultUrl: 'https://admission.juniv.edu/',
         applyUrl: 'https://admission.juniv.edu/',
         officialUrl: 'https://juniv.edu/',
         pdfUrl: 'https://admission.juniv.edu/',
-        eligibility: 'আবেদন চলবে ২২ নভে – ১৫ ডিসে ২০২৬ (রাত ১১:৫৯)। প্রবেশপত্র ডাউনলোড ২৫ ডিসে ২০২৬ থেকে। ২য় বার আবেদনের সুযোগ রয়েছে।'
+        eligibility: 'আবেদন চলবে ১৫ ডিসে ২০২৬ (রাত ১১:৫৯) পর্যন্ত। প্রবেশপত্র ডাউনলোড শুরু ২৫ ডিসে ২০২৬ থেকে admission.juniv.edu পোর্টালে।'
       },
       {
         id: 'agri',
@@ -1222,12 +1270,19 @@
         units: 'সমন্বিত কৃষি, DVM, মৎস্য, কৃষি প্রকৌশল ও কৃষি অর্থনীতি',
         startDate: '2026-11-25',
         lastDate: '2026-12-15',
-        examDate: '২ জানুয়ারি ২০২৭ (সকাল ১১টা–১২টা, সম্ভাব্য)',
+        examDate: '২ জানুয়ারি ২০২৭ (সকাল ১১টা–১২টা)',
         fee: '১,২০০ টাকা',
+        admitStartDate: '2026-12-27',
+        admitEndDate: '2027-01-02',
+        admitNote: 'প্রবেশপত্র ডাউনলোড শুরু: ২৭ ডিসে ২০২৬ থেকে',
+        admitUrl: 'https://acas.edu.bd/',
+        resultStatus: 'pending',
+        resultDate: '২ জানুয়ারি ২০২৭ পরীক্ষার পর acas.edu.bd-তে প্রকাশ',
+        resultUrl: 'https://acas.edu.bd/',
         applyUrl: 'https://acas.edu.bd/',
         officialUrl: 'https://acas.edu.bd/',
         pdfUrl: 'https://acas.edu.bd/',
-        eligibility: '২০২৬–২৭ সেশনে শেরেবাংলা কৃষি বিশ্ববিদ্যালয়ের সমন্বয়ে আবেদন ২৫ নভে – ১৫ ডিসে ২০২৬। SSC ও HSC (৪র্থ বিষয় বাদে) মোট GPA ৮.৫০ (পৃথকভাবে ৪.০০)।',
+        eligibility: '২০২৬–২৭ সেশনে শেরেবাংলা কৃষি বিশ্ববিদ্যালয়ের সমন্বয়ে আবেদন ১৫ ডিসে ২০২৬ শেষ। প্রবেশপত্র ডাউনলোড শুরু ২৭ ডিসে; পরীক্ষা ২ জানু ২০২৭।',
         constituents: [
           'বাংলাদেশ কৃষি বিশ্ববিদ্যালয় (BAU), ময়মনসিংহ',
           'গাজীপুর কৃষি বিশ্ববিদ্যালয় (GAU / BSMRAU), গাজীপুর',
@@ -1246,15 +1301,22 @@
         nameBn: 'পটুয়াখালী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়',
         nameEn: 'Patuakhali Science and Technology University',
         category: 'বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়',
-        units: 'কৃষি অনুষদ (ACAS ২৫ নভে–১৫ ডিসে) ও CSE/BBA/Law (GST সমন্বয়কারী)',
-        startDate: '2026-11-25',
-        lastDate: '2026-12-15',
+        units: 'কৃষি অনুষদ (ACAS ১৫ ডিসে শেষ) ও CSE/BBA/Law (GST ১৫ ডিসে–১৫ জানু)',
+        startDate: '2026-12-15',
+        lastDate: '2027-01-15',
         examDate: '২ জানু ২০২৭ (কৃষি গুচ্ছ) / ১৯–২৭ মার্চ ২০২৭ (GST)',
-        fee: '১,২০০ টাকা (কৃষি গুচ্ছ)',
-        applyUrl: 'https://acas.edu.bd/',
+        fee: '১,২০০ টাকা (কৃষি) / ১,৫০০ টাকা (GST)',
+        admitStartDate: '2026-12-27',
+        admitEndDate: '2027-03-27',
+        admitNote: 'কৃষি গুচ্ছ প্রবেশপত্র: ২৭ ডিসে; GST প্রবেশপত্র: ১৫ জানুর পর',
+        admitUrl: 'https://gstadmission.ac.bd/',
+        resultStatus: 'pending',
+        resultDate: 'জানু ২০২৭ (কৃষি) ও মার্চ/এপ্রিল ২০২৭ (GST)',
+        resultUrl: 'https://gstadmission.ac.bd/',
+        applyUrl: 'https://gstadmission.ac.bd/',
         officialUrl: 'https://www.pstu.ac.bd/',
         pdfUrl: 'https://www.pstu.ac.bd/',
-        eligibility: 'কৃষি অনুষদের আবেদন কৃষি গুচ্ছে (acas.edu.bd: ২৫ নভে – ১৫ ডিসে ২০২৬) চলমান। ২০২৬–২৭ GST গুচ্ছের নেতৃত্ব দিচ্ছে PSTU।'
+        eligibility: 'কৃষি অনুষদ (ACAS) ১৫ ডিসে শেষ (প্রবেশপত্র ২৭ ডিসে) এবং অন্যান্য অনুষদ PSTU নেতৃত্বাধীন GST গুচ্ছে ১৫ ডিসে ২০২৬ – ১৫ জানু ২০২৭ চলমান।'
       },
       {
         id: 'bup',
@@ -1267,6 +1329,13 @@
         lastDate: '2027-01-05',
         examDate: '১৬–২৩ জানুয়ারি ২০২৭ (অনুষদভিত্তিক)',
         fee: '১,২০০ টাকা (প্রতি অনুষদ)',
+        admitStartDate: '',
+        admitEndDate: '',
+        admitNote: 'অনুষদভিত্তিক পরীক্ষার ~১ সপ্তাহ আগে প্রকাশ',
+        admitUrl: 'https://admission.bup.edu.bd/',
+        resultStatus: 'pending',
+        resultDate: 'জানু ২০২৭ পরীক্ষা শেষে bup.edu.bd-তে প্রকাশ',
+        resultUrl: 'https://admission.bup.edu.bd/',
         applyUrl: 'https://admission.bup.edu.bd/',
         officialUrl: 'https://bup.edu.bd/',
         pdfUrl: 'https://admission.bup.edu.bd/',
@@ -1283,6 +1352,13 @@
         lastDate: '2027-01-07',
         examDate: '১ ফেব্রুয়ারি ২০২৭',
         fee: '১,৩০০ টাকা (ক) / ১,৫০০ টাকা (খ)',
+        admitStartDate: '',
+        admitEndDate: '',
+        admitNote: '১৬ জানু ২০২৭ শীর্ষ ১০,০০০ তালিকা প্রকাশের পর ডাউনলোড',
+        admitUrl: 'https://ugadmission.buet.ac.bd/',
+        resultStatus: 'pending',
+        resultDate: '১ ফেব্রু ২০২৭ পরীক্ষার পর ugadmission.buet.ac.bd-তে',
+        resultUrl: 'https://ugadmission.buet.ac.bd/',
         applyUrl: 'https://ugadmission.buet.ac.bd/',
         officialUrl: 'https://www.buet.ac.bd/',
         pdfUrl: 'https://ugadmission.buet.ac.bd/',
@@ -1299,6 +1375,13 @@
         lastDate: '2027-01-10',
         examDate: '২৯ জানুয়ারি ২০২৭ (সকাল ১০টা–১২টা)',
         fee: 'প্রাথমিক ৩০০ টাকা, চূড়ান্ত ১,০০০ টাকা',
+        admitStartDate: '2027-01-17',
+        admitEndDate: '2027-01-28',
+        admitNote: 'শর্টলিস্ট ১৫ জানু; প্রবেশপত্র ১৭–২৮ জানু ২০২৭',
+        admitUrl: 'https://www.butex.edu.bd/admission/',
+        resultStatus: 'pending',
+        resultDate: '২৯ জানু ২০২৭ পরীক্ষার পর butex.edu.bd-তে প্রকাশ',
+        resultUrl: 'https://www.butex.edu.bd/admission/',
         applyUrl: 'https://www.butex.edu.bd/admission/',
         officialUrl: 'https://www.butex.edu.bd/',
         pdfUrl: 'https://www.butex.edu.bd/admission/',
@@ -1315,6 +1398,13 @@
         lastDate: '2027-01-10',
         examDate: '২৯ জানু (C), ৩০ জানু (A), ৩–৪ ফেব্রু (B1/B2), ৫ ফেব্রু (B), ৬ ফেব্রু (D), ৮ ফেব্রু ২০২৭ (D1)',
         fee: '১,০০০ টাকা',
+        admitStartDate: '',
+        admitEndDate: '',
+        admitNote: 'প্রতিটি ইউনিট পরীক্ষার ~২ সপ্তাহ আগে থেকে ডাউনলোড',
+        admitUrl: 'https://admission.cu.ac.bd/',
+        resultStatus: 'pending',
+        resultDate: 'জানু/ফেব্রু ২০২৭ পরীক্ষার পর admission.cu.ac.bd-তে',
+        resultUrl: 'https://admission.cu.ac.bd/',
         applyUrl: 'https://admission.cu.ac.bd/',
         officialUrl: 'https://cu.ac.bd/',
         pdfUrl: 'https://admission.cu.ac.bd/',
@@ -1331,6 +1421,13 @@
         lastDate: '2027-01-07',
         examDate: '২৮ জানুয়ারি ২০২৭ (রুয়েট ও বুয়েট কেন্দ্র)',
         fee: '১,২০০ টাকা',
+        admitStartDate: '',
+        admitEndDate: '',
+        admitNote: 'জানুয়ারি ২০২৭-এ যাচাই শেষে ডাউনলোড শুরু',
+        admitUrl: 'https://admission.ruet.ac.bd/',
+        resultStatus: 'pending',
+        resultDate: '২৮ জানু ২০২৭ পরীক্ষার পর admission.ruet.ac.bd-তে',
+        resultUrl: 'https://admission.ruet.ac.bd/',
         applyUrl: 'https://admission.ruet.ac.bd/',
         officialUrl: 'https://www.ruet.ac.bd/',
         pdfUrl: 'https://admission.ruet.ac.bd/',
@@ -1347,6 +1444,13 @@
         lastDate: '2027-01-21',
         examDate: '৫ ফেব্রু (Unit C) ও ৬ ফেব্রু ২০২৭ (Unit A ও B)',
         fee: '১,০০০ টাকা (A) / ১,২০০ টাকা (B)',
+        admitStartDate: '',
+        admitEndDate: '',
+        admitNote: 'যোগ্য তালিকা প্রকাশের পর admission.mist.ac.bd থেকে',
+        admitUrl: 'https://admission.mist.ac.bd/',
+        resultStatus: 'pending',
+        resultDate: 'ফেব্রু ২০২৭ পরীক্ষার পর mist.ac.bd-তে প্রকাশ',
+        resultUrl: 'https://admission.mist.ac.bd/',
         applyUrl: 'https://admission.mist.ac.bd/',
         officialUrl: 'https://mist.ac.bd/',
         pdfUrl: 'https://admission.mist.ac.bd/',
@@ -1358,15 +1462,22 @@
         nameBn: 'শাহজালাল বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়',
         nameEn: 'Shahjalal University of Science and Technology',
         category: 'বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়',
-        units: 'A (বিজ্ঞান ও প্রকৌশল), B (মানবিক ও সমাজবিজ্ঞান), B1 (স্থাপত্য)',
-        startDate: '',
-        lastDate: '',
-        examDate: '১৭ ও ১৮ জানুয়ারি ২০২৭ (পুনঃনির্ধারিত পরীক্ষা)',
-        fee: 'বিজ্ঞপ্তি প্রকাশের পর নির্ধারিত',
+        units: 'ইউনিট A (বিজ্ঞান ও আর্কিটেকচার), ইউনিট B (মানবিক, সমাজবিজ্ঞান ও ব্যবসায়)',
+        startDate: '2026-12-17',
+        lastDate: '2027-01-02',
+        examDate: '১৭ জানু (A) ও ১৮ জানু ২০২৭ (B) — বিকাল ২:৩০–৪:০০',
+        fee: '১,২৫০ টাকা (আর্কিটেকচার ১,৪০০, ঢাকা কেন্দ্র +৩০০ টাকা)',
+        admitStartDate: '2027-01-14',
+        admitEndDate: '2027-01-18',
+        admitNote: 'পরীক্ষার ৭২ ঘণ্টা আগে থেকে রঙিন A4 অফসেট প্রিন্ট',
+        admitUrl: 'https://admission.sust.edu.bd/',
+        resultStatus: 'pending',
+        resultDate: 'জানুয়ারি ২০২৭ পরীক্ষা শেষে admission.sust.edu.bd-তে',
+        resultUrl: 'https://admission.sust.edu.bd/',
         applyUrl: 'https://admission.sust.edu.bd/',
         officialUrl: 'https://www.sust.edu/',
         pdfUrl: 'https://admission.sust.edu.bd/',
-        eligibility: 'ভর্তি পরীক্ষার তারিখ ১৭ ও ১৮ জানুয়ারি ২০২৭ নির্ধারিত; ২০২৬–২৭ আবেদনের বিস্তারিত সময়সূচি এখনো আনুষ্ঠানিকভাবে প্রকাশিত হয়নি।'
+        eligibility: '২০২৬–২৭ আবেদন ১৭ ডিসে ২০২৬ থেকে ২ জানু ২০২৭ পর্যন্ত admission.sust.edu.bd-তে। পরীক্ষা ১৭ ও ১৮ জানু ২০২৭।'
       },
       {
         id: 'cuet',
@@ -1379,10 +1490,17 @@
         lastDate: '',
         examDate: '২৩ জানুয়ারি ২০২৭ (সম্ভাব্য)',
         fee: '১,২০০ টাকা (সম্ভাব্য)',
-        applyUrl: 'https://cuet.ac.bd/',
+        admitStartDate: '',
+        admitEndDate: '',
+        admitNote: 'আবেদন ও যাচাই শেষে জানু ২০২৭-এ ডাউনলোড শুরু',
+        admitUrl: 'https://admissioncuet.ac.bd/',
+        resultStatus: 'pending',
+        resultDate: 'জানু/ফেব্রু ২০২৭ পরীক্ষার পর প্রকাশিত হবে',
+        resultUrl: 'https://admissioncuet.ac.bd/',
+        applyUrl: 'https://admissioncuet.ac.bd/',
         officialUrl: 'https://www.cuet.ac.bd/',
         pdfUrl: 'https://cuet.ac.bd/',
-        eligibility: '২৩ জানুয়ারি ২০২৭ সম্ভাব্য পরীক্ষার তারিখ নির্ধারিত; ২০২৬–২৭ পূর্ণাঙ্গ বিজ্ঞপ্তি ও আবেদনের তারিখ এখনো প্রকাশিত হয়নি।'
+        eligibility: '২৩ জানু ২০২৭ সম্ভাব্য পরীক্ষার তারিখ; ২০২৬–২৭ পূর্ণাঙ্গ সময়সূচি admissioncuet.ac.bd ও cuet.ac.bd-তে প্রকাশিত হচ্ছে।'
       },
       {
         id: 'hstu',
@@ -1391,14 +1509,21 @@
         nameEn: 'Hajee Mohammad Danesh Science and Technology University',
         category: 'বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়',
         units: 'A (কৃষি/বিজ্ঞান), B (ইঞ্জিনিয়ারিং/CSE), C (বাণিজ্য), D (মানবিক)',
-        startDate: '',
-        lastDate: '',
-        examDate: '২৪–২৮ জানুয়ারি ২০২৭ (স্বতন্ত্র ভর্তি পরীক্ষা)',
-        fee: 'বিজ্ঞপ্তি প্রকাশের পর নির্ধারিত',
-        applyUrl: 'https://hstu.ac.bd/admission',
+        startDate: '2026-12-23',
+        lastDate: '2027-01-15',
+        examDate: '২–৫ ফেব্রুয়ারি ২০২৭ (স্বতন্ত্র ভর্তি পরীক্ষা)',
+        fee: '১,০০০ টাকা প্রতি ইউনিট (আর্কিটেকচার +২০০, bKash)',
+        admitStartDate: '',
+        admitEndDate: '',
+        admitNote: 'ফেব্রু ২০২৭ পরীক্ষার আগে admission.hstu.ac.bd-তে প্রকাশ',
+        admitUrl: 'https://admission.hstu.ac.bd/',
+        resultStatus: 'pending',
+        resultDate: 'ফেব্রু ২০২৭ পরীক্ষার পর hstu.ac.bd-তে প্রকাশিত হবে',
+        resultUrl: 'https://admission.hstu.ac.bd/',
+        applyUrl: 'https://admission.hstu.ac.bd/',
         officialUrl: 'https://hstu.ac.bd/',
         pdfUrl: 'https://hstu.ac.bd/admission',
-        eligibility: 'HSTU ২০২৬–২৭ সেশনে স্বতন্ত্রভাবে পরীক্ষা নেবে (২৪–২৮ জানু ২০২৭); আবেদনের শুরু ও শেষ তারিখ এখনো প্রকাশিত হয়নি।'
+        eligibility: 'HSTU-তে ২০২৬–২৭ স্বতন্ত্র আবেদন ২৩ ডিসে ২০২৬ থেকে ১৫ জানু ২০২৭ পর্যন্ত। পরীক্ষা ২–৫ ফেব্রু ২০২৭ অনুষ্ঠিত হবে।'
       },
       {
         id: 'afmc',
@@ -1411,10 +1536,17 @@
         lastDate: '2027-01-04',
         examDate: '১৫ জানুয়ারি ২০২৭ (সকাল ১০:০০–১১:১৫)',
         fee: '১,০০০ টাকা (আবেদনের ২৪ ঘণ্টার মধ্যে)',
+        admitStartDate: '2027-01-12',
+        admitEndDate: '2027-01-15',
+        admitNote: 'ডাউনলোড ১২–১৫ জানুয়ারি ২০২৭ (afmc.teletalk.com.bd)',
+        admitUrl: 'https://afmc.teletalk.com.bd/',
+        resultStatus: 'pending',
+        resultDate: '১৫ জানু ২০২৭ পরীক্ষার পর afmc.edu.bd-তে প্রকাশ',
+        resultUrl: 'https://www.afmc.edu.bd/',
         applyUrl: 'https://afmc.teletalk.com.bd/',
         officialUrl: 'https://www.afmc.edu.bd/',
         pdfUrl: 'https://www.afmc.edu.bd/',
-        eligibility: '২০২৬–২৭ আবেদন ২৯ নভে ২০২৬ (দুপুর ১২টা) – ৪ জানু ২০২৭ (রাত ১১:৫৯)। HSC: ২০২৫/২০২৬, SSC: ২০২৩+ (বিজ্ঞান)। মোট GPA ৮.৫০ ও জীববিজ্ঞানে ৩.৫০ (উপজাতীয়/পার্বত্য কোটায় ৮.০০)। প্রবেশপত্র ১২–১৫ জানু।'
+        eligibility: '২০২৬–২৭ আবেদন ২৯ নভে ২০২৬ (দুপুর ১২টা) – ৪ জানু ২০২৭ (রাত ১১:৫৯)। HSC: ২০২৫/২০২৬, SSC: ২০২৩+ (বিজ্ঞান)। মোট GPA ৮.৫০ ও জীববিজ্ঞানে ৩.৫০। প্রবেশপত্র ১২–১৫ জানু।'
       },
       {
         id: 'gst',
@@ -1422,15 +1554,22 @@
         nameBn: 'জিএসটি গুচ্ছ সমন্বিত ভর্তি (২০+ বিশ্ববিদ্যালয়)',
         nameEn: 'GST Integrated Admission (20+ Public Universities)',
         category: 'গুচ্ছ বিশ্ববিদ্যালয় (GST)',
-        units: 'ইউনিট B (মানবিক), C (বাণিজ্য), D (স্থাপত্য), A (বিজ্ঞান)',
-        startDate: '',
-        lastDate: '',
-        examDate: '১৯ মার্চ (B), ২০ মার্চ (C ও D), ২৭ মার্চ ২০২৭ (A)',
-        fee: '২০২৬–২৭ পূর্ণাঙ্গ বিজ্ঞপ্তির পর নির্ধারিত',
+        units: 'ইউনিট C (বাণিজ্য), ইউনিট B (মানবিক), ইউনিট A (বিজ্ঞান ও আর্কিটেকচার)',
+        startDate: '2026-12-15',
+        lastDate: '2027-01-15',
+        examDate: '১৯ মার্চ (C), ২০ মার্চ (B), ২৭ মার্চ ২০২৭ (A ও আর্কিটেকচার বিকাল ৩টা)',
+        fee: '১,৫০০ টাকা প্রতি ইউনিট (+৫০০ টাকা আর্কিটেকচার)',
+        admitStartDate: '',
+        admitEndDate: '',
+        admitNote: '১৫ জানু আবেদনের পর gstadmission.ac.bd-তে প্রকাশ',
+        admitUrl: 'https://gstadmission.ac.bd/',
+        resultStatus: 'pending',
+        resultDate: 'মার্চ ২০২৭ পরীক্ষার পর gstadmission.ac.bd-তে',
+        resultUrl: 'https://gstadmission.ac.bd/',
         applyUrl: 'https://gstadmission.ac.bd/',
         officialUrl: 'https://gstadmission.ac.bd/',
         pdfUrl: 'https://gstadmission.ac.bd/',
-        eligibility: 'PSTU-এর নেতৃত্বে ২০২৬–২৭ GST পরীক্ষার তারিখ চূড়ান্ত হয়েছে (মার্চ ২০২৭); অনলাইন আবেদনের শুরু ও শেষ তারিখ এখনো প্রকাশিত হয়নি।',
+        eligibility: 'সংশোধিত বিজ্ঞপ্তি অনুযায়ী আবেদন ১৫ ডিসে ২০২৬ (দুপুর ১২টা) থেকে ১৫ জানু ২০২৭ (রাত ১১:৫৯)। SSC ২০২২–২৪ ও HSC ২০২৫–২৬; বিজ্ঞান: মোট ৬.৫০, মানবিক/বাণিজ্য: ৬.০০।',
         constituents: [
           'ইসলামী বিশ্ববিদ্যালয় (IU)', 'খুলনা বিশ্ববিদ্যালয় (KU)',
           'কুমিল্লা বিশ্ববিদ্যালয় (CoU)', 'জাতীয় কবি কাজী নজরুল ইসলাম বিশ্ববিদ্যালয় (JKKNIU)',
@@ -1451,14 +1590,21 @@
         nameEn: 'Mawlana Bhashani Science and Technology University',
         category: 'বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়',
         units: 'ইঞ্জিনিয়ারিং, লাইফ সায়েন্স, সায়েন্স ও বিজনেস স্টাডিজ (GST)',
-        startDate: '',
-        lastDate: '',
+        startDate: '2026-12-15',
+        lastDate: '2027-01-15',
         examDate: '১৯–২৭ মার্চ ২০২৭ (GST গুচ্ছ সূচি)',
-        fee: 'GST গুচ্ছ নীতিমালা অনুযায়ী',
+        fee: '১,৫০০ টাকা (GST গুচ্ছ)',
+        admitStartDate: '',
+        admitEndDate: '',
+        admitNote: '১৫ জানু ২০২৭-এর পর gstadmission.ac.bd-তে',
+        admitUrl: 'https://gstadmission.ac.bd/',
+        resultStatus: 'pending',
+        resultDate: 'মার্চ ২০২৭ GST পরীক্ষার পর প্রকাশিত হবে',
+        resultUrl: 'https://gstadmission.ac.bd/',
         applyUrl: 'https://gstadmission.ac.bd/',
         officialUrl: 'https://mbstu.ac.bd/',
         pdfUrl: 'https://mbstu.ac.bd/',
-        eligibility: '২০২৬–২৭ GST গুচ্ছভুক্ত। গুচ্ছের পূর্ণাঙ্গ বিজ্ঞপ্তি প্রকাশের পর gstadmission.ac.bd থেকে আবেদন শুরু হবে।'
+        eligibility: '২০২৬–২৭ GST গুচ্ছভুক্ত। আবেদন চলমান ১৫ ডিসে ২০২৬ – ১৫ জানু ২০২৭ gstadmission.ac.bd-তে।'
       },
       {
         id: 'just',
@@ -1467,14 +1613,21 @@
         nameEn: 'Jashore University of Science and Technology',
         category: 'বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়',
         units: 'প্রকৌশল, জীববিজ্ঞান, ফলিত বিজ্ঞান ও ব্যবসায় শিক্ষা (GST)',
-        startDate: '',
-        lastDate: '',
+        startDate: '2026-12-15',
+        lastDate: '2027-01-15',
         examDate: '১৯–২৭ মার্চ ২০২৭ (GST গুচ্ছ সূচি)',
-        fee: 'GST গুচ্ছ নীতিমালা অনুযায়ী',
+        fee: '১,৫০০ টাকা (GST গুচ্ছ)',
+        admitStartDate: '',
+        admitEndDate: '',
+        admitNote: '১৫ জানু ২০২৭-এর পর gstadmission.ac.bd-তে',
+        admitUrl: 'https://gstadmission.ac.bd/',
+        resultStatus: 'pending',
+        resultDate: 'মার্চ ২০২৭ GST পরীক্ষার পর প্রকাশিত হবে',
+        resultUrl: 'https://gstadmission.ac.bd/',
         applyUrl: 'https://gstadmission.ac.bd/',
         officialUrl: 'https://just.edu.bd/',
         pdfUrl: 'https://just.edu.bd/',
-        eligibility: '২০২৬–২৭ GST গুচ্ছভুক্ত। অনলাইন আবেদনের তারিখ GST পূর্ণাঙ্গ বিজ্ঞপ্তির সাথে প্রকাশিত হবে।'
+        eligibility: '২০২৬–২৭ GST গুচ্ছভুক্ত। আবেদন চলমান ১৫ ডিসে ২০২৬ – ১৫ জানু ২০২৭ gstadmission.ac.bd-তে।'
       },
       {
         id: 'nstu',
@@ -1483,14 +1636,21 @@
         nameEn: 'Noakhali Science and Technology University',
         category: 'বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়',
         units: 'প্রকৌশল, বিজ্ঞান, ফার্মেসি, ব্যবসায় ও সামাজিক বিজ্ঞান (GST)',
-        startDate: '',
-        lastDate: '',
+        startDate: '2026-12-15',
+        lastDate: '2027-01-15',
         examDate: '১৯–২৭ মার্চ ২০২৭ (GST গুচ্ছ সূচি)',
-        fee: 'GST গুচ্ছ নীতিমালা অনুযায়ী',
+        fee: '১,৫০০ টাকা (GST গুচ্ছ)',
+        admitStartDate: '',
+        admitEndDate: '',
+        admitNote: '১৫ জানু ২০২৭-এর পর gstadmission.ac.bd-তে',
+        admitUrl: 'https://gstadmission.ac.bd/',
+        resultStatus: 'pending',
+        resultDate: 'মার্চ ২০২৭ GST পরীক্ষার পর প্রকাশিত হবে',
+        resultUrl: 'https://gstadmission.ac.bd/',
         applyUrl: 'https://gstadmission.ac.bd/',
         officialUrl: 'https://nstu.edu.bd/',
         pdfUrl: 'https://nstu.edu.bd/',
-        eligibility: '২০২৬–২৭ GST গুচ্ছের অধীনে ভর্তি কার্যক্রম পরিচালিত হবে; আবেদনের তারিখ এখনো প্রকাশিত হয়নি।'
+        eligibility: '২০২৬–২৭ GST গুচ্ছের অধীনে আবেদন চলমান ১৫ ডিসে ২০২৬ – ১৫ জানু ২০২৭ gstadmission.ac.bd-তে।'
       },
       {
         id: 'pust',
@@ -1499,14 +1659,21 @@
         nameEn: 'Pabna University of Science and Technology',
         category: 'বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়',
         units: 'প্রকৌশল ও প্রযুক্তি, বিজ্ঞান, মানবিক ও ব্যবসায় অনুষদ (GST)',
-        startDate: '',
-        lastDate: '',
+        startDate: '2026-12-15',
+        lastDate: '2027-01-15',
         examDate: '১৯–২৭ মার্চ ২০২৭ (GST গুচ্ছ সূচি)',
-        fee: 'GST সমন্বিত নীতিমালা অনুযায়ী',
+        fee: '১,৫০০ টাকা (GST গুচ্ছ)',
+        admitStartDate: '',
+        admitEndDate: '',
+        admitNote: '১৫ জানু ২০২৭-এর পর gstadmission.ac.bd-তে',
+        admitUrl: 'https://gstadmission.ac.bd/',
+        resultStatus: 'pending',
+        resultDate: 'মার্চ ২০২৭ GST পরীক্ষার পর প্রকাশিত হবে',
+        resultUrl: 'https://gstadmission.ac.bd/',
         applyUrl: 'https://gstadmission.ac.bd/',
         officialUrl: 'https://www.pust.ac.bd/',
         pdfUrl: 'https://www.pust.ac.bd/',
-        eligibility: '২০২৬–২৭ GST গুচ্ছভুক্ত। আবেদনের শুরু ও শেষ তারিখ GST বিজ্ঞপ্তি প্রকাশের পর যুক্ত হবে।'
+        eligibility: '২০২৬–২৭ GST গুচ্ছভুক্ত। আবেদন চলমান ১৫ ডিসে ২০২৬ – ১৫ জানু ২০২৭ gstadmission.ac.bd-তে।'
       },
       {
         id: 'bsmrstu',
@@ -1515,14 +1682,21 @@
         nameEn: 'Gopalganj Science and Technology University (GSTU)',
         category: 'বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়',
         units: 'A–H অনুষদ (প্রকৌশল, বিজ্ঞান, ফার্মেসি, মানবিক ও আইন - GST)',
-        startDate: '',
-        lastDate: '',
+        startDate: '2026-12-15',
+        lastDate: '2027-01-15',
         examDate: '১৯–২৭ মার্চ ২০২৭ (GST গুচ্ছ সূচি)',
-        fee: 'GST গুচ্ছ নীতিমালা অনুযায়ী',
+        fee: '১,৫০০ টাকা (GST গুচ্ছ)',
+        admitStartDate: '',
+        admitEndDate: '',
+        admitNote: '১৫ জানু ২০২৭-এর পর gstadmission.ac.bd-তে',
+        admitUrl: 'https://gstadmission.ac.bd/',
+        resultStatus: 'pending',
+        resultDate: 'মার্চ ২০২৭ GST পরীক্ষার পর প্রকাশিত হবে',
+        resultUrl: 'https://gstadmission.ac.bd/',
         applyUrl: 'https://gstadmission.ac.bd/',
         officialUrl: 'https://www.bsmrstu.edu.bd/',
         pdfUrl: 'https://www.bsmrstu.edu.bd/',
-        eligibility: '২০২৬–২৭ GST গুচ্ছভুক্ত; পূর্ণাঙ্গ আবেদন সূচি এখনো প্রকাশিত হয়নি।'
+        eligibility: '২০২৬–২৭ GST গুচ্ছভুক্ত। আবেদন চলমান ১৫ ডিসে ২০২৬ – ১৫ জানু ২০২৭ gstadmission.ac.bd-তে।'
       },
       {
         id: 'duet',
@@ -1533,8 +1707,15 @@
         units: 'ডিপ্লোমা-ইন-ইঞ্জিনিয়ারিং থেকে বি.এসসি. ইঞ্জিনিয়ারিং',
         startDate: '',
         lastDate: '',
-        examDate: '২০২৬–২৭ বিজ্ঞপ্তি এখনো অপ্রকাশিত (সাধারণত বছরের মাঝামাঝি)',
+        examDate: '২০২৬–২৭ বিজ্ঞপ্তি এখনো অপ্রকাশিত (সাধারণত মার্চ–জুন)',
         fee: 'বিজ্ঞপ্তি প্রকাশের পর নির্ধারিত',
+        admitStartDate: '',
+        admitEndDate: '',
+        admitNote: 'আবেদন শেষে admission.duetbd.org-এ প্রকাশ',
+        admitUrl: 'https://admission.duetbd.org/',
+        resultStatus: 'pending',
+        resultDate: 'পরীক্ষার পর admission.duetbd.org-এ প্রকাশিত হবে',
+        resultUrl: 'https://admission.duetbd.org/',
         applyUrl: 'https://admission.duetbd.org/',
         officialUrl: 'https://www.duet.ac.bd/',
         pdfUrl: 'https://admission.duetbd.org/',
@@ -1551,10 +1732,17 @@
         lastDate: '',
         examDate: 'GPA মেধাতালিকা (২০২৬–২৭ বিজ্ঞপ্তি অপ্রকাশিত)',
         fee: 'বিজ্ঞপ্তি প্রকাশের পর নির্ধারিত',
+        admitStartDate: '',
+        admitEndDate: '',
+        admitNote: 'অনার্স মেধাভিত্তিক ভর্তি (প্রবেশপত্র প্রযোজ্য নয়)',
+        admitUrl: 'https://www.nu.ac.bd/admissions/',
+        resultStatus: 'pending',
+        resultDate: 'মেধাতালিকা nu.ac.bd/admissions-এ প্রকাশিত হবে',
+        resultUrl: 'https://www.nu.ac.bd/admissions/',
         applyUrl: 'https://app1.nu.edu.bd/',
         officialUrl: 'https://www.nu.ac.bd/admissions/',
         pdfUrl: 'https://www.nu.ac.bd/admissions/',
-        eligibility: '২০২৬–২৭ অনার্স ভর্তি বিজ্ঞপ্তি এখনো প্রকাশিত হয়নি (পূর্ববর্তী ২০২৫–২৬ সেশনে ২৩ নভে – ৩১ ডিসে ২০২৫ আবেদন চলেছিল)।'
+        eligibility: '১৫ ডিসে ২০২৬ পর্যন্ত ২০২৬–২৭ অনার্স ভর্তি বিজ্ঞপ্তি এখনো প্রকাশিত হয়নি; nu.ac.bd/admissions নজরে রাখুন।'
       },
       {
         id: 'diu',
@@ -1567,10 +1755,17 @@
         lastDate: '2026-12-21',
         examDate: '২৫ ও ২৬ ডিসেম্বর ২০২৬ (Spring 2027 Bi & Tri)',
         fee: '১,০০০ টাকা',
+        admitStartDate: '',
+        admitEndDate: '',
+        admitNote: 'অনলাইন আবেদনের পর ড্যাশবোর্ড থেকে ডাউনলোড',
+        admitUrl: 'https://admission.daffodilvarsity.edu.bd/',
+        resultStatus: 'pending',
+        resultDate: '২৫–২৬ ডিসে পরীক্ষার পর ফলাফল প্রকাশ',
+        resultUrl: 'https://admission.daffodilvarsity.edu.bd/',
         applyUrl: 'https://admission.daffodilvarsity.edu.bd/',
         officialUrl: 'https://daffodilvarsity.edu.bd/',
         pdfUrl: 'https://admission.daffodilvarsity.edu.bd/',
-        eligibility: 'Spring 2027 (Bi & Tri Semester) অনলাইন আবেদন শেষ ২১ ডিসে ২০২৬। ভর্তি পরীক্ষা ২৫ ও ২৬ ডিসে ২০২৬। SSC ও HSC ন্যূনতম GPA অনুযায়ী ১০%–১০০% ওয়েভার ও স্কলারশিপ সুবিধা।'
+        eligibility: 'Spring 2027 (Bi & Tri Semester) অনলাইন আবেদন শেষ ২১ ডিসে ২০২৬। ভর্তি পরীক্ষা ২৫ ও ২৬ ডিসে ২০২৬। ১০%–১০০% ওয়েভার ও স্কলারশিপ সুবিধা।'
       },
       {
         id: 'bracu',
@@ -1581,12 +1776,19 @@
         units: 'CSE, EEE, Architecture, BBA, Economics ও Pharmacy',
         startDate: '',
         lastDate: '2026-11-23',
-        examDate: '২৭ নভে ২০২৬ (দেশের ভেতর অনুষ্ঠিত) / ১২ ডিসে ২০২৬ (আন্তর্জাতিক)',
+        examDate: '২৭ নভে ২০২৬ (অনুষ্ঠিত) / স্নাতকোত্তর ৪ জানু ২০২৭',
         fee: '১,৫০০ টাকা',
+        admitStartDate: '',
+        admitEndDate: '',
+        admitNote: 'আবেদন পোর্টাল থেকে স্লট অনুযায়ী প্রিন্ট',
+        admitUrl: 'https://admissions.bracu.ac.bd/',
+        resultStatus: 'published',
+        resultDate: 'Spring 2027 ভর্তি পরীক্ষার ফলাফল প্রকাশিত ✓ (ডিসে ২০২৬)',
+        resultUrl: 'https://admissions.bracu.ac.bd/',
         applyUrl: 'https://admissions.bracu.ac.bd/',
         officialUrl: 'https://www.bracu.ac.bd/admissions',
         pdfUrl: 'https://www.bracu.ac.bd/admissions',
-        eligibility: 'Spring 2027-এর দেশীয় আবেদন ২৩ নভে ২০২৬ পর্যন্ত ছিল (পরীক্ষা ২৭ নভে অনুষ্ঠিত)। আন্তর্জাতিক শিক্ষার্থীদের আবেদন ৬ ডিসে ২০২৬ পর্যন্ত খোলা রয়েছে।'
+        eligibility: 'Spring 2027 ভর্তি পরীক্ষা ২৭ নভে অনুষ্ঠিত ও ডিসেম্বরে ফলাফল প্রকাশিত হয়েছে। নির্দিষ্ট মাস্টার্স প্রোগ্রামে ৪ জানু ২০২৭ পর্যন্ত আবেদন খোলা।'
       },
       {
         id: 'nsu',
@@ -1597,12 +1799,19 @@
         units: 'CSE, EEE, Architecture, BBA, Pharmacy ও Economics',
         startDate: '',
         lastDate: '2026-11-22',
-        examDate: '২৮ নভেম্বর ২০২৬ (Spring 2027 পরীক্ষা অনুষ্ঠিত)',
+        examDate: '২৮ নভে ২০২৬ (UG অনুষ্ঠিত) / ১৮ ডিসে ২০২৬ (Grad)',
         fee: '১,৫০০ টাকা',
+        admitStartDate: '',
+        admitEndDate: '',
+        admitNote: 'অ্যাডমিট কার্ড: admissions.northsouth.edu',
+        admitUrl: 'https://admissions.northsouth.edu/',
+        resultStatus: 'published',
+        resultDate: 'Spring 2027 আন্ডারগ্র্যাজুয়েট ফলাফল প্রকাশিত ✓',
+        resultUrl: 'https://admissions.northsouth.edu/',
         applyUrl: 'https://admissions.northsouth.edu/',
         officialUrl: 'https://www.northsouth.edu/',
         pdfUrl: 'https://admissions.northsouth.edu/',
-        eligibility: 'Spring 2027 প্রথম স্লট আবেদন ২২ নভে ২০২৬ শেষ ও পরীক্ষা ২৮ নভে অনুষ্ঠিত হয়েছে। পরবর্তী স্লট বা Summer বিজ্ঞপ্তির জন্য পোর্টাল দেখুন।'
+        eligibility: 'Spring 2027 UG পরীক্ষা ২৮ নভে অনুষ্ঠিত ও ফলাফল প্রকাশিত। Graduate প্রোগ্রামের আবেদন ১৫ ডিসে শেষ (পরীক্ষা ১৮ ডিসে)।'
       },
       {
         id: 'aiub',
@@ -1610,15 +1819,22 @@
         nameBn: 'আমেরিকান ইন্টারন্যাশনাল ইউনিভার্সিটি-বাংলাদেশ',
         nameEn: 'American International University-Bangladesh',
         category: 'বেসরকারি বিশ্ববিদ্যালয় (Private)',
-        units: 'CSE, EEE, COE, BBA, Architecture ও English',
-        startDate: '2026-10-18',
-        lastDate: '2026-11-23',
-        examDate: 'নভেম্বর ২০২৬ (Spring Slot 1 সমাপ্ত)',
-        fee: '১,৫০০ টাকা',
+        units: 'CSE, EEE, COE, BBA, Architecture ও English (B.Pharm/LL.B ব্যতীত)',
+        startDate: '2026-12-14',
+        lastDate: '2027-01-03',
+        examDate: '৫ জানু ২০২৭ (Spring Slot 2 লিখিত; দুপুর ১২টা UG)',
+        fee: '১,৫০০ টাকা (ফি জমা ৪ জানু পর্যন্ত)',
+        admitStartDate: '',
+        admitEndDate: '2027-01-05',
+        admitNote: 'পেমেন্ট সম্পন্ন হলেই পোর্টাল থেকে ডাউনলোড',
+        admitUrl: 'https://admission.aiub.edu/',
+        resultStatus: 'pending',
+        resultDate: 'Slot 2 লিখিত ১০ জানু ও চূড়ান্ত ১৪ জানু ২০২৭ (Slot 1 প্রকাশিত)',
+        resultUrl: 'https://admission.aiub.edu/',
         applyUrl: 'https://admission.aiub.edu/',
         officialUrl: 'https://www.aiub.edu/admission',
         pdfUrl: 'https://www.aiub.edu/admission',
-        eligibility: 'Spring 2026–27 Slot 1 আবেদন ১৮ অক্টো – ২৩ নভে ২০২৬ সমাপ্ত হয়েছে। পরবর্তী স্লটের বিজ্ঞপ্তির জন্য admission.aiub.edu দেখুন।'
+        eligibility: 'Spring 2026–27 Slot 2 আবেদন ১৪ ডিসে ২০২৬ থেকে ৩ জানু ২০২৭ (দুপুর ২টা) পর্যন্ত চলমান; ফি ৪ জানু, পরীক্ষা ৫ জানু, লিখিত ফল ১০ জানু, ভাইভা ১১ জানু, চূড়ান্ত ফল ১৪ জানু।'
       }
     ];
 
@@ -1753,6 +1969,61 @@
 
     function diffDaysIso(fromIso, toIso) {
       return Math.round((parseIsoUtcMs(toIso) - parseIsoUtcMs(fromIso)) / 86400000);
+    }
+
+    function computeAdmitInfo(uni, todayStr) {
+      const url = uni.admitUrl || uni.applyUrl || uni.officialUrl || '#';
+      const note = getUniField(uni, 'admitNote') || '';
+      if (uni.admitStartDate) {
+        if (todayStr >= uni.admitStartDate && (!uni.admitEndDate || todayStr <= uni.admitEndDate)) {
+          return {
+            state: 'available',
+            url,
+            pill: isEn() ? '🎫 Admit Card Live' : '🎫 প্রবেশপত্র চলছে',
+            shortText: note || (isEn() ? 'Download open now' : 'ডাউনলোড চলছে'),
+            dateRange: uni.admitEndDate ? `${formatBnDate(uni.admitStartDate)} – ${formatBnDate(uni.admitEndDate)}` : formatBnDate(uni.admitStartDate)
+          };
+        }
+        if (todayStr < uni.admitStartDate) {
+          return {
+            state: 'upcoming',
+            url,
+            pill: isEn() ? `Admit: ${formatBnDate(uni.admitStartDate)}` : `প্রবেশপত্র: ${formatBnDate(uni.admitStartDate)}`,
+            shortText: note || (isEn() ? `Starts ${formatBnDate(uni.admitStartDate)}` : `${formatBnDate(uni.admitStartDate)} থেকে শুরু`),
+            dateRange: uni.admitEndDate ? `${formatBnDate(uni.admitStartDate)} – ${formatBnDate(uni.admitEndDate)}` : formatBnDate(uni.admitStartDate)
+          };
+        }
+        return {
+          state: 'ended',
+          url,
+          pill: isEn() ? 'Admit Window Ended' : 'প্রবেশপত্র সময় শেষ',
+          shortText: note || (isEn() ? 'Download window ended' : 'ডাউনলোড সময় সমাপ্ত'),
+          dateRange: formatBnDate(uni.admitEndDate)
+        };
+      }
+      return {
+        state: note ? 'scheduled' : 'pending',
+        url,
+        pill: isEn() ? 'Admit Card Info' : 'প্রবেশপত্র তথ্য',
+        shortText: note || (isEn() ? 'Announced before exam' : 'পরীক্ষার আগে প্রকাশিত হবে'),
+        dateRange: ''
+      };
+    }
+
+    function computeResultInfo(uni) {
+      const published = uni.resultStatus === 'published';
+      const url = uni.resultUrl || uni.officialUrl || uni.applyUrl || '#';
+      const note = getUniField(uni, 'resultDate') || '';
+      return {
+        published,
+        url,
+        pill: published
+          ? (isEn() ? '🏆 Result Published' : '🏆 ফলাফল প্রকাশিত')
+          : (isEn() ? 'Pending' : 'অপ্রকাশিত'),
+        summary: note || (published
+          ? (isEn() ? 'Result published on official portal.' : 'অফিশিয়াল পোর্টালে ফলাফল প্রকাশিত হয়েছে।')
+          : (isEn() ? 'Result link activates here once published.' : 'ফলাফল প্রকাশ হলে এখান থেকেই দেখতে পারবেন।'))
+      };
     }
 
     function formatStartDateLabel(uni, timing) {
@@ -1938,7 +2209,18 @@
       sigDesc: 'স্বাক্ষর আপলোডের পর সরাসরি ৩০০×৮০ বা নিজের ইচ্ছামতো সাইজ, ক্রপ, ব্যাকগ্রাউন্ড ও ফরম্যাট পরিবর্তন করুন।',
       editResizeBtn: '✂️ ইচ্ছামতো এডিট / রিসাইজ',
       downloadPhotoBtn: 'ডাউনলোড ↓',
-      downloadSigBtn: 'ডাউনলোড ↓'
+      downloadSigBtn: 'ডাউনলোড ↓',
+      cardAdmit: 'প্রবেশপত্র:',
+      cardResult: 'ফলাফল:',
+      admitDownloadBtn: '🎫 প্রবেশপত্র ডাউনলোড ↗',
+      admitInfoBtn: '🎫 প্রবেশপত্র তথ্য ↗',
+      resultViewBtn: '🏆 ফলাফল দেখুন ✓ ↗',
+      resultCheckBtn: '📊 ফলাফল পোর্টাল ↗',
+      modalAdmitHeading: '🎫 প্রবেশপত্র ডাউনলোড (Admit Card)',
+      modalResultHeading: '🏆 ভর্তি পরীক্ষার ফলাফল (Result)',
+      admitActionBtn: 'প্রবেশপত্র ডাউনলোড করুন ↗',
+      resultOpenPublishedBtn: 'প্রকাশিত ফলাফল দেখুন ✓ ↗',
+      resultOpenPendingBtn: 'ফলাফল পোর্টাল চেক করুন ↗'
     });
 
     Object.assign(I18N.en, {
@@ -2007,7 +2289,18 @@
       sigDesc: 'Upload your signature for instant 300×80 or customize Width×Height, %, rotation, background & format anytime.',
       editResizeBtn: '✂️ Edit / Resize',
       downloadPhotoBtn: 'Download ↓',
-      downloadSigBtn: 'Download ↓'
+      downloadSigBtn: 'Download ↓',
+      cardAdmit: 'Admit Card:',
+      cardResult: 'Result:',
+      admitDownloadBtn: '🎫 Download Admit Card ↗',
+      admitInfoBtn: '🎫 Admit Card Portal ↗',
+      resultViewBtn: '🏆 View Result ✓ ↗',
+      resultCheckBtn: '📊 Check Result ↗',
+      modalAdmitHeading: '🎫 Admit Card Download',
+      modalResultHeading: '🏆 Admission Test Result',
+      admitActionBtn: 'Download Admit Card ↗',
+      resultOpenPublishedBtn: 'View Published Result ✓ ↗',
+      resultOpenPendingBtn: 'Check Result Portal ↗'
     });
 
     let universities = loadJson(STORAGE_KEYS.UNIVERSITIES, DEFAULT_UNIVERSITIES);
@@ -3461,10 +3754,12 @@
 
       const query = (document.getElementById('circular-search').value || '').trim().toLowerCase();
 
-      // Compute timing & sort with Smart Deadline Sorting
+      // Compute timing, admit card status, result status & sort with Smart Deadline Sorting
       const enriched = universities.map(u => ({
         ...u,
-        timing: computeCircularTiming(u, todayStr)
+        timing: computeCircularTiming(u, todayStr),
+        admit: computeAdmitInfo(u, todayStr),
+        result: computeResultInfo(u)
       }));
 
       // Global summary stats (unfiltered)
@@ -3474,6 +3769,8 @@
       const upcomingCount = enriched.filter(u => u.timing.status === 'upcoming').length;
       const endedCount = enriched.filter(u => u.timing.status === 'ended').length;
       const appliedCount = enriched.filter(u => getUniTrack(u.id).applied).length;
+      const admitLiveCount = enriched.filter(u => u.admit.state === 'available').length;
+      const resultPubCount = enriched.filter(u => u.result.published).length;
       const nearest = ongoingList[0];
 
       document.getElementById('circular-stats').innerHTML = `
@@ -3485,22 +3782,25 @@
           <div class="text-xs text-sky-800 font-semibold">${escapeHtml(t('statUpcoming'))}</div>
           <div class="text-xl font-bold text-sky-900 tabular-nums">${formatNum(upcomingCount)}${escapeHtml(t('countSuffix'))}</div>
         </div>
-        <button type="button" onclick="setStatusFilter('applied')" class="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-left hover:bg-emerald-100/70 transition">
+        <button type="button" onclick="setStatusFilter('admit')" class="rounded-xl bg-indigo-50 border border-indigo-200 p-3 text-left hover:bg-indigo-100/70 transition">
           <div class="flex items-center justify-between gap-1.5">
-            <span class="text-xs text-emerald-800 font-semibold truncate">${escapeHtml(t('statApplied'))}</span>
-            <span class="text-[11px] font-bold text-emerald-700 underline whitespace-nowrap shrink-0" onclick="event.stopPropagation(); navigatePublic('my-calendar')">${escapeHtml(t('openMyCalendarShort'))}</span>
+            <span class="text-xs text-indigo-800 font-semibold truncate">${isEn() ? 'Admit / Results' : 'প্রবেশপত্র ও ফল'}</span>
+            <span class="text-[11px] font-bold text-emerald-700 underline whitespace-nowrap shrink-0" onclick="event.stopPropagation(); setStatusFilter('result')">${isEn() ? `${resultPubCount} Out` : `${toBnDigits(resultPubCount)}টি ফল`}</span>
           </div>
-          <div class="text-xl font-bold text-emerald-900 tabular-nums">${formatNum(appliedCount)}${escapeHtml(t('countSuffix'))}</div>
+          <div class="text-xl font-bold text-indigo-950 tabular-nums">${formatNum(admitLiveCount)}${isEn() ? ' Live' : 'টি চালু'}</div>
         </button>
         <div class="rounded-xl bg-amber-50 border border-amber-200 p-3">
-          <div class="text-xs text-amber-800 font-semibold">${escapeHtml(t('statNearest'))}</div>
+          <div class="flex items-center justify-between gap-1.5">
+            <span class="text-xs text-amber-800 font-semibold">${escapeHtml(t('statNearest'))}</span>
+            <span class="text-[11px] font-bold text-emerald-700 underline cursor-pointer shrink-0" onclick="navigatePublic('my-calendar')">${escapeHtml(t('statApplied'))}: ${formatNum(appliedCount)}</span>
+          </div>
           <div class="text-sm font-bold text-amber-950 truncate mt-1">${
             nearest ? `${escapeHtml(nearest.short)} — ${escapeHtml(nearest.timing.badgeText)}` : escapeHtml(t('statNone'))
           }</div>
         </div>
       `;
 
-      // Filter by category, status (including applied / my-calendar), and search
+      // Filter by category, status (including admit / result / applied / my-calendar), and search
       let filtered = enriched.filter(u => {
         if (uiState.selectedCategory !== 'সবগুলো' && u.category !== uiState.selectedCategory) return false;
         if (uiState.selectedStatus === 'applied') {
@@ -3508,12 +3808,17 @@
         } else if (uiState.selectedStatus === 'calendar') {
           const trk = getUniTrack(u.id);
           if (!trk.applied && !trk.targeted) return false;
+        } else if (uiState.selectedStatus === 'admit') {
+          if (u.admit.state !== 'available' && u.admit.state !== 'upcoming' && !u.admitStartDate) return false;
+        } else if (uiState.selectedStatus === 'result') {
+          if (!u.result.published) return false;
         } else if (uiState.selectedStatus !== 'all' && u.timing.status !== uiState.selectedStatus) {
           return false;
         }
         if (query) {
           const hay = [
-            u.short, u.nameBn, u.nameEn, u.category, getCategoryLabel(u.category), u.units, getUniField(u, 'units'), u.eligibility, getUniField(u, 'eligibility'),
+            u.short, u.nameBn, u.nameEn, u.category, getCategoryLabel(u.category), u.units, getUniField(u, 'units'),
+            u.eligibility, getUniField(u, 'eligibility'), u.admit.shortText, u.result.summary,
             ...(u.constituents || [])
           ].join(' ').toLowerCase();
           if (!hay.includes(query)) return false;
@@ -3521,9 +3826,16 @@
         return true;
       });
 
-      // Smart Deadline Sorting: Ongoing (nearest lastDate first) -> Upcoming (soonest startDate first) -> Ended (most recent lastDate first)
+      // Smart Deadline Sorting (or Admit/Result priority when filtered)
       const rank = { ongoing: 0, upcoming: 1, ended: 2 };
+      const admitRank = { available: 0, upcoming: 1, scheduled: 2, ended: 3, pending: 4 };
       filtered.sort((a, b) => {
+        if (uiState.selectedStatus === 'admit') {
+          const ar = admitRank[a.admit.state] ?? 4;
+          const br = admitRank[b.admit.state] ?? 4;
+          if (ar !== br) return ar - br;
+          return (a.admitStartDate || '9999').localeCompare(b.admitStartDate || '9999');
+        }
         const ra = rank[a.timing.status];
         const rb = rank[b.timing.status];
         if (ra !== rb) return ra - rb;
@@ -3592,10 +3904,14 @@
 
               <div class="flex flex-wrap items-center justify-between gap-1.5">
                 <p class="text-xs text-muted font-medium truncate">${escapeHtml(secondaryTitle)}</p>
-                ${trk.applied ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold shrink-0">✓ ${escapeHtml(t('appliedBadge'))}${trk.unitApplied ? ` • ${escapeHtml(trk.unitApplied)}` : ''}</span>` : (trk.targeted ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[11px] font-bold shrink-0">★ ${escapeHtml(t('inCalendarBadge'))}</span>` : '')}
+                <div class="flex flex-wrap items-center gap-1">
+                  ${u.admit.state === 'available' ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10.5px] font-bold shrink-0">${escapeHtml(u.admit.pill)}</span>` : ''}
+                  ${u.result.published ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 text-[10.5px] font-bold shrink-0">${escapeHtml(u.result.pill)}</span>` : ''}
+                  ${trk.applied ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10.5px] font-bold shrink-0">✓ ${escapeHtml(t('appliedBadge'))}${trk.unitApplied ? ` • ${escapeHtml(trk.unitApplied)}` : ''}</span>` : (trk.targeted ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[10.5px] font-bold shrink-0">★ ${escapeHtml(t('inCalendarBadge'))}</span>` : '')}
+                </div>
               </div>
 
-              <!-- Units & Dates -->
+              <!-- Units, Dates, Admit & Result Info -->
               <div class="rounded-xl bg-paper border border-line/80 p-3 space-y-1.5 text-xs">
                 <div class="flex justify-between gap-2">
                   <span class="text-muted shrink-0">${escapeHtml(t('cardUnits'))}</span>
@@ -3609,10 +3925,18 @@
                   <span class="text-muted">${escapeHtml(t('cardEnds'))}</span>
                   <span class="font-bold ${u.timing.status === 'ongoing' && u.timing.daysLeft <= 5 ? 'text-rose-600' : 'text-ink'} tabular-nums">${formatBnDate(u.lastDate)}</span>
                 </div>
+                <div class="flex justify-between gap-2 pt-1 border-t border-line/60">
+                  <span class="text-muted shrink-0">${escapeHtml(t('cardAdmit'))}</span>
+                  <span class="font-semibold ${u.admit.state === 'available' ? 'text-indigo-700' : 'text-ink'} text-right truncate">${escapeHtml(u.admit.shortText)}</span>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <span class="text-muted shrink-0">${escapeHtml(t('cardResult'))}</span>
+                  <span class="font-semibold ${u.result.published ? 'text-emerald-700' : 'text-muted'} text-right truncate">${escapeHtml(u.result.published ? u.result.pill : u.result.summary)}</span>
+                </div>
               </div>
             </div>
 
-            <!-- Personal Applied & Calendar Buttons -->
+            <!-- Personal Applied & Calendar Buttons + Admit / Result Actions -->
             <div class="space-y-2 pt-1">
               <div class="flex items-center gap-2">
                 <button type="button" onclick="toggleAppliedUni('${escapeHtml(u.id)}')" class="flex-1 px-2.5 py-2 rounded-xl border text-xs font-bold transition ${
@@ -3630,19 +3954,36 @@
                   ${escapeHtml(trk.targeted ? t('inCalendarBtnActive') : t('addCalendarBtn'))}
                 </button>
               </div>
-            <!-- Action Buttons -->
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="openCircularModal('${escapeHtml(u.id)}')" class="flex-1 px-3 py-2.5 rounded-xl border border-line bg-paper hover:bg-stone-100 text-xs font-semibold text-ink transition">
-                ${escapeHtml(t('officialCircularBtn'))}
-              </button>
-              <a href="${escapeHtml(u.applyUrl || u.officialUrl || '#')}" target="_blank" rel="noopener noreferrer" class="flex-1 px-3 py-2.5 rounded-xl text-center text-xs font-semibold transition ${
-                isEnded
-                  ? 'bg-stone-200 text-stone-700 hover:bg-stone-300'
-                  : 'bg-brand-600 hover:bg-brand-700 text-white shadow-sm'
-              }">
-                ${escapeHtml(isEnded ? t('visitPortalBtn') : t('applyNowBtn'))}
-              </a>
-            </div>
+              <!-- Admit Card & Result Direct Buttons -->
+              <div class="flex items-center gap-2">
+                <a href="${escapeHtml(u.admit.url)}" target="_blank" rel="noopener noreferrer" class="flex-1 px-2.5 py-2 rounded-xl text-center text-[11px] font-bold border transition ${
+                  u.admit.state === 'available'
+                    ? 'bg-indigo-600 hover:bg-indigo-700 text-white border-indigo-600 shadow-sm'
+                    : 'bg-indigo-50/70 hover:bg-indigo-100 text-indigo-800 border-indigo-200'
+                }">
+                  ${escapeHtml(u.admit.state === 'available' ? t('admitDownloadBtn') : t('admitInfoBtn'))}
+                </a>
+                <a href="${escapeHtml(u.result.url)}" target="_blank" rel="noopener noreferrer" class="flex-1 px-2.5 py-2 rounded-xl text-center text-[11px] font-bold border transition ${
+                  u.result.published
+                    ? 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600 shadow-sm'
+                    : 'bg-white hover:bg-stone-50 text-ink border-line'
+                }">
+                  ${escapeHtml(u.result.published ? t('resultViewBtn') : t('resultCheckBtn'))}
+                </a>
+              </div>
+              <!-- Action Buttons -->
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="openCircularModal('${escapeHtml(u.id)}')" class="flex-1 px-3 py-2.5 rounded-xl border border-line bg-paper hover:bg-stone-100 text-xs font-semibold text-ink transition">
+                  ${escapeHtml(t('officialCircularBtn'))}
+                </button>
+                <a href="${escapeHtml(u.applyUrl || u.officialUrl || '#')}" target="_blank" rel="noopener noreferrer" class="flex-1 px-3 py-2.5 rounded-xl text-center text-xs font-semibold transition ${
+                  isEnded
+                    ? 'bg-stone-200 text-stone-700 hover:bg-stone-300'
+                    : 'bg-brand-600 hover:bg-brand-700 text-white shadow-sm'
+                }">
+                  ${escapeHtml(isEnded ? t('visitPortalBtn') : t('applyNowBtn'))}
+                </a>
+              </div>
             </div>
           </article>
         `;
@@ -3688,7 +4029,10 @@
         url.searchParams.set('uni', u.id);
         history.replaceState({}, '', url);
       }
-      const timing = computeCircularTiming(u, getTodayDhaka());
+      const todayStr = getTodayDhaka();
+      const timing = computeCircularTiming(u, todayStr);
+      const admitInfo = computeAdmitInfo(u, todayStr);
+      const resultInfo = computeResultInfo(u);
       const constituents = getUniField(u, 'constituents');
       const constituentsHtml = (constituents && constituents.length)
         ? `<div class="rounded-xl bg-paper border border-line p-4 space-y-2">
@@ -3745,6 +4089,40 @@
           <div class="rounded-xl bg-emerald-50/60 border border-emerald-200 p-4 space-y-1.5">
             <h3 class="text-xs font-bold text-emerald-800 uppercase">${escapeHtml(t('modalEligHeading'))}</h3>
             <p class="text-xs sm:text-sm text-ink leading-relaxed">${escapeHtml(getUniField(u, 'eligibility'))}</p>
+          </div>
+
+          <!-- Admit Card Download & Admission Result Panels -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="rounded-xl ${admitInfo.state === 'available' ? 'bg-indigo-50 border-indigo-300' : 'bg-paper border-line'} border p-4 flex flex-col justify-between gap-2.5">
+              <div class="space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="text-xs font-bold text-indigo-900 uppercase">${escapeHtml(t('modalAdmitHeading'))}</h3>
+                  ${admitInfo.state === 'available' ? `<span class="px-2 py-0.5 rounded-full bg-indigo-600 text-white text-[10px] font-bold">${isEn() ? 'LIVE NOW' : 'এখন চলছে'}</span>` : ''}
+                </div>
+                <p class="text-xs text-ink leading-relaxed font-medium">${escapeHtml(admitInfo.shortText)}</p>
+                ${admitInfo.dateRange ? `<p class="text-[11px] text-indigo-700 font-semibold">${escapeHtml(admitInfo.dateRange)}</p>` : ''}
+              </div>
+              <a href="${escapeHtml(admitInfo.url)}" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-lg text-center text-xs font-bold transition ${
+                admitInfo.state === 'available'
+                  ? 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm'
+                  : 'bg-white border border-indigo-200 text-indigo-800 hover:bg-indigo-50'
+              }">${escapeHtml(t('admitActionBtn'))}</a>
+            </div>
+
+            <div class="rounded-xl ${resultInfo.published ? 'bg-emerald-50 border-emerald-300' : 'bg-paper border-line'} border p-4 flex flex-col justify-between gap-2.5">
+              <div class="space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="text-xs font-bold ${resultInfo.published ? 'text-emerald-900' : 'text-ink'} uppercase">${escapeHtml(t('modalResultHeading'))}</h3>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${resultInfo.published ? 'bg-emerald-600 text-white' : 'bg-stone-200 text-stone-700'}">${resultInfo.published ? (isEn() ? 'Published ✓' : 'প্রকাশিত ✓') : (isEn() ? 'Pending' : 'অপ্রকাশিত')}</span>
+                </div>
+                <p class="text-xs text-ink leading-relaxed font-medium">${escapeHtml(resultInfo.summary)}</p>
+              </div>
+              <a href="${escapeHtml(resultInfo.url)}" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-lg text-center text-xs font-bold transition ${
+                resultInfo.published
+                  ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm'
+                  : 'bg-white border border-line text-ink hover:bg-stone-50'
+              }">${escapeHtml(resultInfo.published ? t('resultOpenPublishedBtn') : t('resultOpenPendingBtn'))}</a>
+            </div>
           </div>
 
           ${constituentsHtml}
@@ -5333,6 +5711,8 @@
         category: 'সাধারণ পাবলিক বিশ্ববিদ্যালয়', units: '',
         startDate: todayStr, lastDate: todayStr, examDate: '',
         fee: '', applyUrl: '', officialUrl: '', pdfUrl: '',
+        admitStartDate: '', admitEndDate: '', admitNote: '', admitUrl: '',
+        resultStatus: 'pending', resultDate: '', resultUrl: '',
         eligibility: '', constituents: []
       };
 
@@ -5373,12 +5753,12 @@
               </div>
               <div class="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label class="font-semibold block mb-1">আবেদন শুরু *</label>
-                  <input id="adm-u-start" type="date" required value="${escapeHtml(formValues.startDate)}" class="w-full px-3 py-2 bg-paper border border-line rounded-lg" />
+                  <label class="font-semibold block mb-1">আবেদন শুরু</label>
+                  <input id="adm-u-start" type="date" value="${escapeHtml(formValues.startDate)}" class="w-full px-3 py-2 bg-paper border border-line rounded-lg" />
                 </div>
                 <div>
-                  <label class="font-semibold block mb-1">শেষ তারিখ *</label>
-                  <input id="adm-u-last" type="date" required value="${escapeHtml(formValues.lastDate)}" class="w-full px-3 py-2 bg-paper border border-line rounded-lg" />
+                  <label class="font-semibold block mb-1">শেষ তারিখ</label>
+                  <input id="adm-u-last" type="date" value="${escapeHtml(formValues.lastDate)}" class="w-full px-3 py-2 bg-paper border border-line rounded-lg" />
                 </div>
               </div>
               <div class="grid grid-cols-2 gap-2.5">
@@ -5390,6 +5770,30 @@
                   <label class="font-semibold block mb-1">আবেদন ফি</label>
                   <input id="adm-u-fee" value="${escapeHtml(formValues.fee)}" placeholder="১,০৫০ টাকা" class="w-full px-3 py-2 bg-paper border border-line rounded-lg" />
                 </div>
+              </div>
+              <div class="p-3 rounded-xl bg-indigo-50/50 border border-indigo-200 space-y-2">
+                <div class="font-bold text-indigo-900">🎫 প্রবেশপত্র ডাউনলোড সেটিংস</div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label class="font-semibold block mb-0.5 text-[11px]">প্রবেশপত্র শুরু</label>
+                    <input id="adm-u-admit-start" type="date" value="${escapeHtml(formValues.admitStartDate || '')}" class="w-full px-2.5 py-1.5 bg-white border border-line rounded-lg" />
+                  </div>
+                  <div>
+                    <label class="font-semibold block mb-0.5 text-[11px]">প্রবেশপত্র শেষ</label>
+                    <input id="adm-u-admit-end" type="date" value="${escapeHtml(formValues.admitEndDate || '')}" class="w-full px-2.5 py-1.5 bg-white border border-line rounded-lg" />
+                  </div>
+                </div>
+                <input id="adm-u-admit-note" value="${escapeHtml(formValues.admitNote || '')}" placeholder="প্রবেশপত্র নোট (যেমন: ১৪–১৭ ডিসে ২০২৬ রঙিন প্রিন্ট)" class="w-full px-2.5 py-1.5 bg-white border border-line rounded-lg" />
+                <input id="adm-u-admit-url" type="url" value="${escapeHtml(formValues.admitUrl || '')}" placeholder="Admit Card URL (খালি থাকলে Apply URL)" class="w-full px-2.5 py-1.5 bg-white border border-line rounded-lg font-mono" />
+              </div>
+              <div class="p-3 rounded-xl bg-emerald-50/60 border border-emerald-200 space-y-2">
+                <div class="font-bold text-emerald-900">🏆 ফলাফল প্রকাশ সেটিংস</div>
+                <select id="adm-u-res-status" class="w-full px-2.5 py-1.5 bg-white border border-line rounded-lg font-semibold">
+                  <option value="pending" ${(formValues.resultStatus || 'pending') !== 'published' ? 'selected' : ''}>ফলাফল এখনো অপ্রকাশিত (Pending)</option>
+                  <option value="published" ${formValues.resultStatus === 'published' ? 'selected' : ''}>ফলাফল প্রকাশিত হয়েছে ✓ (Published)</option>
+                </select>
+                <input id="adm-u-res-date" value="${escapeHtml(formValues.resultDate || '')}" placeholder="ফলাফলের তারিখ / তথ্য" class="w-full px-2.5 py-1.5 bg-white border border-line rounded-lg" />
+                <input id="adm-u-res-url" type="url" value="${escapeHtml(formValues.resultUrl || '')}" placeholder="Result Portal URL" class="w-full px-2.5 py-1.5 bg-white border border-line rounded-lg font-mono" />
               </div>
               <div>
                 <label class="font-semibold block mb-1">আবেদন লিংক (Apply URL) *</label>
@@ -5474,6 +5878,13 @@
         lastDate: document.getElementById('adm-u-last').value,
         examDate: document.getElementById('adm-u-exam').value.trim(),
         fee: document.getElementById('adm-u-fee').value.trim(),
+        admitStartDate: document.getElementById('adm-u-admit-start').value,
+        admitEndDate: document.getElementById('adm-u-admit-end').value,
+        admitNote: document.getElementById('adm-u-admit-note').value.trim(),
+        admitUrl: document.getElementById('adm-u-admit-url').value.trim(),
+        resultStatus: document.getElementById('adm-u-res-status').value,
+        resultDate: document.getElementById('adm-u-res-date').value.trim(),
+        resultUrl: document.getElementById('adm-u-res-url').value.trim(),
         applyUrl: document.getElementById('adm-u-apply').value.trim(),
         officialUrl: document.getElementById('adm-u-official').value.trim(),
         pdfUrl: document.getElementById('adm-u-pdf').value.trim(),
