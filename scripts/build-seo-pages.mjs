@@ -70,7 +70,7 @@ function safeJsonLd(obj) {
 }
 
 function computeStatus(startDate, lastDate) {
-  const today = '2026-12-15';
+  const today = '2026-12-20';
   if (!lastDate) return { status: 'upcoming', labelBn: 'বিজ্ঞপ্তি প্রকাশিতব্য (TBA)', labelEn: 'Upcoming Circular (TBA)', tone: 'bg-sky-50 text-sky-700 border-sky-200' };
   if (today > lastDate) return { status: 'ended', labelBn: 'আবেদনের সময় শেষ (Closed)', labelEn: 'Application Closed', tone: 'bg-stone-100 text-stone-700 border-stone-200' };
   if (startDate && today < startDate) return { status: 'upcoming', labelBn: 'আসন্ন আবেদন (Upcoming)', labelEn: 'Upcoming Application', tone: 'bg-sky-50 text-sky-700 border-sky-200' };
@@ -78,7 +78,7 @@ function computeStatus(startDate, lastDate) {
 }
 
 function computeAdmitState(u) {
-  const today = '2026-12-15';
+  const today = '2026-12-20';
   const live = Boolean(u.admitStartDate && today >= u.admitStartDate && (!u.admitEndDate || today <= u.admitEndDate));
   return {
     live,
@@ -116,6 +116,8 @@ const ALL_PAGES = [
       resultDateBn: u.resultDate || 'ফলাফল প্রকাশ হলে এখান থেকে দেখা যাবে',
       resultDateEn: en.resultDate || u.resultDate || 'Result portal activates once published',
       resultUrl: u.resultUrl || u.officialUrl || u.applyUrl,
+      resultPdfUrl: u.resultPdfUrl || '',
+      resultLinks: u.resultLinks || [],
       unitsBn: u.units,
       unitsEn: en.units || u.units,
       eligibilityBn: u.eligibility,
@@ -153,6 +155,8 @@ const ALL_PAGES = [
       resultDateBn: p.resultDate || 'ফলাফল প্রকাশ হলে এখান থেকে দেখা যাবে',
       resultDateEn: pEn.resultDate || p.resultDate || 'Result portal activates once published',
       resultUrl: p.resultUrl || c.applyUrl,
+      resultPdfUrl: '',
+      resultLinks: [],
       unitsBn: `${c.short} অনার্স ভর্তি — ${p.units}`,
       unitsEn: `${c.short} Undergraduate Admission via ${p.short} — ${pEn.units || p.units}`,
       eligibilityBn: `${c.nameBn} (${c.city}) ২০২৬–২৭ সেশনে ${c.clusterName}-এর মাধ্যমে ভর্তি কার্যক্রম পরিচালনা করবে। ${p.eligibility}`,
@@ -255,6 +259,76 @@ for (const u of ALL_PAGES) {
       }
     ]
   };
+
+  const resultPdfSectionHtml = u.resultPdfUrl
+    ? `<section id="official-result-pdf" class="rounded-2xl border-2 border-emerald-400 bg-emerald-50/70 p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-700 text-white text-[10px] font-bold uppercase tracking-wide mb-1">Published Live • 20 Dec 2026</span>
+            <h2 class="text-base sm:text-lg font-extrabold text-emerald-950">📄 অফিসিয়াল রেজাল্ট PDF ও ফলাফল দেখার সকল ওয়েবসাইট</h2>
+            <p class="text-xs text-muted mt-0.5">স্মারক নং: ৫৯.১৪.০০০০.০০০.১০৩.৩১.০০০১.২৬.১৯৪১ • ২৬ পাতার স্ক্যান করা অফিসিয়াল DGME PDF (19.5 MB)</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a href="${esc(u.resultPdfUrl)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm">↗ নতুন ট্যাবে PDF খুলুন</a>
+            <a href="${esc(u.resultPdfUrl)}" download="MBBS-BDS-Result-2026-27-DGME.pdf" class="px-3.5 py-2 rounded-xl bg-white border border-emerald-300 text-emerald-900 hover:bg-emerald-100 text-xs font-bold">⬇ PDF ডাউনলোড (19.5 MB)</a>
+          </div>
+        </div>
+
+        ${(u.resultLinks && u.resultLinks.length) ? `
+          <div class="space-y-2">
+            <h3 class="text-xs font-bold uppercase tracking-wide text-emerald-900">🌐 ফলাফল দেখার সকল অফিসিয়াল ওয়েবসাইট</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+              ${u.resultLinks.map(l => `
+                <a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-white border border-emerald-200 hover:border-emerald-400 p-3 text-xs transition">
+                  <div class="font-bold text-ink">${esc(l.labelBn || l.label)}</div>
+                  <div class="text-[11px] font-mono text-emerald-700 mt-0.5 break-all">${esc(l.label)} ↗</div>
+                </a>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        <div class="rounded-xl border border-emerald-200 bg-white overflow-hidden">
+          <div class="px-3.5 py-2 bg-amber-50 border-b border-amber-200 text-[11px] text-amber-900 flex flex-wrap justify-between gap-2">
+            <span>১ম পাতায় মূল বিজ্ঞপ্তি, ভর্তির তারিখ ও SMS পুনঃনিরীক্ষণ নিয়ম; বাকি পাতায় নির্বাচিতদের তালিকা।</span>
+            <a href="${esc(u.resultPdfUrl)}" target="_blank" rel="noopener noreferrer" class="underline font-bold">মোবাইলে না দেখালে সরাসরি খুলুন ↗</a>
+          </div>
+          <iframe src="${esc(u.resultPdfUrl)}#view=FitH" title="${esc(u.short)} 2026-27 Result PDF" class="w-full h-[580px] border-0 bg-stone-100"></iframe>
+        </div>
+
+        ${u.slug === 'mbbs' ? `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="rounded-xl bg-white border border-indigo-200 p-3.5 space-y-1.5">
+              <h3 class="font-bold text-indigo-950">📩 ফল পুনঃনিরীক্ষণ (Re-scrutiny SMS: ২১–২৬ ডিসে ২০২৬)</h3>
+              <p class="text-muted">ফি: ১,০০০/- টাকা (অফেরতযোগ্য, টেলিটক প্রিপেইড সিম)</p>
+              <p class="font-mono text-ink bg-indigo-50 px-2.5 py-1.5 rounded-lg">১ম SMS: DGME &lt;Space&gt; RSC &lt;Space&gt; Roll No → 16222</p>
+              <p class="font-mono text-ink bg-indigo-50 px-2.5 py-1.5 rounded-lg">২য় SMS: DGME &lt;Space&gt; RSC &lt;Space&gt; YES &lt;Space&gt; PIN → 16222</p>
+            </div>
+            <div class="rounded-xl bg-white border border-amber-200 p-3.5 space-y-1.5">
+              <h3 class="font-bold text-amber-950">📅 গুরুত্বপূর্ণ তারিখ ও সরকারি আসন সংখ্যা</h3>
+              <ul class="space-y-1 text-ink">
+                <li>• সরকারি মেডিকেল (৪০ কলেজ): <strong>৫,২১৭ জন</strong> (পশ্চাৎপদ কোটা ৫৩টি)</li>
+                <li>• সরকারি ডেন্টাল ও ৮টি ইউনিট: <strong>৫৪০ জন</strong> (পশ্চাৎপদ কোটা ৫টি)</li>
+                <li>• সংরক্ষিত প্রার্থীদের সাক্ষাৎকার: <strong>২৪ ডিসে ২০২৬</strong> (মহাখালী DGHS)</li>
+                <li>• ভর্তির সময়সীমা: <strong>০৩ জানু – ১০ জানু ২০২৭</strong> (অফিস চলাকালীন)</li>
+              </ul>
+            </div>
+          </div>
+          <div class="rounded-xl bg-white border border-emerald-200 p-3.5 space-y-1.5 text-xs">
+            <h3 class="font-bold text-emerald-950">📋 ভর্তির সময় প্রয়োজনীয় কাগজপত্র (৭টি)</h3>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-1 text-ink">
+              <li>✓ ২০২৬–২৭ MBBS/BDS ভর্তি পরীক্ষার প্রবেশপত্র</li>
+              <li>✓ এইচএসসি পরীক্ষার মূল রেজিস্ট্রেশন কার্ড</li>
+              <li>✓ এসএসসি ও এইচএসসি একাডেমিক ট্রান্সক্রিপ্ট/নম্বরপত্র</li>
+              <li>✓ এসএসসি ও এইচএসসি মূল সনদ ও প্রশংসা পত্র (২০২৬ ব্যাচের HSC সনদ শিথিলযোগ্য)</li>
+              <li>✓ মেয়র/চেয়ারম্যান/ওয়ার্ড কমিশনার প্রদত্ত মূল নাগরিক সনদপত্র</li>
+              <li>✓ চার কপি সদ্য তোলা পাসপোর্ট সাইজের সত্যায়িত রঙিন ছবি</li>
+              <li>✓ উপজাতীয়/পার্বত্য কোটার ক্ষেত্রে সার্কেল চীফ/গোত্র প্রধান ও ডিসি সনদপত্র</li>
+            </ul>
+          </div>
+        ` : ''}
+      </section>`
+    : '';
 
   const clusterMembersHtml = (u.constituents && u.constituents.length)
     ? `<div class="bg-paper border border-line rounded-xl p-4 space-y-2">
@@ -417,6 +491,8 @@ for (const u of ALL_PAGES) {
           </section>
         </div>
 
+        ${resultPdfSectionHtml}
+
         ${clusterMembersHtml}
       </div>
 
@@ -478,7 +554,7 @@ for (const u of ALL_PAGES) {
 }
 
 // Generate expanded clean sitemap.xml covering all 59 canonical URLs
-const today = '2026-12-15';
+const today = '2026-12-20';
 const sitemapUrls = [
   { loc: `${ORIGIN}/`, freq: 'daily', priority: '1.0' },
   { loc: `${ORIGIN}/?tab=circulars`, freq: 'daily', priority: '0.95' },

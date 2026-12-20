@@ -108,7 +108,7 @@
             "name": "When are the 2026–27 Medical (MBBS & BDS), AFMC, and GST admission dates?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "DGME Government & Private Medical and Dental (MBBS & BDS) admit card download runs 14–17 December 2026 for the 18 December exam. AFMC runs 29 Nov 2026 – 4 Jan 2027 (exam 15 Jan). GST Cluster applications run 15 Dec 2026 – 15 Jan 2027."
+              "text": "DGME Government & Private Medical and Dental (MBBS & BDS) 2026–27 admission test results were published on 20 December 2026 (5,217 govt MBBS & 540 govt BDS seats selected; admission 3–10 Jan 2027; re-scrutiny 21–26 Dec 2026). Check results via result.dghs.gov.bd/mbbs, dgme.gov.bd, dghs.gov.bd, mefwd.gov.bd, dgme.teletalk.com.bd, or the official 26-page Result PDF hosted directly on Admission Helpline."
             }
           },
           {
@@ -314,6 +314,9 @@
           </div>
         </div>
 
+        <!-- Live Highlight Banner: MBBS & BDS 2026-27 Result Published -->
+        <div id="medical-result-live-banner"></div>
+
         <!-- Search + Filters Card -->
         <div class="bg-white border border-line rounded-2xl p-4 sm:p-5 space-y-4 shadow-sm">
           <div class="flex flex-col xl:flex-row gap-3 items-stretch xl:items-center justify-between">
@@ -433,7 +436,7 @@
               </details>
               <details class="rounded-xl bg-paper border border-line p-3">
                 <summary class="font-bold text-ink cursor-pointer">When are the 2026–27 Medical (MBBS &amp; BDS), AFMC, and GST admission dates?</summary>
-                <p class="text-muted mt-1.5 leading-relaxed">DGME Medical &amp; Dental (MBBS &amp; BDS) admit cards are live 14–17 Dec 2026 for the 18 Dec exam. AFMC runs 29 Nov – 4 Jan 2027 (exam 15 Jan). GST Cluster runs 15 Dec 2026 – 15 Jan 2027.</p>
+                <p class="text-muted mt-1.5 leading-relaxed">DGME Medical &amp; Dental (MBBS &amp; BDS) 2026–27 results were published on 20 Dec 2026 (5,217 govt MBBS &amp; 540 govt BDS seats selected). Check on result.dghs.gov.bd/mbbs, dgme.gov.bd, dghs.gov.bd, mefwd.gov.bd, dgme.teletalk.com.bd, or view the official 26-page PDF directly here.</p>
               </details>
               <details class="rounded-xl bg-paper border border-line p-3">
                 <summary class="font-bold text-ink cursor-pointer">Where can candidates download Admit Cards and check published results?</summary>
@@ -710,6 +713,11 @@
     </div>
   </div>
 
+  <!-- ==================== RESULT PDF VIEWER & OFFICIAL LINKS MODAL ==================== -->
+  <div id="result-pdf-modal" class="hidden fixed inset-0 z-[60] bg-black/65 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 no-print" onclick="if(event.target===this) closeResultPdfModal()">
+    <div id="result-pdf-modal-content" class="bg-white border border-line rounded-2xl max-w-6xl w-full h-[94vh] flex flex-col overflow-hidden shadow-2xl"></div>
+  </div>
+
   <!-- ==================== SEPARATED ADMIN SITE (?site=admin) ==================== -->
   <div id="admin-shell" class="hidden min-h-screen bg-paper flex flex-col">
     <!-- Admin Lock Screen -->
@@ -779,7 +787,7 @@
 
     const SITE_ORIGIN = 'https://admissionhelpline.vercel.app';
     const STORAGE_KEYS = {
-      UNIVERSITIES: 'ah_universities_v6',
+      UNIVERSITIES: 'ah_universities_v7',
       CONFIG: 'ah_config_v2',
       STUDENT: 'ah_student_profile_v1',
       SYNCED_RECORDS: 'ah_synced_records_v1',
@@ -1046,7 +1054,7 @@
       bup: { units: 'FST, FASS, FBS, FSSS', examDate: '16–23 January 2027 (Faculty-wise)', fee: 'BDT 1,200 (per faculty)', admitNote: 'Expected ~1 week before unit exam', resultDate: 'Published after exam on bup.edu.bd', eligibility: 'FST (Science): Total GPA 9.00 (min 4.00 each in SSC & HSC). FBS/FASS/FSSS: Total GPA 8.00–8.50. Admission test conducted in English medium.' },
       du: { units: 'Science (A), Arts & Law (B), Business (C), Fine Arts (Cha), IBA', examDate: '5 Dec (IBA Held), 12 Dec (Sci Held), 19 Dec (Arts), 22 Dec (Fine Arts), 26 Dec 2026 (Bus)', fee: 'BDT 1,200 (Sci/Arts/Bus), BDT 1,400 (Fine Arts), BDT 1,500 (IBA)', admitNote: 'Live Download (Unit-wise through Dec 26)', resultDate: 'IBA BBA Written Result Published 13 Dec 2026 (167 qualified; Viva 17 Dec); Sci/Arts/Bus after exams', eligibility: 'Extended application closed 28 Nov 2026. Admit cards active per unit; IBA BBA written results live on iba-du.edu & admission.eis.du.ac.bd.' },
       buet: { units: 'Group Ka (Engineering) & Group Kha (Engineering + Architecture)', examDate: '1 February 2027 (Selection Test)', fee: 'BDT 1,300 (A) / 1,500 (B)', admitNote: 'After 16 Jan 2027 top-10,000 shortlist', resultDate: 'After 1 Feb 2027 admission test', eligibility: 'Min GPA 4.00 in SSC and GPA 5.00 in HSC with A+ in Higher Math, Physics & Chemistry. Fee deadline: 8 Jan 2027; shortlist 16 Jan 2027.' },
-      mbbs: { units: 'Combined National MBBS & BDS Admission Test (Govt & Private Medical & Dental Colleges - DGME)', examDate: '18 December 2026 (10:00 AM – 11:15 AM)', fee: 'BDT 1,000 (Closed)', admitNote: 'LIVE 14–17 Dec 2026 (Colour A4 Print Mandatory)', resultDate: 'Published after 18 Dec 2026 exam on dgme.gov.bd', eligibility: 'Government & Private Medical (MBBS) and Dental (BDS) share one combined DGME exam on 18 Dec 2026. Admit card download open 14–17 Dec via dgme.teletalk.com.bd.' },
+      mbbs: { units: 'Combined National MBBS & BDS Admission Test (Govt & Private Medical & Dental Colleges - DGME)', examDate: '18 December 2026 (Held)', fee: 'BDT 1,000 (Closed)', admitNote: 'Window ended (14–17 Dec 2026; Exam held 18 Dec)', resultDate: 'PUBLISHED 20 Dec 2026 ✓ (5,217 Govt MBBS & 540 Govt BDS selected; Admission 3–10 Jan 2027; Re-scrutiny 21–26 Dec)', eligibility: '2026–27 DGME MBBS & BDS results officially published on 20 Dec 2026 (Memo: 59.14.0000.000.103.31.0001.26.1941). Check via result.dghs.gov.bd/mbbs, dgme.gov.bd, dghs.gov.bd, mefwd.gov.bd, dgme.teletalk.com.bd, or the official 26-page Result PDF.' },
       gst: {
         units: 'Unit C (Business), Unit B (Humanities), Unit A (Science), Arch Drawing',
         examDate: '19 Mar (Unit C), 20 Mar (Unit B), 27 Mar 2027 (Unit A & Arch 3 PM)',
@@ -1178,19 +1186,27 @@
         units: 'সমন্বিত জাতীয় MBBS ও BDS ভর্তি পরীক্ষা (সরকারি ও বেসরকারি মেডিকেল ও ডেন্টাল)',
         startDate: '2026-11-25',
         lastDate: '2026-12-03',
-        examDate: '১৮ ডিসেম্বর ২০২৬ (সকাল ১০:০০–১১:১৫)',
+        examDate: '১৮ ডিসেম্বর ২০২৬ (অনুষ্ঠিত)',
         fee: '১,০০০ টাকা (আবেদন সমাপ্ত)',
         admitStartDate: '2026-12-14',
         admitEndDate: '2026-12-17',
-        admitNote: '১৪–১৭ ডিসে ২০২৬ (A4 কাগজে রঙিন প্রিন্ট বাধ্যতামূলক)',
+        admitNote: '১৪–১৭ ডিসে ২০২৬ (সমাপ্ত; পরীক্ষা ১৮ ডিসে অনুষ্ঠিত)',
         admitUrl: 'https://dgme.teletalk.com.bd/',
-        resultStatus: 'pending',
-        resultDate: '১৮ ডিসে ২০২৬ পরীক্ষার পর dgme.gov.bd-তে প্রকাশিত হবে',
-        resultUrl: 'https://dgme.gov.bd/',
+        resultStatus: 'published',
+        resultDate: '২০ ডিসে ২০২৬ প্রকাশিত ✓ (৫,২১৭ MBBS ও ৫৪০ BDS সরকারি নির্বাচিত; ভর্তি ৩–১০ জানু ২০২৭)',
+        resultUrl: 'https://result.dghs.gov.bd/mbbs',
+        resultPdfUrl: '/assets/results/mbbs-bds-result-2026-27.pdf',
+        resultLinks: [
+          { label: 'result.dghs.gov.bd/mbbs', labelBn: 'DGHS রেজাল্ট পোর্টাল (সরাসরি রোল)', url: 'https://result.dghs.gov.bd/mbbs' },
+          { label: 'dgme.gov.bd', labelBn: 'স্বাস্থ্য শিক্ষা অধিদপ্তর (DGME)', url: 'https://www.dgme.gov.bd/' },
+          { label: 'dghs.gov.bd', labelBn: 'স্বাস্থ্য অধিদপ্তর (DGHS)', url: 'https://www.dghs.gov.bd/' },
+          { label: 'mefwd.gov.bd', labelBn: 'স্বাস্থ্য শিক্ষা ও পরিবার কল্যাণ বিভাগ (MEFWD)', url: 'https://www.mefwd.gov.bd/' },
+          { label: 'dgme.teletalk.com.bd', labelBn: 'টেলিটক বাংলাদেশ (DGME Teletalk)', url: 'https://dgme.teletalk.com.bd/' }
+        ],
         applyUrl: 'https://dgme.teletalk.com.bd/',
-        officialUrl: 'https://dgme.gov.bd/',
-        pdfUrl: 'https://dgme.gov.bd/',
-        eligibility: '২০২৬–২৭ শিক্ষাবর্ষে MBBS ও BDS সমন্বিত পরীক্ষা ১৮ ডিসে ২০২৬ অনুষ্ঠিত হবে। প্রবেশপত্র ডাউনলোড এখন চলমান (১৪–১৭ ডিসে); অবশ্যই রঙিন প্রিন্ট নিতে হবে।'
+        officialUrl: 'https://www.dgme.gov.bd/',
+        pdfUrl: '/assets/results/mbbs-bds-result-2026-27.pdf',
+        eligibility: '২০২৬–২৭ শিক্ষাবর্ষের MBBS ও BDS ভর্তি পরীক্ষার ফলাফল ২০ ডিসেম্বর ২০২৬ প্রকাশিত হয়েছে (স্মারক নং: ৫৯.১৪.০০০০.০০০.১০৩.৩১.০০০১.২৬.১৯৪১)। ৪০টি সরকারি মেডিকেল কলেজে ৫,২১৭ জন (সংরক্ষিত ৫৩) এবং ঢাকা ডেন্টাল ও ৮টি ডেন্টাল ইউনিটে ৫৪০ জন (সংরক্ষিত ৫) প্রাথমিকভাবে নির্বাচিত। ভর্তির সময়: ০৩–১০ জানুয়ারি ২০২৭; পুনঃনিরীক্ষণ: ২১–২৬ ডিসেম্বর ২০২৬।'
       },
       {
         id: 'jnu',
@@ -3747,7 +3763,299 @@
       renderCirculars();
     }
 
+    const MEDICAL_RESULT_2026 = {
+      pdfUrl: '/assets/results/mbbs-bds-result-2026-27.pdf',
+      pdfDownloadName: 'MBBS-BDS-Result-2026-27-DGME.pdf',
+      pdfSizeLabel: '19.5 MB',
+      pdfPagesBn: '২৬ পাতা',
+      pdfPagesEn: '26 Pages',
+      publishedDateBn: '২০ ডিসেম্বর ২০২৬',
+      publishedDateEn: '20 Dec 2026',
+      memoBn: '৫৯.১৪.০০০০.০০০.১০৩.৩১.০০০১.২৬.১৯৪১',
+      memoEn: '59.14.0000.000.103.31.0001.26.1941',
+      portals: [
+        {
+          label: 'result.dghs.gov.bd/mbbs',
+          titleBn: 'DGHS রেজাল্ট পোর্টাল',
+          titleEn: 'DGHS Result Portal',
+          descBn: 'রোল নম্বর দিয়ে সরাসরি মার্কস ও ফলাফল দেখুন',
+          descEn: 'Check individual marks & status using roll number',
+          url: 'https://result.dghs.gov.bd/mbbs',
+          primary: true
+        },
+        {
+          label: 'dgme.gov.bd',
+          titleBn: 'স্বাস্থ্য শিক্ষা অধিদপ্তর (DGME)',
+          titleEn: 'Directorate General of Medical Education',
+          descBn: 'মূল বিজ্ঞপ্তি ও নির্বাচিত প্রার্থীদের PDF তালিকা',
+          descEn: 'Official notice & provisionally selected PDF list',
+          url: 'https://www.dgme.gov.bd/'
+        },
+        {
+          label: 'dghs.gov.bd',
+          titleBn: 'স্বাস্থ্য অধিদপ্তর (DGHS)',
+          titleEn: 'Directorate General of Health Services',
+          descBn: 'ফলাফল ও ভর্তি সংক্রান্ত অফিসিয়াল নোটিশ',
+          descEn: 'Official health directorate result announcements',
+          url: 'https://www.dghs.gov.bd/'
+        },
+        {
+          label: 'mefwd.gov.bd',
+          titleBn: 'স্বাস্থ্য শিক্ষা ও পরিবার কল্যাণ বিভাগ (MEFWD)',
+          titleEn: 'Medical Education & Family Welfare Division',
+          descBn: 'মন্ত্রণালয় পোর্টালের ফলাফল বিজ্ঞপ্তি',
+          descEn: 'Ministry division portal publication',
+          url: 'https://www.mefwd.gov.bd/'
+        },
+        {
+          label: 'dgme.teletalk.com.bd',
+          titleBn: 'টেলিটক বাংলাদেশ (DGME Teletalk)',
+          titleEn: 'Teletalk Bangladesh DGME Portal',
+          descBn: 'আবেদন, প্রবেশপত্র ও ফলাফল পোর্টাল',
+          descEn: 'Application, admit card & result portal',
+          url: 'https://dgme.teletalk.com.bd/'
+        }
+      ],
+      docsBn: [
+        '২০২৬–২০২৭ শিক্ষাবর্ষ এমবিবিএস এবং বিডিএস ভর্তি পরীক্ষার প্রবেশপত্র',
+        'এইচএসসি পরীক্ষার মূল রেজিস্ট্রেশন কার্ড',
+        'এসএসসি ও এইচএসসি বা সমমান পরীক্ষার একাডেমিক ট্রান্সক্রিপ্ট / নম্বরপত্র',
+        'এসএসসি ও এইচএসসি বা সমমান পাসের মূল সনদপত্র ও প্রশংসা পত্র (২০২৬ সালে উত্তীর্ণদের ক্ষেত্রে এইচএসসি মূল সনদ সাময়িকভাবে শিথিলযোগ্য)',
+        'সিটি কর্পোরেশনের মেয়র / পৌরসভা / ইউনিয়ন চেয়ারম্যান / ওয়ার্ড কমিশনার প্রদত্ত মূল নাগরিক সনদপত্র',
+        'চার কপি সদ্য তোলা পাসপোর্ট সাইজের সত্যায়িত রঙিন ছবি',
+        'উপজাতীয় / পার্বত্য কোটার ক্ষেত্রে সার্কেল চীফ / গোত্র প্রধান ও জেলা প্রশাসক প্রদত্ত মূল সনদপত্র'
+      ],
+      docsEn: [
+        '2026–27 MBBS & BDS Admission Test Admit Card',
+        'Original HSC Registration Card',
+        'SSC & HSC (or equivalent) Academic Transcripts / Marksheets',
+        'Original SSC & HSC Pass Certificates & Testimonial (original HSC cert temporarily relaxed for 2026 batch)',
+        'Original Citizenship Certificate (Mayor / Chairman / Ward Commissioner)',
+        'Four recent passport-size attested colour photographs',
+        'For Tribal / Hill Tracts quota: Original Circle Chief / Tribal Chief & DC certificates'
+      ]
+    };
+
+    function renderMedicalResultBanner() {
+      const host = document.getElementById('medical-result-live-banner');
+      if (!host) return;
+      const en = isEn();
+      host.innerHTML = `
+        <div class="relative overflow-hidden rounded-2xl border-2 border-emerald-400 bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-900 text-white p-5 sm:p-6 shadow-lg">
+          <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-emerald-400/10 blur-2xl pointer-events-none"></div>
+          <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div class="space-y-3 max-w-3xl">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-100 text-[11px] font-bold uppercase tracking-wide">
+                  <span class="w-2 h-2 rounded-full bg-emerald-300 animate-ping"></span>
+                  ${en ? 'RESULT PUBLISHED LIVE • 20 DEC 2026' : 'ফলাফল প্রকাশিত হয়েছে • ২০ ডিসেম্বর ২০২৬'}
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-emerald-50 text-[11px] font-semibold">
+                  ${en ? 'Official DGME Notice • 26-Page PDF' : 'অফিসিয়াল DGME বিজ্ঞপ্তি • ২৬ পাতার PDF'}
+                </span>
+              </div>
+
+              <h2 class="text-xl sm:text-2xl font-extrabold leading-snug tracking-tight">
+                ${en
+                  ? 'Medical &amp; Dental (MBBS &amp; BDS) 2026–27 Admission Result Live!'
+                  : 'মেডিকেল ও ডেন্টাল (MBBS ও BDS) ২০২৬–২৭ ভর্তি পরীক্ষার ফলাফল প্রকাশিত!'}
+              </h2>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                <div class="rounded-xl bg-white/10 border border-white/15 px-3 py-2">
+                  <div class="text-emerald-200 text-[10.5px] font-semibold">${en ? 'Govt MBBS Selected' : 'সরকারি MBBS নির্বাচিত'}</div>
+                  <div class="font-extrabold text-sm sm:text-base tabular-nums">${en ? '5,217' : '৫,২১৭ জন'}</div>
+                </div>
+                <div class="rounded-xl bg-white/10 border border-white/15 px-3 py-2">
+                  <div class="text-emerald-200 text-[10.5px] font-semibold">${en ? 'Govt BDS Selected' : 'সরকারি BDS নির্বাচিত'}</div>
+                  <div class="font-extrabold text-sm sm:text-base tabular-nums">${en ? '540' : '৫৪০ জন'}</div>
+                </div>
+                <div class="rounded-xl bg-white/10 border border-white/15 px-3 py-2">
+                  <div class="text-emerald-200 text-[10.5px] font-semibold">${en ? 'Admission Window' : 'ভর্তির সময়সীমা'}</div>
+                  <div class="font-bold text-xs sm:text-sm">${en ? '3–10 Jan 2027' : '৩–১০ জানু ২০২৭'}</div>
+                </div>
+                <div class="rounded-xl bg-white/10 border border-white/15 px-3 py-2">
+                  <div class="text-emerald-200 text-[10.5px] font-semibold">${en ? 'Re-scrutiny (SMS)' : 'পুনঃনিরীক্ষণ (SMS)'}</div>
+                  <div class="font-bold text-xs sm:text-sm">${en ? '21–26 Dec 2026' : '২১–২৬ ডিসে ২০২৬'}</div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                <span class="text-[11px] font-bold text-emerald-200 mr-1">${en ? 'Official Sites:' : 'ফলাফল দেখার সব সাইট:'}</span>
+                ${MEDICAL_RESULT_2026.portals.map(p => `
+                  <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition ${
+                    p.primary
+                      ? 'bg-emerald-400 text-emerald-950 hover:bg-emerald-300 font-bold'
+                      : 'bg-white/15 text-white hover:bg-white/25 border border-white/20'
+                  }">${escapeHtml(p.label)} ↗</a>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0 lg:w-64">
+              <button type="button" onclick="openResultPdfModal('mbbs', 'pdf')" class="w-full px-4 py-3 rounded-xl bg-white text-emerald-950 hover:bg-emerald-50 font-extrabold text-sm shadow-md transition flex items-center justify-center gap-2">
+                <span>${en ? '📄 View Result PDF' : '📄 রেজাল্ট PDF দেখুন'}</span>
+              </button>
+              <a href="${MEDICAL_RESULT_2026.pdfUrl}" download="${MEDICAL_RESULT_2026.pdfDownloadName}" class="w-full px-4 py-2.5 rounded-xl bg-emerald-600/90 hover:bg-emerald-500 border border-emerald-300/40 text-white font-bold text-xs text-center transition">
+                ${en ? `⬇ Download PDF (${MEDICAL_RESULT_2026.pdfSizeLabel})` : `⬇ PDF ডাউনলোড (${MEDICAL_RESULT_2026.pdfSizeLabel})`}
+              </a>
+              <div class="flex gap-2">
+                <button type="button" onclick="openResultPdfModal('mbbs', 'info')" class="flex-1 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-[11px] font-bold transition">
+                  ${en ? 'SMS &amp; Docs' : 'SMS ও কাগজপত্র'}
+                </button>
+                <button type="button" onclick="openCircularModal('mbbs')" class="flex-1 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-[11px] font-bold transition">
+                  ${en ? 'Full Details' : 'বিস্তারিত'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    let activeResultPdfTab = 'pdf';
+
+    function openResultPdfModal(uniId = 'mbbs', defaultTab = 'pdf') {
+      const u = universities.find(item => item.id === uniId);
+      const pdfUrl = (u && u.resultPdfUrl) || MEDICAL_RESULT_2026.pdfUrl;
+      activeResultPdfTab = defaultTab === 'info' ? 'info' : 'pdf';
+      const en = isEn();
+      const modal = document.getElementById('result-pdf-modal');
+      const content = document.getElementById('result-pdf-modal-content');
+      if (!modal || !content) return;
+
+      content.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3.5 bg-emerald-950 text-white border-b border-emerald-800 shrink-0">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-100 text-[10px] font-bold uppercase">${en ? 'OFFICIAL PUBLISHED RESULT' : 'অফিসিয়াল প্রকাশিত ফলাফল'}</span>
+              <span class="text-[11px] text-emerald-200 font-mono">${en ? 'Memo:' : 'স্মারক:'} ${escapeHtml(en ? MEDICAL_RESULT_2026.memoEn : MEDICAL_RESULT_2026.memoBn)}</span>
+            </div>
+            <h2 class="text-base sm:text-lg font-extrabold truncate mt-0.5">
+              ${en ? 'MBBS &amp; BDS 2026–27 Admission Test Result (DGME Official PDF)' : '২০২৬–২৭ MBBS ও BDS ভর্তি পরীক্ষার ফলাফল (DGME অফিসিয়াল PDF)'}
+            </h2>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <a href="${escapeHtml(pdfUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-bold transition">${en ? '↗ Full Tab' : '↗ নতুন ট্যাবে খুলুন'}</a>
+            <a href="${escapeHtml(pdfUrl)}" download="${MEDICAL_RESULT_2026.pdfDownloadName}" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-emerald-950 text-xs font-extrabold transition">${en ? `⬇ Download (${MEDICAL_RESULT_2026.pdfSizeLabel})` : `⬇ ডাউনলোড (${MEDICAL_RESULT_2026.pdfSizeLabel})`}</a>
+            <button type="button" onclick="closeResultPdfModal()" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center transition" aria-label="Close">✕</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-2.5 bg-paper border-b border-line shrink-0">
+          <div class="inline-flex rounded-xl bg-white border border-line p-0.5">
+            <button type="button" id="res-tab-pdf" onclick="switchResultPdfTab('pdf')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition">${en ? `📄 Result PDF (${MEDICAL_RESULT_2026.pdfPagesEn})` : `📄 রেজাল্ট PDF (${MEDICAL_RESULT_2026.pdfPagesBn})`}</button>
+            <button type="button" id="res-tab-info" onclick="switchResultPdfTab('info')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition">${en ? '🌐 Sites, Re-scrutiny SMS &amp; Docs' : '🌐 সাইটসমূহ, SMS পুনঃনিরীক্ষণ ও কাগজপত্র'}</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            ${MEDICAL_RESULT_2026.portals.slice(0, 3).map(p => `
+              <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-md bg-white border border-emerald-200 text-emerald-800 hover:bg-emerald-50 text-[11px] font-semibold">${escapeHtml(p.label)} ↗</a>
+            `).join('')}
+          </div>
+        </div>
+
+        <div id="res-pane-pdf" class="flex-1 flex flex-col min-h-0 bg-stone-100">
+          <div class="px-4 py-1.5 bg-amber-50 border-b border-amber-200 text-[11px] text-amber-900 flex flex-wrap items-center justify-between gap-2 shrink-0">
+            <span>${en
+              ? `Scanned official DGME PDF (${MEDICAL_RESULT_2026.pdfPagesEn}, ${MEDICAL_RESULT_2026.pdfSizeLabel}) — Page 1: Notice, Dates &amp; SMS Rules; Pages 2–26: Selected candidates list.`
+              : `স্ক্যান করা অফিসিয়াল DGME PDF (${MEDICAL_RESULT_2026.pdfPagesBn}, ${MEDICAL_RESULT_2026.pdfSizeLabel}) — ১ম পাতায় বিজ্ঞপ্তি ও SMS নিয়ম; বাকি পাতায় নির্বাচিতদের তালিকা।`}</span>
+            <a href="${escapeHtml(pdfUrl)}" target="_blank" rel="noopener noreferrer" class="font-bold underline text-amber-950">${en ? 'Not showing on mobile? Open PDF directly ↗' : 'মোবাইলে না দেখালে সরাসরি PDF খুলুন ↗'}</a>
+          </div>
+          <iframe id="result-pdf-iframe" src="${escapeHtml(pdfUrl)}#view=FitH" title="MBBS and BDS 2026-27 Result PDF" class="w-full flex-1 border-0 bg-stone-200"></iframe>
+        </div>
+
+        <div id="res-pane-info" class="hidden flex-1 overflow-y-auto p-4 sm:p-6 bg-white space-y-5">
+          <div class="space-y-2.5">
+            <h3 class="text-sm font-extrabold text-ink uppercase tracking-wide">${en ? '🌐 All Official Result Checking Websites' : '🌐 ফলাফল দেখার সকল অফিসিয়াল ওয়েবসাইট'}</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              ${MEDICAL_RESULT_2026.portals.map(p => `
+                <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" class="rounded-xl border ${p.primary ? 'border-emerald-400 bg-emerald-50' : 'border-line bg-paper'} p-3.5 hover:shadow-md transition flex flex-col justify-between gap-1.5">
+                  <div>
+                    <div class="text-xs font-extrabold ${p.primary ? 'text-emerald-900' : 'text-ink'}">${escapeHtml(en ? p.titleEn : p.titleBn)}</div>
+                    <div class="text-[11px] font-mono text-emerald-700 mt-0.5 break-all">${escapeHtml(p.label)} ↗</div>
+                  </div>
+                  <p class="text-[11px] text-muted">${escapeHtml(en ? p.descEn : p.descBn)}</p>
+                </a>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="rounded-xl border border-indigo-200 bg-indigo-50/60 p-4 space-y-2.5">
+              <h3 class="text-sm font-extrabold text-indigo-950">${en ? '📩 Re-Scrutiny (ফল পুনঃনিরীক্ষণ) via Teletalk SMS' : '📩 ভর্তি পরীক্ষার ফল পুনঃনিরীক্ষণ (Teletalk SMS)'}</h3>
+              <p class="text-xs text-ink">${en
+                ? 'Window: <strong>21–26 Dec 2026</strong> • Fee: <strong>BDT 1,000</strong> (non-refundable, any Teletalk prepaid mobile).'
+                : 'সময়সীমা: <strong>২১–২৬ ডিসেম্বর ২০২৬</strong> • ফি: <strong>১,০০০/- টাকা</strong> (অফেরতযোগ্য, যেকোনো টেলিটক প্রিপেইড সিম)।'}</p>
+              <div class="space-y-2 text-xs">
+                <div class="rounded-lg bg-white border border-indigo-200 p-2.5 flex items-center justify-between gap-2">
+                  <div>
+                    <div class="text-[10.5px] font-bold text-indigo-700">${en ? '1st SMS → Send to 16222' : '১ম SMS → পাঠান 16222 নম্বরে'}</div>
+                    <code class="font-mono font-bold text-ink">DGME RSC &lt;Roll No&gt;</code>
+                  </div>
+                  <button type="button" onclick="copyText('DGME RSC ', '1st SMS format')" class="px-2.5 py-1 rounded-md bg-indigo-600 text-white text-[10.5px] font-bold shrink-0">${en ? 'Copy' : 'কপি'}</button>
+                </div>
+                <div class="rounded-lg bg-white border border-indigo-200 p-2.5 flex items-center justify-between gap-2">
+                  <div>
+                    <div class="text-[10.5px] font-bold text-indigo-700">${en ? '2nd SMS → Send to 16222' : '২য় SMS → পাঠান 16222 নম্বরে'}</div>
+                    <code class="font-mono font-bold text-ink">DGME RSC YES &lt;PIN&gt;</code>
+                  </div>
+                  <button type="button" onclick="copyText('DGME RSC YES ', '2nd SMS format')" class="px-2.5 py-1 rounded-md bg-indigo-600 text-white text-[10.5px] font-bold shrink-0">${en ? 'Copy' : 'কপি'}</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-amber-200 bg-amber-50/70 p-4 space-y-2">
+              <h3 class="text-sm font-extrabold text-amber-950">${en ? '📅 Admission &amp; Quota Schedule' : '📅 নির্বাচিতদের ভর্তি ও কোটা সাক্ষাৎকার'}</h3>
+              <ul class="text-xs text-ink space-y-1.5 leading-relaxed">
+                <li>• <strong>${en ? 'Govt MBBS Selected:' : 'সরকারি মেডিকেল (MBBS):'}</strong> ${en ? '5,217 candidates across 40 colleges (53 reserved seats).' : '৪০টি সরকারি মেডিকেল কলেজে ৫,২১৭ জন (পশ্চাৎপদ কোটা ৫৩টি)।'}</li>
+                <li>• <strong>${en ? 'Govt BDS Selected:' : 'সরকারি ডেন্টাল (BDS):'}</strong> ${en ? '540 candidates across Dhaka Dental &amp; 8 dental units (5 reserved).' : 'ঢাকা ডেন্টাল কলেজ ও ৮টি ইউনিটে ৫৪০ জন (পশ্চাৎপদ কোটা ৫টি)।'}</li>
+                <li>• <strong>${en ? 'Reserved Quota Viva:' : 'সংরক্ষিত প্রার্থীদের সাক্ষাৎকার:'}</strong> ${en ? '24 Dec 2026 (Old DGHS Building, 3rd floor, Mohakhali).' : '২৪ ডিসেম্বর ২০২৬ (স্বাস্থ্য অধিদপ্তরের পুরাতন ভবনের ৩য় তলা, মহাখালী)।'}</li>
+                <li>• <strong>${en ? 'Admission Period:' : 'ভর্তির সময়সীমা:'}</strong> ${en ? '3 Jan 2027 – 10 Jan 2027 (office hours).' : '০৩ জানুয়ারি ২০২৭ – ১০ জানুয়ারি ২০২৭ (অফিস চলাকালীন সময়)।'}</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4 space-y-2">
+            <h3 class="text-sm font-extrabold text-emerald-950">${en ? '📋 Required Documents During Admission (7 Items)' : '📋 ভর্তির সময় প্রয়োজনীয় কাগজপত্র (৭টি)'}</h3>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-ink leading-relaxed">
+              ${(en ? MEDICAL_RESULT_2026.docsEn : MEDICAL_RESULT_2026.docsBn).map(d => `<li class="flex items-start gap-1.5"><span class="text-emerald-700 font-bold">✓</span><span>${escapeHtml(d)}</span></li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      `;
+
+      switchResultPdfTab(activeResultPdfTab);
+      modal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function switchResultPdfTab(tab) {
+      activeResultPdfTab = tab === 'info' ? 'info' : 'pdf';
+      const pdfPane = document.getElementById('res-pane-pdf');
+      const infoPane = document.getElementById('res-pane-info');
+      const pdfBtn = document.getElementById('res-tab-pdf');
+      const infoBtn = document.getElementById('res-tab-info');
+      if (!pdfPane || !infoPane || !pdfBtn || !infoBtn) return;
+
+      const isPdf = activeResultPdfTab === 'pdf';
+      pdfPane.classList.toggle('hidden', !isPdf);
+      infoPane.classList.toggle('hidden', isPdf);
+      pdfBtn.className = `px-3 py-1.5 rounded-lg text-xs font-bold transition ${isPdf ? 'bg-emerald-700 text-white shadow-sm' : 'text-muted hover:text-ink'}`;
+      infoBtn.className = `px-3 py-1.5 rounded-lg text-xs font-bold transition ${!isPdf ? 'bg-emerald-700 text-white shadow-sm' : 'text-muted hover:text-ink'}`;
+    }
+
+    function closeResultPdfModal() {
+      const modal = document.getElementById('result-pdf-modal');
+      const iframe = document.getElementById('result-pdf-iframe');
+      if (iframe) iframe.src = 'about:blank';
+      if (modal) modal.classList.add('hidden');
+      if (!uiState.openModalUniId) {
+        document.body.classList.remove('overflow-hidden');
+      }
+    }
+
     function renderCirculars() {
+      renderMedicalResultBanner();
       renderFilterBars();
       const todayStr = getTodayDhaka();
       document.getElementById('today-dhaka-label').textContent = formatBnDate(todayStr);
@@ -3963,13 +4271,19 @@
                 }">
                   ${escapeHtml(u.admit.state === 'available' ? t('admitDownloadBtn') : t('admitInfoBtn'))}
                 </a>
-                <a href="${escapeHtml(u.result.url)}" target="_blank" rel="noopener noreferrer" class="flex-1 px-2.5 py-2 rounded-xl text-center text-[11px] font-bold border transition ${
-                  u.result.published
-                    ? 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600 shadow-sm'
-                    : 'bg-white hover:bg-stone-50 text-ink border-line'
-                }">
-                  ${escapeHtml(u.result.published ? t('resultViewBtn') : t('resultCheckBtn'))}
-                </a>
+                ${u.resultPdfUrl ? `
+                  <button type="button" onclick="openResultPdfModal('${escapeHtml(u.id)}')" class="flex-1 px-2.5 py-2 rounded-xl text-center text-[11px] font-bold border transition bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600 shadow-sm">
+                    ${isEn() ? '📄 Result PDF' : '📄 রেজাল্ট PDF'}
+                  </button>
+                ` : `
+                  <a href="${escapeHtml(u.result.url)}" target="_blank" rel="noopener noreferrer" class="flex-1 px-2.5 py-2 rounded-xl text-center text-[11px] font-bold border transition ${
+                    u.result.published
+                      ? 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600 shadow-sm'
+                      : 'bg-white hover:bg-stone-50 text-ink border-line'
+                  }">
+                    ${escapeHtml(u.result.published ? t('resultViewBtn') : t('resultCheckBtn'))}
+                  </a>
+                `}
               </div>
               <!-- Action Buttons -->
               <div class="flex items-center gap-2">
@@ -4110,18 +4424,33 @@
             </div>
 
             <div class="rounded-xl ${resultInfo.published ? 'bg-emerald-50 border-emerald-300' : 'bg-paper border-line'} border p-4 flex flex-col justify-between gap-2.5">
-              <div class="space-y-1">
+              <div class="space-y-2">
                 <div class="flex items-center justify-between gap-2">
                   <h3 class="text-xs font-bold ${resultInfo.published ? 'text-emerald-900' : 'text-ink'} uppercase">${escapeHtml(t('modalResultHeading'))}</h3>
                   <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${resultInfo.published ? 'bg-emerald-600 text-white' : 'bg-stone-200 text-stone-700'}">${resultInfo.published ? (isEn() ? 'Published ✓' : 'প্রকাশিত ✓') : (isEn() ? 'Pending' : 'অপ্রকাশিত')}</span>
                 </div>
                 <p class="text-xs text-ink leading-relaxed font-medium">${escapeHtml(resultInfo.summary)}</p>
+                ${(u.resultLinks && u.resultLinks.length) ? `
+                  <div class="pt-1.5 border-t border-emerald-200/80 space-y-1">
+                    <div class="text-[10.5px] font-bold text-emerald-900 uppercase">${isEn() ? 'Official Result Websites:' : 'অফিশিয়াল ফলাফল দেখার সাইট:'}</div>
+                    <div class="flex flex-wrap gap-1">
+                      ${u.resultLinks.map(l => `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-md bg-white border border-emerald-200 text-[10.5px] font-semibold text-emerald-800 hover:bg-emerald-100 transition">${escapeHtml(l.label)} ↗</a>`).join('')}
+                    </div>
+                  </div>
+                ` : ''}
               </div>
-              <a href="${escapeHtml(resultInfo.url)}" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-lg text-center text-xs font-bold transition ${
-                resultInfo.published
-                  ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm'
-                  : 'bg-white border border-line text-ink hover:bg-stone-50'
-              }">${escapeHtml(resultInfo.published ? t('resultOpenPublishedBtn') : t('resultOpenPendingBtn'))}</a>
+              <div class="flex flex-col gap-1.5">
+                ${u.resultPdfUrl ? `
+                  <button type="button" onclick="openResultPdfModal('${escapeHtml(u.id)}')" class="w-full py-2 px-3 rounded-lg text-center text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm transition">
+                    ${isEn() ? '📄 View / Download Result PDF (26 Pages)' : '📄 অফিসিয়াল রেজাল্ট PDF দেখুন (২৬ পাতা)'}
+                  </button>
+                ` : ''}
+                <a href="${escapeHtml(resultInfo.url)}" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-lg text-center text-xs font-bold transition ${
+                  resultInfo.published
+                    ? (u.resultPdfUrl ? 'bg-white border border-emerald-300 text-emerald-800 hover:bg-emerald-100' : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm')
+                    : 'bg-white border border-line text-ink hover:bg-stone-50'
+                }">${escapeHtml(resultInfo.published ? t('resultOpenPublishedBtn') : t('resultOpenPendingBtn'))}</a>
+              </div>
             </div>
           </div>
 
@@ -5894,7 +6223,7 @@
       };
 
       const idx = universities.findIndex(u => u.id === item.id);
-      if (idx >= 0) universities[idx] = item;
+      if (idx >= 0) universities[idx] = { ...universities[idx], ...item };
       else universities.unshift(item);
 
       saveJson(STORAGE_KEYS.UNIVERSITIES, universities);
