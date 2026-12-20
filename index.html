@@ -3771,6 +3771,8 @@
       pdfPagesEn: '26 Pages',
       publishedDateBn: '২০ ডিসেম্বর ২০২৬',
       publishedDateEn: '20 Dec 2026',
+      bannerStartDate: '2026-12-20',
+      bannerEndDate: '2026-12-22', // Auto-hides starting 2026-12-23 (Asia/Dhaka) — exactly 3 days live
       memoBn: '৫৯.১৪.০০০০.০০০.১০৩.৩১.০০০১.২৬.১৯৪১',
       memoEn: '59.14.0000.000.103.31.0001.26.1941',
       portals: [
@@ -3839,7 +3841,18 @@
     function renderMedicalResultBanner() {
       const host = document.getElementById('medical-result-live-banner');
       if (!host) return;
+      const todayStr = getTodayDhaka();
+      if (todayStr < MEDICAL_RESULT_2026.bannerStartDate || todayStr > MEDICAL_RESULT_2026.bannerEndDate) {
+        host.innerHTML = '';
+        host.classList.add('hidden');
+        return;
+      }
+      host.classList.remove('hidden');
+      const daysRemaining = diffDaysIso(todayStr, MEDICAL_RESULT_2026.bannerEndDate) + 1;
       const en = isEn();
+      const expiryBadgeText = en
+        ? (daysRemaining === 1 ? 'Auto-hides after today (22 Dec)' : `Auto-hides in ${daysRemaining} days (after 22 Dec)`)
+        : (daysRemaining === 1 ? 'আজকের পর অটো-রিমুভ হবে (২২ ডিসে)' : `আর ${toBnDigits(daysRemaining)} দিন থাকবে (২২ ডিসে অটো-রিমুভ)`);
       host.innerHTML = `
         <div class="relative overflow-hidden rounded-2xl border-2 border-emerald-400 bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-900 text-white p-5 sm:p-6 shadow-lg">
           <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-emerald-400/10 blur-2xl pointer-events-none"></div>
@@ -3852,6 +3865,9 @@
                 </span>
                 <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-emerald-50 text-[11px] font-semibold">
                   ${en ? 'Official DGME Notice • 26-Page PDF' : 'অফিসিয়াল DGME বিজ্ঞপ্তি • ২৬ পাতার PDF'}
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-100 text-[11px] font-bold">
+                  ⏳ ${escapeHtml(expiryBadgeText)}
                 </span>
               </div>
 
