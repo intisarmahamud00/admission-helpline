@@ -314,8 +314,11 @@
           </div>
         </div>
 
-        <!-- Live Highlight Banner: MBBS & BDS 2026-27 Result Published -->
+        <!-- Live Highlight Banner: MBBS & BDS 2026-27 Result Published (auto-hides after 22 Dec 2026) -->
         <div id="medical-result-live-banner"></div>
+
+        <!-- Live Highlight Banner: Govt & Private School Admission 2027 Lottery Result -->
+        <div id="school-lottery-live-banner"></div>
 
         <!-- Search + Filters Card -->
         <div class="bg-white border border-line rounded-2xl p-4 sm:p-5 space-y-4 shadow-sm">
@@ -422,7 +425,8 @@
                 <a href="/university/diu" class="underline hover:text-brand-700 font-semibold text-ink">DIU (Daffodil)</a> •
                 <a href="/university/bracu" class="underline hover:text-brand-700 font-semibold text-ink">BRACU</a> •
                 <a href="/university/nsu" class="underline hover:text-brand-700 font-semibold text-ink">NSU</a> •
-                <a href="/university/aiub" class="underline hover:text-brand-700 font-semibold text-ink">AIUB</a>
+                <a href="/university/aiub" class="underline hover:text-brand-700 font-semibold text-ink">AIUB</a> •
+                <a href="/university/gsa-school" class="underline hover:text-brand-700 font-semibold text-ink">School Lottery 2027 (সরকারি ও বেসরকারি বিদ্যালয়)</a>
               </p>
             </div>
           </div>
@@ -718,6 +722,11 @@
     <div id="result-pdf-modal-content" class="bg-white border border-line rounded-2xl max-w-6xl w-full h-[94vh] flex flex-col overflow-hidden shadow-2xl"></div>
   </div>
 
+  <!-- ==================== SCHOOL LOTTERY 2027 RESULT & SMS HELPER MODAL ==================== -->
+  <div id="school-lottery-modal" class="hidden fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 no-print" onclick="if(event.target===this) closeSchoolLotteryModal()">
+    <div id="school-lottery-modal-content" class="bg-white border border-line rounded-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl"></div>
+  </div>
+
   <!-- ==================== SEPARATED ADMIN SITE (?site=admin) ==================== -->
   <div id="admin-shell" class="hidden min-h-screen bg-paper flex flex-col">
     <!-- Admin Lock Screen -->
@@ -787,7 +796,7 @@
 
     const SITE_ORIGIN = 'https://admissionhelpline.vercel.app';
     const STORAGE_KEYS = {
-      UNIVERSITIES: 'ah_universities_v7',
+      UNIVERSITIES: 'ah_universities_v8',
       CONFIG: 'ah_config_v2',
       STUDENT: 'ah_student_profile_v1',
       SYNCED_RECORDS: 'ah_synced_records_v1',
@@ -810,7 +819,8 @@
       'মেডিকেল ও ডেন্টাল',
       'প্রকৌশল বিশ্ববিদ্যালয় (Engineering)',
       'বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়',
-      'বেসরকারি বিশ্ববিদ্যালয় (Private)'
+      'বেসরকারি বিশ্ববিদ্যালয় (Private)',
+      'সরকারি ও বেসরকারি বিদ্যালয় (School)'
     ];
 
     const CATEGORY_LABELS = {
@@ -821,7 +831,8 @@
       'মেডিকেল ও ডেন্টাল': { bn: 'মেডিকেল ও ডেন্টাল', en: 'Medical & Dental' },
       'প্রকৌশল বিশ্ববিদ্যালয় (Engineering)': { bn: 'প্রকৌশল বিশ্ববিদ্যালয় (Engineering)', en: 'Engineering' },
       'বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়': { bn: 'বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়', en: 'Science & Technology' },
-      'বেসরকারি বিশ্ববিদ্যালয় (Private)': { bn: 'বেসরকারি বিশ্ববিদ্যালয় (Private)', en: 'Private Universities' }
+      'বেসরকারি বিশ্ববিদ্যালয় (Private)': { bn: 'বেসরকারি বিশ্ববিদ্যালয় (Private)', en: 'Private Universities' },
+      'সরকারি ও বেসরকারি বিদ্যালয় (School)': { bn: 'সরকারি ও বেসরকারি বিদ্যালয় (লটারি)', en: 'Govt & Private Schools' }
     };
 
     const STATUS_FILTERS = [
@@ -1117,7 +1128,8 @@
       diu: { units: 'FSIT (CSE/SWE), FE (EEE/Civil), FBE (BBA), FHSS & FHLS', examDate: '25–26 December 2026 (Spring 2027 Bi & Tri)', fee: 'BDT 1,000', admitNote: 'Download via admission.daffodilvarsity.edu.bd', resultDate: 'Published shortly after 25–26 Dec 2026 test', eligibility: 'Spring 2027 admission closes 21 Dec 2026 via admission.daffodilvarsity.edu.bd. Merit scholarships (10%–50%) and special waivers available.' },
       bracu: { units: 'Engineering, Computer Science, Architecture, BBA, Economics & Pharmacy', examDate: '27 Nov 2026 (Held) / Postgrad till 4 Jan 2027', fee: 'BDT 1,500', admitNote: 'Issued per intake on admissions.bracu.ac.bd', resultDate: 'Spring 2027 UG Admission Result Published (Dec 2026)', eligibility: 'Spring 2027 UG test held 27 Nov 2026 and results published in early Dec 2026 on admissions.bracu.ac.bd.' },
       nsu: { units: 'School of Engineering, Business, Health/Life Sciences & Humanities', examDate: '28 Nov 2026 (UG Held) / 18 Dec 2026 (Grad)', fee: 'BDT 1,500', admitNote: 'Applicant portal: admissions.northsouth.edu', resultDate: 'Spring 2027 UG Result Published (Check portal)', eligibility: 'Spring 2027 UG test held 28 Nov 2026 with results rolling out on admissions.northsouth.edu; Graduate deadline 15 Dec 2026.' },
-      aiub: { units: 'FST (CSE), FE (EEE/COE/IPE), FBA (BBA) & FASS (except B.Pharm & LL.B.)', examDate: '5 January 2027 (Spring Slot 2 Written: 12 PM UG / 6:30 PM PG)', fee: 'BDT 1,500', admitNote: 'Available on admission.aiub.edu after payment', resultDate: 'Slot 2 Written: 10 Jan, Final: 14 Jan 2027 (Slot 1 Out)', eligibility: 'Spring 2026–27 Slot 2 OPEN 14 Dec 2026 to 3 Jan 2027 (2:00 PM), payment till 4 Jan. Exam 5 Jan, Viva 11 Jan, Final Result 14 Jan 2027.' }
+      aiub: { units: 'FST (CSE), FE (EEE/COE/IPE), FBA (BBA) & FASS (except B.Pharm & LL.B.)', examDate: '5 January 2027 (Spring Slot 2 Written: 12 PM UG / 6:30 PM PG)', fee: 'BDT 1,500', admitNote: 'Available on admission.aiub.edu after payment', resultDate: 'Slot 2 Written: 10 Jan, Final: 14 Jan 2027 (Slot 1 Out)', eligibility: 'Spring 2026–27 Slot 2 OPEN 14 Dec 2026 to 3 Jan 2027 (2:00 PM), payment till 4 Jan. Exam 5 Jan, Viva 11 Jan, Final Result 14 Jan 2027.' },
+      'gsa-school': { units: 'Class 1–9 (Digital Lottery • Merit List, 1st & 2nd Waiting Lists)', examDate: '15 December 2026 (Central Digital Lottery held)', fee: 'BDT 110 (Teletalk application closed)', admitNote: 'Not applicable (Selection via central digital lottery)', resultDate: 'PUBLISHED ✓ — Merit, 1st & 2nd Waiting Lists live on gsa.teletalk.com.bd & SMS (16222)', eligibility: 'Govt & Non-Govt School Admission 2027 digital lottery results (Merit, 1st Waiting & 2nd Waiting Lists) are available via gsa.teletalk.com.bd using your User ID, or via Teletalk SMS: GSA RESULT <User ID> to 16222. Follow school notice boards / DSHE for exact admission deadlines.' }
     };
 
     const DEFAULT_CONFIG = {
@@ -1851,6 +1863,33 @@
         officialUrl: 'https://www.aiub.edu/admission',
         pdfUrl: 'https://www.aiub.edu/admission',
         eligibility: 'Spring 2026–27 Slot 2 আবেদন ১৪ ডিসে ২০২৬ থেকে ৩ জানু ২০২৭ (দুপুর ২টা) পর্যন্ত চলমান; ফি ৪ জানু, পরীক্ষা ৫ জানু, লিখিত ফল ১০ জানু, ভাইভা ১১ জানু, চূড়ান্ত ফল ১৪ জানু।'
+      },
+      {
+        id: 'gsa-school',
+        short: 'GSA লটারি',
+        nameBn: 'সরকারি ও বেসরকারি বিদ্যালয়সমূহে ভর্তি - ২০২৭ (লটারির ফলাফল)',
+        nameEn: 'Govt & Private School Admission 2027 (Lottery Result)',
+        category: 'সরকারি ও বেসরকারি বিদ্যালয় (School)',
+        units: '১ম–৯ম শ্রেণি (ডিজিটাল লটারি • মেধা তালিকা, ১ম ও ২য় অপেক্ষমাণ তালিকা)',
+        startDate: '',
+        lastDate: '2026-12-15',
+        examDate: '১৫ ডিসেম্বর ২০২৬ (কেন্দ্রীয় ডিজিটাল লটারি সম্পন্ন)',
+        fee: '১১০ টাকা (আবেদন সমাপ্ত)',
+        admitStartDate: '',
+        admitEndDate: '',
+        admitNote: 'প্রবেশপত্র প্রযোজ্য নয় (ডিজিটাল লটারি প্রক্রিয়া)',
+        admitUrl: 'https://gsa.teletalk.com.bd/',
+        resultStatus: 'published',
+        resultDate: 'লটারির ফলাফল প্রকাশিত ✓ (মেধা, ১ম ও ২য় অপেক্ষমাণ তালিকা চালু)',
+        resultUrl: 'https://gsa.teletalk.com.bd/',
+        resultLinks: [
+          { label: 'gsa.teletalk.com.bd', labelBn: 'কেন্দ্রীয় স্কুল ভর্তি ও লটারির ফলাফল পোর্টাল (GSA)', url: 'https://gsa.teletalk.com.bd/' },
+          { label: 'dshe.gov.bd', labelBn: 'মাধ্যমিক ও উচ্চশিক্ষা অধিদপ্তর (DSHE / মাউশি)', url: 'https://dshe.gov.bd/' }
+        ],
+        applyUrl: 'https://gsa.teletalk.com.bd/',
+        officialUrl: 'https://dshe.gov.bd/',
+        pdfUrl: 'https://gsa.teletalk.com.bd/',
+        eligibility: '২০২৭ শিক্ষাবর্ষের সরকারি ও বেসরকারি বিদ্যালয়সমূহে ভর্তির ডিজিটাল লটারির ফলাফল (মেধা তালিকা, ১ম অপেক্ষমাণ ও ২য় অপেক্ষমাণ তালিকা) gsa.teletalk.com.bd-তে User ID দিয়ে অথবা টেলিটক SMS (GSA RESULT <User ID> → 16222)-এর মাধ্যমে দেখা যাচ্ছে। ভর্তি ও অপেক্ষমাণ তালিকার চূড়ান্ত সময়সূচির জন্য gsa.teletalk.com.bd ও সংশ্লিষ্ট স্কুলের নোটিশ অনুসরণ করুন।'
       }
     ];
 
@@ -4070,8 +4109,196 @@
       }
     }
 
+    const SCHOOL_LOTTERY_2027 = {
+      portalUrl: 'https://gsa.teletalk.com.bd/',
+      dsheUrl: 'https://dshe.gov.bd/',
+      portals: [
+        {
+          label: 'gsa.teletalk.com.bd',
+          titleBn: 'GSA কেন্দ্রীয় ভর্তি ও লটারি পোর্টাল',
+          titleEn: 'GSA Central School Admission Portal',
+          descBn: 'সরকারি ও বেসরকারি স্কুলের মেধা তালিকা, ১ম ও ২য় অপেক্ষমাণ তালিকা দেখুন (User ID দিয়ে)',
+          descEn: 'Check Govt & Private school Merit List, 1st & 2nd Waiting Lists using User ID',
+          url: 'https://gsa.teletalk.com.bd/',
+          primary: true
+        },
+        {
+          label: 'dshe.gov.bd',
+          titleBn: 'মাধ্যমিক ও উচ্চশিক্ষা অধিদপ্তর (DSHE)',
+          titleEn: 'Directorate of Secondary & Higher Education',
+          descBn: 'ভর্তি সংক্রান্ত অফিসিয়াল নীতিমালা ও সময়সূচির নোটিশ',
+          descEn: 'Official admission circulars, notices & timeline updates',
+          url: 'https://dshe.gov.bd/'
+        }
+      ]
+    };
+
+    function renderSchoolLotteryBanner() {
+      const host = document.getElementById('school-lottery-live-banner');
+      if (!host) return;
+      const en = isEn();
+      host.innerHTML = `
+        <div class="relative overflow-hidden rounded-2xl border-2 border-indigo-400 bg-gradient-to-br from-indigo-950 via-blue-900 to-sky-900 text-white p-5 sm:p-6 shadow-lg">
+          <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-sky-400/15 blur-2xl pointer-events-none"></div>
+          <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div class="space-y-3 max-w-3xl">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-400/20 border border-sky-300/40 text-sky-100 text-[11px] font-bold uppercase tracking-wide">
+                  <span class="w-2 h-2 rounded-full bg-sky-300 animate-ping"></span>
+                  ${en ? 'LOTTERY RESULT LIVE • 2027 SESSION' : 'লটারির ফলাফল • শিক্ষাবর্ষ ২০২৭'}
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-indigo-50 text-[11px] font-semibold">
+                  ${en ? 'DSHE / GSA Teletalk' : 'মাউশি / GSA টেলিটক'}
+                </span>
+              </div>
+
+              <h2 class="text-xl sm:text-2xl font-extrabold leading-snug tracking-tight">
+                ${en
+                  ? 'Govt &amp; Private School Admission 2027 — Lottery Results!'
+                  : 'সরকারি ও বেসরকারি বিদ্যালয়সমূহে ভর্তি - ২০২৭ • লটারির ফলাফল'}
+              </h2>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                <div class="rounded-xl bg-white/10 border border-white/15 px-3 py-2">
+                  <div class="text-sky-200 text-[10.5px] font-semibold">${en ? 'Result Lists' : 'ফলাফল তালিকা'}</div>
+                  <div class="font-extrabold text-xs sm:text-sm">${en ? 'Merit + 1st/2nd Wait' : 'মেধা + ১ম/২য় ওয়েটিং'}</div>
+                </div>
+                <div class="rounded-xl bg-white/10 border border-white/15 px-3 py-2">
+                  <div class="text-sky-200 text-[10.5px] font-semibold">${en ? 'Class 1 Lottery' : 'ডিজিটাল লটারি'}</div>
+                  <div class="font-bold text-xs sm:text-sm">${en ? '15 Dec 2026' : '১৫ ডিসে ২০২৬'}</div>
+                </div>
+                <div class="rounded-xl bg-white/10 border border-white/15 px-3 py-2">
+                  <div class="text-sky-200 text-[10.5px] font-semibold">${en ? 'SMS Check (Teletalk)' : 'SMS-এ ফলাফল'}</div>
+                  <div class="font-mono font-bold text-xs sm:text-sm">16222</div>
+                </div>
+                <div class="rounded-xl bg-white/10 border border-white/15 px-3 py-2">
+                  <div class="text-sky-200 text-[10.5px] font-semibold">${en ? 'Required ID' : 'প্রয়োজনীয় তথ্য'}</div>
+                  <div class="font-bold text-xs sm:text-sm">${en ? 'Applicant User ID' : 'আবেদনের User ID'}</div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                <span class="text-[11px] font-bold text-sky-200 mr-1">${en ? 'Official Sites:' : 'অফিসিয়াল ওয়েবসাইট:'}</span>
+                ${SCHOOL_LOTTERY_2027.portals.map(p => `
+                  <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition ${
+                    p.primary
+                      ? 'bg-sky-300 text-indigo-950 hover:bg-sky-200 font-bold'
+                      : 'bg-white/15 text-white hover:bg-white/25 border border-white/20'
+                  }">${escapeHtml(p.label)} ↗</a>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0 lg:w-64">
+              <a href="${SCHOOL_LOTTERY_2027.portalUrl}" target="_blank" rel="noopener noreferrer" class="w-full px-4 py-3 rounded-xl bg-white text-indigo-950 hover:bg-sky-50 font-extrabold text-sm shadow-md transition flex items-center justify-center gap-1.5">
+                <span>${en ? '🏫 Check Lottery Result ↗' : '🏫 লটারির ফলাফল দেখুন ↗'}</span>
+              </a>
+              <button type="button" onclick="openSchoolLotteryModal()" class="w-full px-4 py-2.5 rounded-xl bg-sky-500/90 hover:bg-sky-400 text-indigo-950 font-extrabold text-xs text-center transition">
+                ${en ? '📩 SMS Checker &amp; Guide' : '📩 SMS ফলাফল ও নিয়মাবলি'}
+              </button>
+              <button type="button" onclick="openCircularModal('gsa-school')" class="w-full px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-[11px] font-bold transition">
+                ${en ? 'Full Circular Details' : 'বিস্তারিত তথ্য'}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateSchoolSmsPreview() {
+      const inp = document.getElementById('school-user-id-input');
+      const codeEl = document.getElementById('school-sms-preview-text');
+      const linkEl = document.getElementById('school-sms-send-link');
+      if (!inp || !codeEl) return;
+      const uid = (inp.value || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+      const msg = `GSA RESULT ${uid || '<UserID>'}`;
+      codeEl.textContent = msg;
+      if (linkEl) {
+        linkEl.href = `sms:16222?body=${encodeURIComponent(`GSA RESULT ${uid}`)}`;
+      }
+    }
+
+    function openSchoolLotteryModal() {
+      const en = isEn();
+      const modal = document.getElementById('school-lottery-modal');
+      const content = document.getElementById('school-lottery-modal-content');
+      if (!modal || !content) return;
+      content.innerHTML = `
+        <div class="flex items-start justify-between gap-3 px-5 py-4 bg-indigo-950 text-white border-b border-indigo-800">
+          <div>
+            <span class="inline-block px-2 py-0.5 rounded-full bg-sky-400/20 border border-sky-300/40 text-sky-100 text-[10px] font-bold uppercase mb-1">${en ? 'DSHE / GSA TELETALK • 2027' : 'মাউশি / GSA টেলিটক • ২০২৭'}</span>
+            <h2 class="text-lg font-extrabold leading-snug">${en ? 'Govt &amp; Private School Admission 2027 — Lottery Result Guide' : 'সরকারি ও বেসরকারি বিদ্যালয়সমূহে ভর্তি - ২০২৭ • লটারির ফলাফল'}</h2>
+          </div>
+          <button type="button" onclick="closeSchoolLotteryModal()" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center shrink-0" aria-label="Close">✕</button>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-5 text-xs sm:text-sm">
+          <!-- Official Result Portals -->
+          <div class="space-y-2">
+            <h3 class="text-xs font-extrabold uppercase tracking-wide text-indigo-900">${en ? '🌐 Official Result Websites' : '🌐 ফলাফল দেখার অফিসিয়াল ওয়েবসাইট'}</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${SCHOOL_LOTTERY_2027.portals.map(p => `
+                <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" class="rounded-xl border ${p.primary ? 'border-indigo-400 bg-indigo-50' : 'border-line bg-paper'} p-3.5 hover:shadow-md transition space-y-1">
+                  <div class="text-xs font-extrabold text-ink">${escapeHtml(en ? p.titleEn : p.titleBn)}</div>
+                  <div class="text-[11px] font-mono text-indigo-700 font-bold break-all">${escapeHtml(p.label)} ↗</div>
+                  <p class="text-[11px] text-muted leading-snug">${escapeHtml(en ? p.descEn : p.descBn)}</p>
+                </a>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Interactive SMS Helper -->
+          <div class="rounded-xl border border-sky-200 bg-sky-50/70 p-4 space-y-3">
+            <div>
+              <h3 class="text-xs font-extrabold uppercase tracking-wide text-sky-950">${en ? '📩 Instant Teletalk SMS Generator (16222)' : '📩 টেলিটক SMS দিয়ে ফলাফল দেখার সহায়িকা (16222)'}</h3>
+              <p class="text-xs text-muted mt-0.5">${en ? 'Enter your Applicant User ID to generate the exact SMS message to send from a Teletalk prepaid mobile:' : 'আপনার আবেদনের User ID লিখুন — সঙ্গে সঙ্গেই 16222-এ পাঠানোর সঠিক SMS তৈরি হয়ে যাবে:'}</p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="school-user-id-input" type="text" oninput="updateSchoolSmsPreview()" placeholder="${en ? 'Enter User ID (e.g. ABCDEF)' : 'User ID লিখুন (যেমন: ABCDEF)'}" class="flex-1 px-3 py-2 bg-white border border-sky-300 rounded-xl font-mono text-sm uppercase focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+              <button type="button" onclick="copyText(document.getElementById('school-sms-preview-text').textContent.replace('<UserID>','').trim(), 'SMS Text')" class="px-3.5 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold shrink-0">${en ? 'Copy SMS' : 'SMS কপি করুন'}</button>
+            </div>
+            <div class="rounded-lg bg-white border border-sky-200 p-3 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="text-[10.5px] font-bold text-sky-800">${en ? 'Send to: 16222 (Teletalk Prepaid)' : 'প্রাপক নম্বর: 16222 (টেলিটক প্রিপেইড)'}</div>
+                <code id="school-sms-preview-text" class="font-mono font-extrabold text-sm text-ink">GSA RESULT &lt;UserID&gt;</code>
+              </div>
+              <div class="flex gap-1.5">
+                <button type="button" onclick="copyText('16222', '16222')" class="px-2.5 py-1.5 rounded-lg border border-line bg-paper text-xs font-bold hover:bg-stone-100">${en ? 'Copy 16222' : '16222 কপি'}</button>
+                <a id="school-sms-send-link" href="sms:16222?body=GSA%20RESULT%20" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">${en ? 'Open SMS App' : 'SMS অ্যাপ খুলুন'}</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step-by-step online instructions -->
+          <div class="rounded-xl border border-line bg-paper p-4 space-y-2">
+            <h3 class="text-xs font-extrabold uppercase tracking-wide text-ink">${en ? '📋 How to Check Lottery Result Online' : '📋 অনলাইনে লটারির ফলাফল দেখার ধাপসমূহ'}</h3>
+            <ol class="text-xs text-ink space-y-1.5 list-decimal list-inside leading-relaxed">
+              <li>${en ? 'Open <strong>gsa.teletalk.com.bd</strong>.' : 'প্রথমে <strong>gsa.teletalk.com.bd</strong> ওয়েবসাইটে যান।'}</li>
+              <li>${en ? 'Select <strong>Government (সরকারি)</strong> or <strong>Non-Government (বেসরকারি)</strong> schools.' : '<strong>সরকারি বিদ্যালয় (Government)</strong> অথবা <strong>বেসরকারি বিদ্যালয় (Non-Government)</strong> নির্বাচন করুন।'}</li>
+              <li>${en ? 'Choose <strong>Merit List (1st Result)</strong>, <strong>1st Waiting List</strong>, or <strong>2nd Waiting List</strong>.' : '<strong>মেধা তালিকা (1st Result)</strong>, <strong>১ম অপেক্ষমাণ তালিকা</strong> অথবা <strong>২য় অপেক্ষমাণ তালিকা</strong> সিলেক্ট করুন।'}</li>
+              <li>${en ? 'Enter your <strong>User ID</strong> from the applicant copy and click <strong>Submit</strong>.' : 'আবেদনের কপিতে থাকা <strong>User ID</strong> লিখে <strong>Submit</strong> বাটনে ক্লিক করুন।'}</li>
+            </ol>
+            <p class="text-[11px] text-muted pt-1 border-t border-line/70">${en
+              ? 'Note: After merit list admission finishes, vacant seats are filled sequentially from the 1st and 2nd waiting lists. Check gsa.teletalk.com.bd or your assigned school notice board for exact admission dates & required documents.'
+              : 'বিঃদ্রঃ মূল মেধা তালিকায় ভর্তি শেষে শূন্য আসন থাকলে পর্যায়ক্রমে ১ম ও ২য় অপেক্ষমাণ তালিকা থেকে ভর্তি করা হয়। ভর্তির চূড়ান্ত সময়সীমা ও কাগজপত্র জানতে gsa.teletalk.com.bd বা নির্বাচিত বিদ্যালয়ের নোটিশ দেখুন।'}</p>
+          </div>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeSchoolLotteryModal() {
+      const modal = document.getElementById('school-lottery-modal');
+      if (modal) modal.classList.add('hidden');
+      if (!uiState.openModalUniId) {
+        document.body.classList.remove('overflow-hidden');
+      }
+    }
+
     function renderCirculars() {
       renderMedicalResultBanner();
+      renderSchoolLotteryBanner();
       renderFilterBars();
       const todayStr = getTodayDhaka();
       document.getElementById('today-dhaka-label').textContent = formatBnDate(todayStr);
@@ -4287,7 +4514,11 @@
                 }">
                   ${escapeHtml(u.admit.state === 'available' ? t('admitDownloadBtn') : t('admitInfoBtn'))}
                 </a>
-                ${u.resultPdfUrl ? `
+                ${u.id === 'gsa-school' ? `
+                  <button type="button" onclick="openSchoolLotteryModal()" class="flex-1 px-2.5 py-2 rounded-xl text-center text-[11px] font-bold border transition bg-indigo-600 hover:bg-indigo-700 text-white border-indigo-600 shadow-sm">
+                    ${isEn() ? '📩 Result &amp; SMS' : '📩 ফলাফল ও SMS'}
+                  </button>
+                ` : u.resultPdfUrl ? `
                   <button type="button" onclick="openResultPdfModal('${escapeHtml(u.id)}')" class="flex-1 px-2.5 py-2 rounded-xl text-center text-[11px] font-bold border transition bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600 shadow-sm">
                     ${isEn() ? '📄 Result PDF' : '📄 রেজাল্ট PDF'}
                   </button>
@@ -4456,6 +4687,11 @@
                 ` : ''}
               </div>
               <div class="flex flex-col gap-1.5">
+                ${u.id === 'gsa-school' ? `
+                  <button type="button" onclick="openSchoolLotteryModal()" class="w-full py-2 px-3 rounded-lg text-center text-xs font-bold bg-indigo-700 hover:bg-indigo-800 text-white shadow-sm transition">
+                    ${isEn() ? '📩 SMS Checker &amp; Lottery Guide' : '📩 SMS ফলাফল ও লটারি নিয়মাবলি'}
+                  </button>
+                ` : ''}
                 ${u.resultPdfUrl ? `
                   <button type="button" onclick="openResultPdfModal('${escapeHtml(u.id)}')" class="w-full py-2 px-3 rounded-lg text-center text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm transition">
                     ${isEn() ? '📄 View / Download Result PDF (26 Pages)' : '📄 অফিসিয়াল রেজাল্ট PDF দেখুন (২৬ পাতা)'}

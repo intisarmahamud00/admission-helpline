@@ -70,7 +70,7 @@ function safeJsonLd(obj) {
 }
 
 function computeStatus(startDate, lastDate) {
-  const today = '2026-12-20';
+  const today = '2026-12-26';
   if (!lastDate) return { status: 'upcoming', labelBn: 'বিজ্ঞপ্তি প্রকাশিতব্য (TBA)', labelEn: 'Upcoming Circular (TBA)', tone: 'bg-sky-50 text-sky-700 border-sky-200' };
   if (today > lastDate) return { status: 'ended', labelBn: 'আবেদনের সময় শেষ (Closed)', labelEn: 'Application Closed', tone: 'bg-stone-100 text-stone-700 border-stone-200' };
   if (startDate && today < startDate) return { status: 'upcoming', labelBn: 'আসন্ন আবেদন (Upcoming)', labelEn: 'Upcoming Application', tone: 'bg-sky-50 text-sky-700 border-sky-200' };
@@ -78,7 +78,7 @@ function computeStatus(startDate, lastDate) {
 }
 
 function computeAdmitState(u) {
-  const today = '2026-12-20';
+  const today = '2026-12-26';
   const live = Boolean(u.admitStartDate && today >= u.admitStartDate && (!u.admitEndDate || today <= u.admitEndDate));
   return {
     live,
@@ -328,7 +328,38 @@ for (const u of ALL_PAGES) {
           </div>
         ` : ''}
       </section>`
-    : '';
+    : (u.slug === 'gsa-school'
+      ? `<section id="school-lottery-result" class="rounded-2xl border-2 border-indigo-400 bg-indigo-50/70 p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-700 text-white text-[10px] font-bold uppercase tracking-wide mb-1">Lottery Result • 2027 Session</span>
+              <h2 class="text-base sm:text-lg font-extrabold text-indigo-950">🏫 সরকারি ও বেসরকারি বিদ্যালয়সমূহে ভর্তি - ২০২৭ • লটারির ফলাফল</h2>
+              <p class="text-xs text-muted mt-0.5">মেধা তালিকা (1st Result List), ১ম অপেক্ষমাণ তালিকা এবং ২য় অপেক্ষমাণ তালিকা অনলাইন ও SMS-এ দেখার নিয়ম</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <a href="https://gsa.teletalk.com.bd/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold shadow-sm">gsa.teletalk.com.bd ↗</a>
+              <a href="https://dshe.gov.bd/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-white border border-indigo-300 text-indigo-900 hover:bg-indigo-100 text-xs font-bold">dshe.gov.bd ↗</a>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="rounded-xl bg-white border border-sky-200 p-3.5 space-y-1.5">
+              <h3 class="font-bold text-sky-950">📩 টেলিটক SMS-এ ফলাফল দেখার নিয়ম (16222)</h3>
+              <p class="font-mono text-ink bg-sky-50 px-2.5 py-1.5 rounded-lg">GSA &lt;Space&gt; RESULT &lt;Space&gt; User ID → 16222</p>
+              <p class="text-muted">উদাহরণ: <code>GSA RESULT ABCDEF</code> লিখে পাঠিয়ে দিন <strong>16222</strong> নম্বরে (টেলিটক প্রিপেইড সিম থেকে)।</p>
+            </div>
+            <div class="rounded-xl bg-white border border-indigo-200 p-3.5 space-y-1.5">
+              <h3 class="font-bold text-indigo-950">📋 অনলাইনে দেখার ধাপসমূহ</h3>
+              <ol class="list-decimal list-inside space-y-1 text-ink">
+                <li><strong>gsa.teletalk.com.bd</strong> ওয়েবসাইটে প্রবেশ করুন।</li>
+                <li>সরকারি বা বেসরকারি ক্যাটাগরি নির্বাচন করুন।</li>
+                <li>মেধা তালিকা, ১ম বা ২য় অপেক্ষমাণ তালিকা বেছে নিন।</li>
+                <li>আবেদনের <strong>User ID</strong> লিখে <strong>Submit</strong> করুন।</li>
+              </ol>
+            </div>
+          </div>
+        </section>`
+      : '');
 
   const clusterMembersHtml = (u.constituents && u.constituents.length)
     ? `<div class="bg-paper border border-line rounded-xl p-4 space-y-2">
@@ -553,8 +584,8 @@ for (const u of ALL_PAGES) {
   });
 }
 
-// Generate expanded clean sitemap.xml covering all 59 canonical URLs
-const today = '2026-12-20';
+// Generate expanded clean sitemap.xml covering all canonical URLs
+const today = '2026-12-26';
 const sitemapUrls = [
   { loc: `${ORIGIN}/`, freq: 'daily', priority: '1.0' },
   { loc: `${ORIGIN}/?tab=circulars`, freq: 'daily', priority: '0.95' },
